@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apply Now | MYERT Corps Inc. – Start Your Global Education Journey</title>
+    <meta name="description"
+        content="Apply now to study at Trinity Western University, Canada through MYERT Corps Inc. Free consultation, visa support, and scholarship guidance for international students." />
+
+    <!-- Tailwind CSS (same as index.html) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Shared CSS (same as index.html) -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff;
+            color: #1a1a1a;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --navy: #0A1F44;
+            --navy-dark: #07152d;
+            --gold: #D4AF37;
+            --gold-light: rgba(212, 175, 55, 0.14);
+            --gray-soft: #f8fafc;
+            --gray-text: #6b7280;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ===== HERO ===== */
+        .apply-hero {
+            min-height: 50vh;
+            background:
+                linear-gradient(135deg, rgba(7, 21, 45, 0.96) 0%, rgba(10, 31, 68, 0.92) 55%, rgba(26, 58, 107, 0.87) 100%),
+                url('images/hero.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 140px 24px 70px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .apply-hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.16) 0%, transparent 70%);
+            top: -180px;
+            right: -140px;
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold);
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            margin-bottom: 24px;
+        }
+
+        .apply-hero h1 {
+            font-size: 40px;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1.2;
+            margin-bottom: 18px;
+        }
+
+        .apply-hero h1 span {
+            color: var(--gold);
+        }
+
+        .apply-hero p {
+            font-size: 16px;
+            color: #d1d5db;
+            line-height: 1.75;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        /* ===== GOLD STRIP ===== */
+        .gold-strip {
+            background: var(--gold);
+            padding: 18px 40px;
+        }
+
+        .gold-strip-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            text-align: center;
+        }
+
+        .gs-item h4 {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1;
+        }
+
+        .gs-item p {
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(10, 31, 68, 0.72);
+            margin-top: 3px;
+        }
+
+        /* ===== MAIN WRAPPER ===== */
+        .apply-main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 70px 24px;
+        }
+
+        /* ===== SECTION HEAD ===== */
+        .section-head {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .sec-tag {
+            display: inline-block;
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            padding-left: 38px;
+            position: relative;
+            margin-bottom: 14px;
+        }
+
+        .sec-tag::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 26px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .section-head h2 {
+            font-size: 34px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .section-head h2 span {
+            color: var(--gold);
+        }
+
+        .gold-divider {
+            width: 60px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 2px;
+            margin: 12px auto 0;
+        }
+
+        /* ===== HOW IT WORKS ===== */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 70px;
+        }
+
+        .step-box {
+            background: #fff;
+            border: 2px solid #c3c3c3;
+            border-radius: 20px;
+            padding: 32px 22px;
+            text-align: center;
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .step-box:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.15);
+        }
+
+        .step-num {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: var(--gold);
+            font-size: 18px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 18px;
+        }
+
+        .step-box h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .step-box p {
+            font-size: 13px;
+            color: var(--gray-text);
+            line-height: 1.7;
+        }
+
+        /* arrow connector */
+        .step-box:not(:last-child)::after {
+            content: '\f054';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            right: -14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 14px;
+            z-index: 5;
+        }
+
+        /* ===== MAIN LAYOUT: form + sidebar ===== */
+        .apply-layout {
+
+            gap: 40px;
+            align-items: start;
+        }
+
+        /* ===== APPLICATION FORM ===== */
+        .apply-form-wrap {
+            background: #fff;
+            border: 1.5px solid #c4c4c4;
+            border-radius: 24px;
+            padding: 44px 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .form-subtitle {
+            font-size: 14px;
+            color: var(--gray-text);
+            margin-bottom: 32px;
+        }
+
+        /* Form sections */
+        .form-section-label {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            margin-top: 28px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .form-section-label:first-of-type {
+            margin-top: 0;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 7px;
+        }
+
+        .form-group label span {
+            color: #ef4444;
+            margin-left: 2px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: #374151;
+            outline: none;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+
+        .form-control:focus {
+            border-color: var(--gold);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        /* Checkbox group */
+        .check-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 13px;
+            color: #374151;
+            cursor: pointer;
+        }
+
+        .check-item input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            margin-top: 1px;
+            accent-color: var(--navy);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* Submit button */
+        .submit-btn {
+            width: 100%;
+            background: var(--navy);
+            color: #fff;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 999px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            background: var(--gold);
+            color: var(--navy);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .form-note {
+            font-size: 12px;
+            color: #9ca3af;
+            text-align: center;
+            margin-top: 14px;
+            line-height: 1.6;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .apply-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        /* Info card */
+        .info-card {
+            background: #fff;
+            border: 1.5px solid #f0f0f0;
+            border-radius: 20px;
+            padding: 28px 24px;
+            transition: 0.4s;
+        }
+
+        .info-card:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .info-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card h4 i {
+            color: var(--gold);
+            font-size: 18px;
+        }
+
+        /* Contact items */
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f3f4f6;
+            font-size: 14px;
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .contact-item .ci-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            flex-shrink: 0;
+            background: var(--gold-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-item .ci-icon i {
+            font-size: 14px;
+            color: var(--gold);
+        }
+
+        .contact-item .ci-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-item .ci-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--navy);
+            margin-top: 2px;
+        }
+
+        /* Requirements list */
+        .req-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .req-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 13px;
+            color: #374151;
+            line-height: 1.55;
+        }
+
+        .req-list li i {
+            color: var(--gold);
+            margin-top: 2px;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        /* Navy card */
+        .navy-card {
+            background: var(--navy);
+            border-radius: 20px;
+            padding: 28px 24px;
+        }
+
+        .navy-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+
+        .intake-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 13px;
+        }
+
+        .intake-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .intake-item .in-term {
+            color: #d1d5db;
+            font-weight: 500;
+        }
+
+        .intake-item .in-badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 999px;
+            letter-spacing: 1px;
+        }
+
+        .badge-open {
+            background: rgba(74, 222, 128, 0.15);
+            color: #4ade80;
+        }
+
+        .badge-soon {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--gold);
+        }
+
+        .badge-closed {
+            background: rgba(255, 255, 255, 0.08);
+            color: #9ca3af;
+        }
+
+        /* Trustpilot / social proof */
+        .proof-card {
+            background: var(--gold-light);
+            border: 1.5px solid rgba(212, 175, 55, 0.3);
+            border-radius: 20px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .proof-card .stars {
+            color: var(--gold);
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .proof-card .proof-num {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--navy);
+        }
+
+        .proof-card p {
+            font-size: 13px;
+            color: #374151;
+            margin-top: 6px;
+            line-height: 1.5;
+        }
+
+        /* ===== TESTIMONIALS STRIP ===== */
+        .testi-section {
+            background: var(--navy);
+            padding: 60px 24px;
+        }
+
+        .testi-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 44px;
+        }
+
+        .testi-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 18px;
+            padding: 28px 24px;
+            transition: 0.4s;
+        }
+
+        .testi-card:hover {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.05);
+            transform: translateY(-5px);
+        }
+
+        .testi-stars {
+            color: var(--gold);
+            font-size: 13px;
+            margin-bottom: 14px;
+        }
+
+        .testi-card p {
+            font-size: 14px;
+            color: #d1d5db;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .testi-user {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .testi-user img {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+        }
+
+        .testi-user h5 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .testi-user span {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        /* ===== CTA BAND ===== */
+        .cta-section {
+            padding: 60px 24px;
+            background: #fff;
+        }
+
+        .cta-band {
+            background: linear-gradient(135deg, var(--navy) 0%, #1a3a6b 55%, var(--navy-dark) 100%);
+            border-radius: 28px;
+            padding: 56px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .cta-band::before {
+            content: '';
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.16) 0%, transparent 70%);
+            top: -130px;
+            right: -90px;
+        }
+
+        .cta-inner {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-pulse-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: var(--gold);
+            padding: 8px 20px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .cta-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--gold);
+            animation: pulse 1.5s infinite;
+        }
+
+        .cta-band h2 {
+            font-size: 26px;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .cta-band h2 span {
+            color: var(--gold);
+        }
+
+        .cta-band p {
+            font-size: 15px;
+            color: #9ca3af;
+            line-height: 1.75;
+            margin-bottom: 26px;
+        }
+
+        .cta-btns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 14px 34px;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-gold:hover {
+            background: #e8c547;
+            transform: scale(1.04);
+        }
+
+        .btn-outline {
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            color: #fff;
+            padding: 14px 34px;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-outline:hover {
+            border-color: #fff;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* ===== FOOTER ===== */
+        .site-footer {
+            background: var(--navy-dark);
+            padding: 60px 24px 0;
+        }
+
+        .footer-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            padding-bottom: 40px;
+        }
+
+        .footer-logo {
+            height: 64px;
+            margin-bottom: 18px;
+        }
+
+        .footer-about p {
+            font-size: 14px;
+            color: #fff;
+            line-height: 1.75;
+            margin-bottom: 20px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-col h3 {
+            font-size: 19px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 22px;
+        }
+
+        .footer-links-apply {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links-apply a {
+            font-size: 14px;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .footer-links-apply a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .footer-links-apply a.active-link {
+            color: var(--gold);
+        }
+
+        .footer-newsletter p {
+            font-size: 14px;
+            color: #fff;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .footer-sub-btn {
+            width: 100%;
+            background: var(--gold);
+            color: var(--navy);
+            border: none;
+            padding: 13px;
+            border-radius: 999px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .footer-sub-btn:hover {
+            background: #e8c547;
+        }
+
+        .footer-bottom {
+            max-width: 1280px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 22px 0;
+            text-align: center;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ===== SUCCESS MESSAGE ===== */
+        .success-msg {
+            display: none;
+            background: rgba(74, 222, 128, 0.1);
+            border: 1.5px solid rgba(74, 222, 128, 0.4);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .success-msg i {
+            color: #4ade80;
+            font-size: 28px;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .success-msg h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .success-msg p {
+            font-size: 14px;
+            color: var(--gray-text);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.3);
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .apply-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .apply-sidebar {
+                order: -1;
+            }
+
+            .steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .step-box:not(:last-child)::after {
+                display: none;
+            }
+
+            .testi-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-inner {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .apply-hero h1 {
+                font-size: 28px;
+            }
+
+            .gold-strip-inner {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            .steps-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .apply-form-wrap {
+                padding: 28px 20px;
+            }
+
+            .testi-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-band {
+                padding: 40px 20px;
+            }
+
+            .cta-band h2 {
+                font-size: 20px;
+            }
+
+            .section-head h2 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .steps-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========== NAVBAR (same as index.html — uses style.css + script.js) ========== -->
+    <header class="fixed w-full top-0 left-0 z-50 navbar bg-white">
+
+        <div class="mx-auto">
+
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <a href="index.html">
+                        <img src="images/logo.png" alt="MYERT Logo" class="h-16 w-auto">
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center gap-8">
+
+                    <a href="index.html" class="nav-link">Home</a>
+
+                    <div class="relative">
+                        <button id="aboutToggle" class="nav-link flex items-center gap-2 font-semibold">
+                            About
+                            <i id="aboutArrow" class="fa-solid fa-chevron-down text-[11px] transition duration-300"></i>
+                        </button>
+
+                        <!-- Dropdown -->
+                        <div id="aboutDropdown"
+                            class="absolute top-[48px] left-[-20px] backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] border border-gray-100 overflow-hidden opacity-0 translate-y-4 transition-all duration-300 z-50 rounded-md">
+
+                            <a href="about.html"
+                                class="block hover:bg-[#D4AF37] rounded-md transition duration-300 group">
+                                <div>
+                                    <h4 class="font-semibold text-[#0A1F44] group-hover:text-white">About MYERT</h4>
+                                </div>
+                            </a>
+
+                            <a href="director.html"
+                                class="block px-6 py-5 hover:bg-[#D4AF37] hover:rounded-xln transition duration-300 group rounded-md">
+                                <div>
+                                    <h4 class="font-semibold text-[#0A1F44] group-hover:text-white">Director Message
+                                    </h4>
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <a href="courses.html" class="nav-link">Course</a>
+                    <a href="career.html" class="nav-link">Career</a>
+                    <a href="news.html" class="nav-link">News</a>
+                    <a href="Faq.html" class="nav-link">FAQ</a>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+
+                    <!-- Apply Now — active (gold highlight) -->
+                    <a href="apply.html" class="nav-link" style="color:#D4AF37;">Apply Now</a>
+
+                    <!-- Contact Us Button -->
+                    <a href="contact.html"
+                        class="bg-yellow-500 hover:bg-yellow-400 text-black contact-btn rounded-full font-semibold transition duration-300 shadow-xl inline-flex items-center justify-center whitespace-nowrap hover:scale-105">
+                        Contact us
+                    </a>
+
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="menu-btn" class="lg:hidden text-black text-2xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#0A1F44] space-y-4">
+            <a href="index.html" class="mobile-link marleft">Home</a>
+            <a href="about.html" class="mobile-link marleft">About</a>
+            <a href="courses.html" class="mobile-link marleft">Course</a>
+            <a href="career.html" class="mobile-link marleft">Career</a>
+            <a href="news.html" class="mobile-link marleft">News</a>
+            <a href="Faq.html" class="mobile-link marleft">FAQ</a>
+            <a href="gallery.html" class="mobile-link marleft">Gallery</a>
+            <a href="apply.html" class="mobile-link marleft marbttm" style="color:#D4AF37;">Apply Now</a>
+            <a href="contact.html" class="bg-yellow-400 text-black font-semibold marleft paddmob">
+                Contact us
+            </a>
+        </div>
+
+    </header>
+    <!-- ========== END NAVBAR ========== -->
+
+
+    <!-- ========== HERO ========== -->
+    <section class="apply-hero ">
+        <div class="hero-inner" data-aos="fade-up">
+            <div class="hero-badge">
+                <i class="fa-solid fa-paper-plane"></i>
+                APPLY NOW — FREE CONSULTATION
+            </div>
+            <h1>Start Your Journey to<br><span>Trinity Western University</span></h1>
+            <p>Fill out our quick application form and a MYERT Corps Inc. expert will contact you within 24 hours with a
+                personalized study plan — completely free.</p>
+        </div>
+    </section>
+
+
+    <!-- ========== GOLD STRIP ========== -->
+    <div class="gold-strip">
+        <div class="gold-strip-inner">
+            <div class="gs-item">
+                <h4>Free</h4>
+                <p>Consultation</p>
+            </div>
+            <div class="gs-item">
+                <h4>24 Hrs</h4>
+                <p>Response Time</p>
+            </div>
+            <div class="gs-item">
+                <h4>98%</h4>
+                <p>Visa Success Rate</p>
+            </div>
+            <div class="gs-item">
+                <h4>5000+</h4>
+                <p>Students Placed</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========== MAIN CONTENT ========== -->
+    <section class="apply-main">
+
+        <!-- HOW IT WORKS -->
+        <div class="section-head" data-aos="fade-up">
+            <span class="sec-tag">HOW IT WORKS</span>
+            <h2>Simple <span>4-Step Process</span></h2>
+            <div class="gold-divider"></div>
+        </div>
+
+        <div class="steps-grid" data-aos="fade-up" data-aos-delay="80">
+            <div class="step-box">
+                <div class="step-num">01</div>
+                <h4>Submit Your Application</h4>
+                <p>Fill out the form below with your academic background and goals.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-num">02</div>
+                <h4>Free Counseling Call</h4>
+                <p>Our expert counselor contacts you within 24 hours for a personalized session.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-num">03</div>
+                <h4>University Application</h4>
+                <p>We prepare and submit your TWU application with complete documentation support.</p>
+            </div>
+            <div class="step-box">
+                <div class="step-num">04</div>
+                <h4>Visa & Fly</h4>
+                <p>We handle your student visa file and prepare you for your departure to Canada.</p>
+            </div>
+        </div>
+
+        <!-- FORM + SIDEBAR -->
+        <div class="apply-layout flex  justify-center">
+
+            <!-- APPLICATION FORM -->
+            <div class="apply-form-wrap " data-aos="fade-right">
+                <div class="text-center padb-10">
+                    <h2 class="form-title">Application Form</h2>
+                    <p class="form-subtitle">All fields marked with <span style="color:#ef4444;">*</span> are required.
+                        We'll respond within 24 hours.
+                    </p>
+                </div>
+
+                <form id="applyForm" novalidate>
+
+                    <!-- Personal Info -->
+                    <div class="form-section-label"><i class="fa-solid fa-user" style="margin-right:8px;"></i>Personal
+                        Information</div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>First Name <span>*</span></label>
+                            <input type="text" class="form-control" placeholder="Your first name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Last Name <span>*</span></label>
+                            <input type="text" class="form-control" placeholder="Your last name" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email Address <span>*</span></label>
+                            <input type="email" class="form-control" placeholder="your@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone / WhatsApp <span>*</span></label>
+                            <input type="tel" class="form-control" placeholder="+1 000 000 0000" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Date of Birth</label>
+                            <input type="date" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label>Nationality / Country <span>*</span></label>
+                            <input type="text" class="form-control" placeholder="Your country" required>
+                        </div>
+                    </div>
+
+                    <!-- Academic Info -->
+                    <div class="form-section-label"><i class="fa-solid fa-graduation-cap"
+                            style="margin-right:8px;"></i>Academic Background</div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Highest Qualification <span>*</span></label>
+                            <select class="form-control" required>
+                                <option value="" disabled selected>Select qualification</option>
+                                <option>High School / O-Level</option>
+                                <option>A-Level / Foundation</option>
+                                <option>Bachelor's Degree</option>
+                                <option>Master's Degree</option>
+                                <option>Diploma / Certificate</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>English Proficiency</label>
+                            <select class="form-control">
+                                <option value="" disabled selected>Select level</option>
+                                <option>IELTS — 6.0+</option>
+                                <option>IELTS — 6.5+</option>
+                                <option>IELTS — 7.0+</option>
+                                <option>TOEFL iBT 80+</option>
+                                <option>PTE 50+</option>
+                                <option>Not yet taken</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Program Interest -->
+                    <div class="form-section-label"><i class="fa-solid fa-book-open"
+                            style="margin-right:8px;"></i>Program & Study Preference</div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Program of Interest <span>*</span></label>
+                            <select class="form-control" required>
+                                <option value="" disabled selected>Select program</option>
+                                <option>Business Administration (BBA)</option>
+                                <option>Nursing — BSN</option>
+                                <option>Computing Science (BSc)</option>
+                                <option>Psychology (BA)</option>
+                                <option>Education — BEd</option>
+                                <option>Biology / Biotechnology</option>
+                                <option>Leadership — MA</option>
+                                <option>International Studies</option>
+                                <option>Media & Communication</option>
+                                <option>Game Development</option>
+                                <option>Human Kinetics / Sport Management</option>
+                                <option>Pre-Law Certificate</option>
+                                <option>Other / Not Sure Yet</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Preferred Intake</label>
+                            <select class="form-control">
+                                <option value="" disabled selected>Select intake</option>
+                                <option>September 2025</option>
+                                <option>January 2026</option>
+                                <option>May 2026</option>
+                                <option>September 2026</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Study Level</label>
+                            <select class="form-control">
+                                <option value="" disabled selected>Select level</option>
+                                <option>Undergraduate (Bachelor's)</option>
+                                <option>Graduate (Master's)</option>
+                                <option>Certificate / Diploma</option>
+                                <option>Degree Completion</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Budget Range (CAD/year)</label>
+                            <select class="form-control">
+                                <option value="" disabled selected>Select range</option>
+                                <option>Under $20,000</option>
+                                <option>$20,000 – $30,000</option>
+                                <option>$30,000 – $40,000</option>
+                                <option>Above $40,000</option>
+                                <option>Need Scholarship Support</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Services needed -->
+                    <div class="form-section-label"><i class="fa-solid fa-hand-holding-heart"
+                            style="margin-right:8px;"></i>Services You Need</div>
+
+                    <div class="check-group">
+                        <label class="check-item">
+                            <input type="checkbox" checked>
+                            <span>University Admissions Guidance</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox" checked>
+                            <span>Student Visa (Study Permit) Assistance</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox">
+                            <span>Scholarship & Financial Aid Support</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox">
+                            <span>SOP / Document Preparation</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox">
+                            <span>Career Counseling & Post-Graduation Planning</span>
+                        </label>
+                        <label class="check-item">
+                            <input type="checkbox">
+                            <span>Accommodation Assistance</span>
+                        </label>
+                    </div>
+
+                    <!-- Message -->
+                    <div class="form-section-label"><i class="fa-solid fa-comment-dots"
+                            style="margin-right:8px;"></i>Additional Information</div>
+
+                    <div class="form-group">
+                        <label>Tell Us About Your Goals</label>
+                        <textarea class="form-control"
+                            placeholder="Share your academic background, goals, or any questions you have for our counselors..."></textarea>
+                    </div>
+
+                    <!-- Terms -->
+                    <label class="check-item" style="margin-bottom:20px;font-size:13px;">
+                        <input type="checkbox" required>
+                        <span>I agree to be contacted by MYERT Corps Inc. regarding my application. I understand this is
+                            a free service with no obligation.</span>
+                    </label>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        Submit My Application
+                    </button>
+
+                    <div class="success-msg" id="successMsg">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <h4>Application Submitted Successfully!</h4>
+                        <p>Thank you! Our counselor will contact you within 24 hours with your personalized study plan.
+                        </p>
+                    </div>
+
+                    <p class="form-note">
+                        <i class="fa-solid fa-lock" style="color:var(--gold);margin-right:5px;"></i>
+                        Your information is secure and will never be shared with third parties.
+                    </p>
+
+                </form>
+            </div>
+
+        </div>
+        <!-- end apply-layout -->
+
+    </section>
+
+
+    <!-- ========== TESTIMONIALS ========== -->
+    <section class="testi-section">
+        <div class="testi-inner">
+            <div class="section-head" data-aos="fade-up">
+                <span class="sec-tag" style="color:var(--gold);">SUCCESS STORIES</span>
+                <h2 style="color:#fff;">Students Who Applied &<br><span>Changed Their Lives</span></h2>
+                <div class="gold-divider"></div>
+            </div>
+            <div class="testi-grid">
+                <div class="testi-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i></div>
+                    <p>"I applied through MYERT's online form and received a call the same day. Within 3 months I had my
+                        offer letter from TWU and visa approved. The process was incredibly smooth!"</p>
+                    <div class="testi-user">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Student">
+                        <div>
+                            <h5>David Mensah</h5>
+                            <span>Computing Science, TWU — Ghana</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-card" data-aos="fade-up" data-aos-delay="80">
+                    <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i></div>
+                    <p>"The MYERT team helped me with my SOP, documents, and visa file. I was worried about the process
+                        but they made it so simple. I'm now a nursing student at TWU!"</p>
+                    <div class="testi-user">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Student">
+                        <div>
+                            <h5>Priya Sharma</h5>
+                            <span>Nursing BSN, TWU — India</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-card" data-aos="fade-up" data-aos-delay="160">
+                    <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+                            class="fa-solid fa-star"></i></div>
+                    <p>"I didn't know where to start. MYERT guided me step by step — from choosing my program to
+                        arriving in Canada. The team genuinely cared about my success."</p>
+                    <div class="testi-user">
+                        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Student">
+                        <div>
+                            <h5>Emmanuel Osei</h5>
+                            <span>MA Leadership, TWU — Nigeria</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========== CTA ========== -->
+    <section class="cta-section">
+        <div class="cta-band" data-aos="fade-up">
+            <div class="cta-inner">
+                <div class="cta-pulse-badge">
+                    <div class="cta-dot"></div>
+                    ADMISSIONS OPEN — 2025 / 2026
+                </div>
+                <h2>Still Have Questions? <span>Talk to Us — Free</span></h2>
+                <p>Our expert counselors are available to answer every question about programs, visas, costs, and
+                    scholarships. No obligation, no pressure.</p>
+                <div class="cta-btns">
+                    <a href="index.html#contact" class="btn-gold">Book Free Consultation</a>
+                    <a href="courses.html" class="btn-outline">Explore Programs</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- WhatsApp + Contact Floating Buttons -->
+    <div class="floating-btns">
+
+        <a href="https://wa.me/16048074723" target="_blank" class="float-btn float-whatsapp" title="Chat on WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+
+        <a href="contact.html" class="float-btn float-contact" title="Contact Us">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+
+    </div>
+
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-[#07152d] paddfoot">
+
+        <div class="mx-auto px-6 lg:px-10">
+
+            <!-- Footer Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 padtp">
+
+                <!-- About -->
+                <div>
+
+                    <img src="images/footer.png" alt="MYERT Logo" class="marbttm footimghad">
+
+                    <p class="text-white leading-relaxed marbttm">
+
+                        MYERT Corps Inc. is a trusted overseas education consultancy
+                        helping students achieve global academic success.
+
+                    </p>
+
+                    <!-- Social -->
+                    <div class="flex gap-4">
+
+                        <a href="https://www.facebook.com/centrelsd/videos/leadership-that-transforms-communities-not-leaders-who-accumulate-wealthdr-georg/811775314991868/"
+                            class="social-icon">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+
+                        <a href="https://www.instagram.com/p/DVNhY88DNuK/" class="social-icon">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/imbenzi-george-ma-ll-m-paa-ph-d-415402232/overlay/contact-info/"
+                            class="social-icon">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+
+                        <a href="https://www.youtube.com/watch?v=aGjiYcA9Gac" class="social-icon">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+
+                    <h3 class="footer-title">
+
+                        Quick Links
+
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="courses.html">Course</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="#">Contact us</a></li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Countries -->
+                <div>
+
+                    <h3 class="footer-title">
+
+                        Study Destinations
+
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li><a href="#">Canada</a></li>
+                        <li><a href="#">United Kingdom</a></li>
+                        <li><a href="#">USA</a></li>
+                        <li><a href="#">Australia</a></li>
+                        <li><a href="#">Germany</a></li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+
+                    <h3 class="footer-title">
+
+                        Contact Info
+
+                    </h3>
+                    <ul class="footer-links footer-contact">
+
+                        <!-- Phone -->
+                        <li>
+
+                            <a href="tel:+116048074723">
+
+                                <span class="footer-contact-icon">
+                                    <i class="fa-solid fa-phone"></i>
+                                </span>
+
+                                +1 16048074723
+
+                            </a>
+
+                        </li>
+
+                        <!-- Email -->
+                        <li>
+
+                            <a href="mailto:info@myert.com">
+
+                                <span class="footer-contact-icon">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </span>
+
+                                info@myert.com
+
+                            </a>
+
+                        </li>
+
+                        <!-- Support -->
+                        <li>
+
+                            <a href="mailto:support@myert.com">
+
+                                <span class="footer-contact-icon">
+                                    <i class="fa-solid fa-headset"></i>
+                                </span>
+
+                                support@myert.com
+
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <!-- Bottom -->
+            <div class="border-t border-white pt-8 text-center text-white padtp">
+
+                © 2026 MYERT Corps Inc. All Rights Reserved.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <button id="scrollTopBtn"><i class="fa-solid fa-arrow-up"></i></button>
+
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true, offset: 50 });
+
+        // Form submit (apply.html specific — not in script.js)
+        document.getElementById('applyForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const btn = this.querySelector('.submit-btn');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.style.display = 'none';
+                document.getElementById('successMsg').style.display = 'block';
+                this.scrollIntoView({ behavior: 'smooth', block: 'end' });
+            }, 1800);
+        });
+    </script>
+
+    <!-- Shared JS (handles: sticky-nav, menu-btn, aboutToggle, aboutDropdown, scrollTopBtn) -->
+    <script src="js/script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true, offset: 50 });
+
+        // EMAILJS INIT
+        emailjs.init("Myo4-kZcBeAAnvA93");
+
+        // FORM SUBMIT
+        document.getElementById('applyForm').addEventListener('submit', function (e) {
+
+            e.preventDefault();
+
+            const btn = this.querySelector('.submit-btn');
+
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
+            btn.disabled = true;
+
+            // GET FORM VALUES
+            const formData = {
+                first_name: this.querySelectorAll('input')[0].value,
+                last_name: this.querySelectorAll('input')[1].value,
+                email: this.querySelectorAll('input')[2].value,
+                phone: this.querySelectorAll('input')[3].value,
+                dob: this.querySelectorAll('input')[4].value,
+                country: this.querySelectorAll('input')[5].value,
+
+                qualification: this.querySelectorAll('select')[0].value,
+                english_level: this.querySelectorAll('select')[1].value,
+
+                program: this.querySelectorAll('select')[2].value,
+                intake: this.querySelectorAll('select')[3].value,
+
+                study_level: this.querySelectorAll('select')[4].value,
+                budget: this.querySelectorAll('select')[5].value,
+
+                message: this.querySelector('textarea').value
+            };
+
+            // SEND EMAIL
+            emailjs.send(
+                "service_tiyb9em",
+                "template_opp6c2g",
+                formData
+            )
+
+                .then(function () {
+
+                    btn.style.display = 'none';
+
+                    document.getElementById('successMsg').style.display = 'block';
+
+                    document.getElementById('applyForm').reset();
+
+                })
+
+                .catch(function (error) {
+
+                    console.log(error);
+
+                    btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Submit My Application';
+
+                    btn.disabled = false;
+
+                    alert("Something went wrong. Please try again.");
+
+                });
+
+        });
+    </script>
+
+</body>
+
+</html>

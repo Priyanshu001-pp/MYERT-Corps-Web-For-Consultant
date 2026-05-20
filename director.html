@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Director Message | Dr. Imbenzi George | MYERT Corps Inc.</title>
+    <meta name="description"
+        content="A personal message from Dr. Imbenzi George, President & CEO of MYERT Corps Inc. — inspiring international students to pursue global education excellence." />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        :root {
+            --navy: #0A1F44;
+            --navy-mid: #1a3a6b;
+            --navy-dark: #07152d;
+            --gold: #D4AF37;
+            --gold-light: rgba(212, 175, 55, 0.14);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* ===== HERO ===== */
+        .dir-hero {
+            min-height: 85vh;
+            background:
+                linear-gradient(135deg, rgba(7, 21, 45, 0.96) 0%, rgba(10, 31, 68, 0.90) 55%, rgba(26, 58, 107, 0.86) 100%),
+                url('images/hero.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 140px 20px 80px;
+        }
+
+        .dir-hero::before {
+            content: '';
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+            top: -220px;
+            right: -180px;
+            pointer-events: none;
+        }
+
+        .dir-hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            bottom: -120px;
+            left: -100px;
+            pointer-events: none;
+        }
+
+        /* ===== HERO BADGE ===== */
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold);
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+        }
+
+        /* ===== GOLD STRIP ===== */
+        .stat-strip {
+            background: var(--gold);
+            padding: 22px 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item h4 {
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1;
+        }
+
+        .stat-item p {
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(10, 31, 68, 0.72);
+            margin-top: 4px;
+        }
+
+        /* ===== SECTION TAG ===== */
+        .sec-tag {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            position: relative;
+            padding-left: 38px;
+            display: inline-block;
+        }
+
+        .sec-tag::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 26px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .gold-divider {
+            width: 60px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 2px;
+            margin: 16px auto 0;
+        }
+
+        /* ===== DIRECTOR CARD (main message section) ===== */
+        .dir-photo-wrap {
+            position: relative;
+        }
+
+        .dir-photo-wrap img {
+            border-radius: 28px;
+            width: 100%;
+            object-fit: cover;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.18);
+        }
+
+        .dir-credential-badge {
+            position: absolute;
+            bottom: -88px;
+            left: 108px;
+            background: var(--navy);
+            color: #fff;
+            border-radius: 18px;
+            padding: 18px 28px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            z-index: 5;
+        }
+
+        .dir-credential-badge p:first-child {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .dir-credential-badge p:last-child {
+            font-size: 12px;
+            color: #e4e5e7;
+            margin-top: 3px;
+        }
+
+        /* ===== QUOTE BLOCK ===== */
+        .quote-block {
+            background: var(--navy);
+            border-radius: 24px;
+            padding: 40px 44px;
+            position: relative;
+            overflow: hidden;
+            margin: 32px 0;
+        }
+
+        .quote-block::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 24px;
+            font-size: 120px;
+            color: rgba(212, 175, 55, 0.2);
+            font-family: 'Playfair Display', serif;
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .quote-block p {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-style: italic;
+            color: #e5e7eb;
+            line-height: 1.75;
+            position: relative;
+            z-index: 2;
+        }
+
+        .quote-block .quote-attr {
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-style: normal;
+            color: var(--gold);
+            font-weight: 600;
+            margin-top: 16px;
+        }
+
+        /* ===== MESSAGE PARAGRAPHS ===== */
+        .message-body p {
+            font-size: 16px;
+            color: #374151;
+            line-height: 1.9;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .message-body p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ===== SIGNATURE ===== */
+        .signature-block {
+            margin-top: 36px;
+            padding-top: 28px;
+            border-top: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .sig-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gold);
+        }
+
+        .sig-name {
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--navy);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .sig-title {
+            font-size: 16px;
+            color: #9ca3af;
+            margin-top: 4px;
+        }
+
+        .sig-creds {
+            margin-top: 14px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .sig-cred {
+            font-size: 11px;
+            font-weight: 600;
+            background: var(--gold-light);
+            color: #8a6d10;
+            padding: 3px 12px;
+            border-radius: 999px;
+        }
+
+        /* ===== VALUE CARDS ===== */
+        .value-card {
+            background: #fff;
+            border-radius: 22px;
+            border: 1.5px solid #f0f0f0;
+            padding: 34px 28px;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+            text-align: justify;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            background: var(--navy);
+            box-shadow: 0 25px 60px rgba(212, 175, 55, 0.18);
+        }
+
+        .value-card:hover h3 {
+            color: white;
+        }
+
+        .value-card:hover p {
+            color: rgb(255, 255, 255);
+        }
+
+        .value-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .value-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 18px;
+            background: var(--gold-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: 0.4s;
+        }
+
+        .value-card:hover .value-icon {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .value-icon i {
+            font-size: 26px;
+            color: var(--gold);
+        }
+
+        .value-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .value-card p {
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.8;
+        }
+
+        /* ===== CREDENTIAL CARDS (dark bg) ===== */
+        .cred-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 30px 26px;
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            transition: 0.4s;
+        }
+
+        .cred-card:hover {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.06);
+            transform: translateY(-5px);
+        }
+
+        .cred-icon {
+            width: 52px;
+            height: 52px;
+            flex-shrink: 0;
+            border-radius: 14px;
+            background: rgba(212, 175, 55, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cred-icon i {
+            font-size: 22px;
+            color: var(--gold);
+        }
+
+        .cred-card h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .cred-card p {
+            font-size: 13px;
+            color: #ffffff;
+            line-height: 1.65;
+        }
+
+        /* ===== TIMELINE (Education/Career) ===== */
+        .tl-wrap {
+            position: relative;
+            padding-left: 36px;
+        }
+
+        .tl-wrap::before {
+            content: '';
+            position: absolute;
+            left: 9px;
+            top: 10px;
+            width: 2px;
+            height: calc(100% - 30px);
+            background: linear-gradient(to bottom, var(--gold) 0%, transparent 100%);
+        }
+
+        .tl-item {
+            position: relative;
+            padding-bottom: 32px;
+        }
+
+        .tl-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .tl-item::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 6px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--gold);
+            border: 3px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .tl-year {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gold);
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+
+        .tl-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 4px;
+        }
+
+        .tl-sub {
+            font-size: 13px;
+            color: #6b7280;
+            line-height: 1.65;
+        }
+
+        /* ===== ADMISSION BAND ===== */
+        .admission-band {
+            background: linear-gradient(135deg, var(--navy) 0%, #1a3a6b 55%, #07152d 100%);
+            border-radius: 32px;
+            padding: 80px 60px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .admission-band::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.18) 0%, transparent 70%);
+            top: -200px;
+            right: -150px;
+        }
+
+        .admission-band::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+            bottom: -100px;
+            left: -60px;
+        }
+
+        /* ===== SCROLL BTN ===== */
+        /* #scrollTopBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 25px;
+            width: 55px;
+            height: 55px;
+            border: none;
+            border-radius: 50%;
+            background: var(--gold);
+            color: #000;
+            font-size: 20px;
+            cursor: pointer;
+            display: none;
+            z-index: 999;
+            transition: 0.3s;
+        }
+
+        #scrollTopBtn:hover {
+            transform: translateY(-5px);
+        } */
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.3);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .admission-band {
+                padding: 50px 24px;
+            }
+
+            .dir-credential-badge {
+                bottom: -18px;
+                left: 16px;
+                padding: 14px 18px;
+            }
+
+            .quote-block {
+                padding: 28px 24px;
+            }
+
+            .quote-block p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-white text-gray-900 overflow-x-hidden">
+
+    <!-- ========== NAVBAR ========== -->
+    <header class="fixed w-full top-0 left-0 z-50 navbar bg-white">
+
+        <div class="mx-auto">
+
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+
+                    <img src="images/logo.png" alt="MYERT Logo" class="h-16 w-auto">
+
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center gap-8">
+
+                    <a href="index.html" class="nav-link">Home</a>
+                    <div class="relative">
+                        <button id="aboutToggle" class="nav-link flex items-center gap-2 font-semibold">
+
+                            About
+
+                            <i id="aboutArrow" class="fa-solid fa-chevron-down text-[11px] transition duration-300">
+                            </i>
+
+                        </button>
+
+                        <!-- Dropdown -->
+                        <div id="aboutDropdown"
+                            class="absolute top-[48px] left-[-20px] backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] border border-gray-100 overflow-hidden opacity-0 invisible translate-y-4 transition-all duration-300 z-50 rounded-md"
+                            <!-- About -->
+                            <a href="about.html"
+                                class="block hover:bg-[#D4AF37] rounded-md transition duration-300 group">
+
+                                <div>
+
+                                    <h4 class="font-semibold text-[#0A1F44] group-hover:text-white">
+
+                                        About MYERT
+
+                                    </h4>
+
+
+                                </div>
+
+                            </a>
+
+                            <!-- Director Message -->
+                            <a href="director.html"
+                                class="block px-6 py-5 hover:bg-[#D4AF37] hover:rounded-xl transition duration-300 group  rounded-md">
+
+                                <div>
+
+                                    <h4 class="font-semibold text-[#0A1F44] group-hover:text-white">
+
+                                        Director Message
+
+                                    </h4>
+
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+                    <a href="courses.html" class="nav-link">Course</a>
+
+                    <a href="career.html" class="nav-link">Career</a>
+
+                    <a href="news.html" class="nav-link">News</a>
+
+                    <a href="Faq.html" class="nav-link">FAQ</a>
+
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+
+                    <a href="apply.html" class="nav-link">Apply Now</a>
+
+                    <!-- Apply Now Button -->
+                    <a href="contact.html"
+                        class="bg-yellow-500 hover:bg-yellow-400 text-black contact-btn rounded-full font-semibold transition duration-300 shadow-xl inline-flex items-center justify-center whitespace-nowrap hover:scale-105">
+
+                        Contact us
+
+                    </a>
+
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-btn" class="lg:hidden text-black text-2xl">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#0A1F44] space-y-4">
+
+            <a href="index.html" class="mobile-link active marleft">Home</a>
+            <a href="about.html" class="mobile-link marleft">About</a>
+            <a href="courses.html" class="mobile-link marleft">course</a>
+            <a href="career.html" class="mobile-link marleft">career</a>
+            <a href="news.html" class="mobile-link marleft">News</a>
+            <a href="Faq.html" class="mobile-link marleft">FAQ</a>
+            <a href="gallery.html" class="mobile-link marleft">Gallery</a>
+            <a href="apply.html" class="mobile-link marleft marbttm">Apply Now</a>
+
+
+            <a href="contact.html" class=" bg-yellow-400 text-black font-semibold marleft paddmob">
+                Contact us
+            </a>
+
+        </div>
+
+    </header>
+    <!-- ========== HERO ========== -->
+    <section class="dir-hero">
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center flex flex-col items-center">
+            <div class="hero-badge" data-aos="fade-down">
+                <i class="fa-solid fa-user-tie"></i>
+                PRESIDENT & CEO — MYERT CORPS INC.
+            </div>
+
+            <h1 class="text-2xl lg:text-5xl font-black text-white leading-tight mb-6" data-aos="fade-up"
+                data-aos-delay="100">
+                A Message From<br>
+                <span class="text-yellow-400" style="font-family:'Playfair Display',serif;">Dr. Imbenzi George</span>
+            </h1>
+
+            <p class="text-gray-300 text-lg leading-relaxed max-w-3xl mx-auto marbttm text-center" data-aos-delay="200">
+                A visionary educator, leadership expert, and global advocate for international education — dedicated to
+                transforming student lives through access to world-class academic opportunities.
+            </p>
+
+            <div class="flex flex-wrap gap-4 justify-center marbttm " data-aos="fade-up" data-aos-delay="300">
+                <a href="#message"
+                    class="bg-yellow-500 hover:bg-yellow-400 text-black padsmlr rounded-full font-bold transition duration-300 hover:scale-105 shadow-2xl">
+                    Read Full Message &nbsp;<i class="fa-solid fa-arrow-down"></i>
+                </a>
+                <a href="index.html#contact"
+                    class="border-2 border-white/50 hover:border-white text-white padsmlr rounded-full font-semibold transition duration-300 hover:bg-white/10">
+                    Book Consultation
+                </a>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 " data-aos="fade-up" data-aos-delay="400">
+                <span
+                    class="bg-white/10 border border-white/20 text-white text-sm px-5 py-2 rounded-full backdrop-blur-sm padsmlr"><i
+                        class="fa-solid fa-graduation-cap text-yellow-400 mr-2"></i> Ph.D. Education Leadership</span>
+                <span
+                    class="bg-white/10 border border-white/20 text-white text-sm px-5 py-2 rounded-full backdrop-blur-sm padsmlr"><i
+                        class="fa-solid fa-gavel text-yellow-400 mr-2"></i> LL.M. International Law</span>
+                <span
+                    class="bg-white/10 border border-white/20 text-white text-sm px-5 py-2 rounded-full backdrop-blur-sm padsmlr"><i
+                        class="fa-solid fa-award text-yellow-400 mr-2"></i> 30+ Years Experience</span>
+                <span
+                    class="bg-white/10 border border-white/20 text-white text-sm px-5 py-2 rounded-full backdrop-blur-sm padsmlr"><i
+                        class="fa-solid fa-globe text-yellow-400 mr-2"></i> Global Impact</span>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========== GOLD STAT STRIP ========== -->
+    <div class="stat-strip">
+        <div class="mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="stat-item">
+                <h4>5000+</h4>
+                <p>Students Transformed</p>
+            </div>
+            <div class="stat-item">
+                <h4>30+</h4>
+                <p>Years of Leadership</p>
+            </div>
+            <div class="stat-item">
+                <h4>20+</h4>
+                <p>Countries Served</p>
+            </div>
+            <div class="stat-item">
+                <h4>98%</h4>
+                <p>Visa Success Rate</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========== DIRECTOR INTRODUCTION ========== -->
+    <section class="py-24 bg-white paddinglr">
+        <div class="mx-auto paddinglr ">
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+
+                <!-- Left: Photo + credentials -->
+                <div data-aos="fade-right">
+                    <div class="dir-photo-wrap">
+                        <img src="images/imbenzi_george2.png" alt="Dr. Imbenzi George" style="height:700px;">
+                        <div class="dir-credential-badge">
+                            <p class="text-lg">Dr. Imbenzi George</p>
+                            <p>MA · LL.M · PAA · Ph.D. — President & CEO</p>
+                        </div>
+                    </div>
+
+                    <!-- Social proof strip -->
+                    <!-- <div class="flex gap-4 mt-12 pt-2">
+                    <a href="https://www.linkedin.com/in/imbenzi-george-ma-ll-m-paa-ph-d-415402232/" target="_blank"
+                        class="flex-1 flex items-center justify-center gap-2 bg-[#0A1F44] text-white py-3 rounded-2xl font-semibold text-sm transition duration-300 hover:bg-[#D4AF37] hover:text-black">
+                        <i class="fa-brands fa-linkedin-in"></i> LinkedIn
+                    </a>
+                    <a href="https://www.facebook.com/centrelsd/videos/811775314991868/" target="_blank"
+                        class="flex-1 flex items-center justify-center gap-2 bg-[#f8fafc] border border-gray-200 text-[#0A1F44] py-3 rounded-2xl font-semibold text-sm transition duration-300 hover:border-[#D4AF37] hover:text-[#D4AF37]">
+                        <i class="fa-brands fa-facebook-f"></i> Facebook
+                    </a>
+                    <a href="https://www.youtube.com/watch?v=aGjiYcA9Gac" target="_blank"
+                        class="flex-1 flex items-center justify-center gap-2 bg-[#f8fafc] border border-gray-200 text-[#0A1F44] py-3 rounded-2xl font-semibold text-sm transition duration-300 hover:border-[#D4AF37] hover:text-[#D4AF37]">
+                        <i class="fa-brands fa-youtube"></i> YouTube
+                    </a>
+                </div> -->
+                </div>
+
+                <!-- Right: Introduction content -->
+                <div data-aos="fade-left">
+                    <span class="sec-tag">ABOUT THE DIRECTOR</span>
+                    <h2 class="text-3xl lg:text-4xl font-bold text-[#0A1F44] mb-6 leading-tight">
+                        A Visionary Leader in<br>
+                        <span class="text-yellow-500" style="font-family:'Playfair Display',serif;"> Global
+                            Education</span>
+                    </h2>
+
+                    <p class="text-gray-600 leading-relaxed text-justify mb-5">
+                        Dr. Imbenzi George is a distinguished educator, leadership scholar, and global education
+                        advocate with over 30 years of experience spanning higher education, international law, and
+                        public administration. As the founder and President & CEO of MYERT Corps Inc., he has dedicated
+                        his career to creating pathways that connect ambitious students with world-class universities
+                        and life-changing career opportunities.
+                    </p>
+
+                    <p class="text-gray-600 leading-relaxed text-justify mb-5">
+                        Holding a Ph.D. in Education Leadership alongside qualifications in International Law (LL.M.),
+                        Public Administration and Accountability (PAA), and a Master of Arts — Dr. George brings rare
+                        academic depth and real-world experience to every student interaction. His partnerships with
+                        globally recognized institutions, most notably Trinity Western University in Canada, reflect his
+                        unwavering belief in the transformative power of quality education.
+                    </p>
+
+                    <p class="text-gray-600 leading-relaxed text-justify mb-8 padb-20">
+                        Under his leadership, MYERT Corps Inc. has guided over 5,000 students from 20+ countries to
+                        achieve their international education dreams — with a 98% student visa success rate and hundreds
+                        of successful university placements annually.
+                    </p>
+
+                    <!-- Feature boxes -->
+                    <div class="grid sm:grid-cols-2 gap-4 ">
+                        <div class="feature-box"><i class="fa-solid fa-check"></i><span>Ph.D. Education
+                                Leadership</span></div>
+                        <div class="feature-box"><i class="fa-solid fa-check"></i><span>LL.M. International Law</span>
+                        </div>
+                        <div class="feature-box"><i class="fa-solid fa-check"></i><span>30+ Years Global
+                                Experience</span></div>
+                        <div class="feature-box"><i class="fa-solid fa-check"></i><span>TWU Partnership Lead</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========== DIRECTOR MESSAGE (MAIN) ========== -->
+    <section id="message" class="py-24 bg-[#f8fafc] paddinglr">
+        <div class="paddinglr mx-auto">
+
+            <div class="text-center mb-16 padb-20" data-aos="fade-up">
+                <span class="sec-tag">DIRECTOR'S MESSAGE</span>
+                <h2 class="text-4xl font-bold text-[#0A1F44] mt-4 mb-2">
+                    Words From <span class="text-yellow-500" style="font-family:'Playfair Display',serif;">Dr. Imbenzi
+                        George</span>
+                </h2>
+                <div class="gold-divider"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-5 gap-14 items-start">
+
+                <!-- Message Content (3/5) -->
+                <div class="lg:col-span-3" data-aos="fade-right">
+
+                    <!-- Opening quote -->
+                    <div class="quote-block">
+                        <p>Education has the power to transform not just individuals, but entire communities, nations,
+                            and future generations. At MYERT Corps Inc., we exist to make that transformation possible
+                            for every student who dares to dream beyond borders.</p>
+                        <span class="quote-attr">— Dr. Imbenzi George, President & CEO</span>
+                    </div>
+
+                    <div class="message-body">
+
+                        <p>
+                            Dear Students, Parents, and Partners,
+                        </p>
+
+                        <p>
+                            It is my great honor to welcome you to MYERT Corps Inc., where we are committed to helping
+                            students achieve their dreams through world-class international education opportunities.
+                        </p>
+
+                        <p>
+                            For over three decades, we have guided students toward globally recognized universities and
+                            career-focused academic pathways that open doors to leadership, innovation, and long-term
+                            success.Through our partnership with Trinity Western University, students gain access to
+                            internationally respected programs in business, nursing, computing science, education,
+                            leadership, and the arts.
+                        </p>
+
+                        <p>
+                            Canada provides exceptional opportunities for international students through high-quality
+                            education, multicultural communities, and strong career and immigration pathways. Our
+                            experienced team is here to support you at every stage — from admissions and visa guidance
+                            to career counseling and future planning.
+                        </p>
+
+                        <p>
+                            At MYERT Corps Inc., we do more than assist with university applications — we help students
+                            build meaningful futures with confidence and global opportunities. Your dream of studying
+                            abroad is achievable, and we are ready to guide you on that journey.
+                            The world is waiting for your potential. Let us help you reach it.
+
+
+                        </p>
+
+
+
+                    </div>
+
+                    <!-- Signature -->
+                    <div class="signature-block paddinglr">
+                        <img src="images/imbenzi_george.png" alt="Dr. Imbenzi George" class="sig-avatar">
+                        <div>
+                            <p class="sig-name">Dr. Imbenzi George</p>
+                            <p class="sig-title">President & CEO — MYERT Corps Inc.</p>
+                            <div class="sig-creds">
+                                <span class="sig-cred">MA</span>
+                                <span class="sig-cred">LL.M</span>
+                                <span class="sig-cred">PAA</span>
+                                <span class="sig-cred">Ph.D.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Right Sidebar (2/5) -->
+                <div class="lg:col-span-2 space-y-10" data-aos="fade-left" data-aos-delay="100">
+
+                    <!-- Quick credentials -->
+                    <div class="bg-white rounded-3xl border border-gray-100 paddinglr marb shadow-sm">
+                        <h4 class="text-xl font-bold text-[#0A1F44] marb flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-lg bg-yellow-400/20 flex items-center justify-center"><i
+                                    class="fa-solid fa-id-badge text-yellow-600 text-lg"></i></span>
+                            Academic Credentials
+                        </h4>
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-5">
+                                <div
+                                    class="w-9 h-9 rounded-xl bg-[#0A1F44]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-graduation-cap text-[#0A1F44] text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="font-700 text-[#0A1F44] font-semibold text-lg">Doctor of Philosophy
+                                        (Ph.D.)</p>
+                                    <p class="text-sm text-gray-500 mt-0.5">Education Leadership & Policy</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div
+                                    class="w-9 h-9 rounded-xl bg-[#0A1F44]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-gavel text-[#0A1F44] text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-[#0A1F44] text-lg">LL.M. — Master of Laws</p>
+                                    <p class="text-sm text-gray-500 mt-0.5">International & Constitutional Law</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div
+                                    class="w-9 h-9 rounded-xl bg-[#0A1F44]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-landmark text-[#0A1F44] text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-[#0A1F44] text-xl">PAA — Public Administration</p>
+                                    <p class="text-sm text-gray-500 mt-0.5">Accountability & Governance</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div
+                                    class="w-9 h-9 rounded-xl bg-[#0A1F44]/10 flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-book text-[#0A1F44] text-lg"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-[#0A1F44] text-xl">Master of Arts (MA)</p>
+                                    <p class="text-sm text-gray-500 mt-0.5">Leadership & Education Studies</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Key focus areas -->
+                    <div class="bg-[#0A1F44] rounded-3xl paddinglr marb">
+                        <h4 class="text-2xl font-bold text-white mb-6">Leadership Focus Areas</h4>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-2 h-2 rounded-full bg-yellow-400 flex-shrink-0"></div>
+                                <p class="text-gray-300 text-xl">International Education Policy & Development</p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-2 h-2 rounded-full bg-yellow-400 flex-shrink-0"></div>
+                                <p class="text-gray-300 text-xl">Student Visa Strategy & Immigration Law</p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-2 h-2 rounded-full bg-yellow-400 flex-shrink-0"></div>
+                                <p class="text-gray-300 text-xl">University Partnerships — Canada, USA, UK</p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-2 h-2 rounded-full bg-yellow-400 flex-shrink-0"></div>
+                                <p class="text-gray-300 text-xl">Transformational Leadership Development</p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-2 h-2 rounded-full bg-yellow-400 flex-shrink-0"></div>
+                                <p class="text-gray-300 text-xl">Career & Scholarship Counseling</p>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-2 h-2 rounded-full bg-yellow-400 flex-shrink-0"></div>
+                                <p class="text-gray-300 text-xl">Community & Public Sector Governance</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TWU Partnership highlight -->
+                    <div class="bg-white rounded-3xl border-2 border-yellow-400/30 paddinglr shadow-sm"
+                        style="background:rgba(212,175,55,0.05);">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-yellow-400/20 flex items-center justify-center">
+                                <i class="fa-solid fa-handshake text-yellow-600"></i>
+                            </div>
+                            <h4 class="font-bold text-[#0A1F44] text-base">TWU Partnership</h4>
+                        </div>
+                        <p class="text-lg text-gray-600 leading-relaxed">
+                            Dr. George's collaboration with <strong>Trinity Western University</strong>, Langley, Canada
+                            gives MYERT students access to 45+ internationally accredited programs with PGWP eligibility
+                            and PR pathways.
+                        </p>
+                        <a href="https://www.twu.ca" target="_blank"
+                            class="inline-flex items-center gap-2 mt-4 text-lg font-bold text-[#0A1F44] hover:text-yellow-600 transition duration-300">
+                            Learn about TWU <i class="fa-solid fa-arrow-right text-xs"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========== DR. GEORGE'S CORE VALUES ========== -->
+    <section class="py-24 bg-white paddinglr">
+        <div class="paddinglr mx-auto px-6 lg:px-10">
+
+            <div class="text-center padb-20 mx-auto mb-16" data-aos="fade-up">
+
+                <span class="sec-tag">
+                    GUIDING PHILOSOPHY
+                </span>
+
+                <h2 class="text-4xl font-bold text-[#0A1F44] marbttm">
+
+                    The Values That Drive
+                    <span class="text-yellow-500">
+                        Our Mission
+                    </span>
+
+                </h2>
+
+                <div class="gold-divider"></div>
+
+                <p class="text-gray-600  mx-auto mt-6 leading-relaxed text-center">
+
+                    Every decision at MYERT Corps Inc. is guided by Dr. George's foundational principles — rooted in
+                    integrity, excellence, and a genuine commitment to student transformation.
+
+                </p>
+
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+                <div class="value-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="value-icon"><i class="fa-solid fa-heart"></i></div>
+                    <h3>Student-First Always</h3>
+                    <p>Every student who walks through our doors is treated as an individual with unique dreams and
+                        potential. We personalize every counseling session, every application, and every conversation to
+                        serve their specific goals.</p>
+                </div>
+
+                <div class="value-card" data-aos="fade-up" data-aos-delay="80">
+                    <div class="value-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Integrity & Transparency</h3>
+                    <p>We believe honest guidance is the foundation of trust. We never make false promises. We give
+                        students clear, accurate information so they can make confident, informed decisions about their
+                        education and future.</p>
+                </div>
+
+                <div class="value-card" data-aos="fade-up" data-aos-delay="160">
+                    <div class="value-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                    <h3>Transformational Education</h3>
+                    <p>Education is more than a certificate. Dr. George believes in developing complete leaders — people
+                        who are academically excellent, ethically grounded, and equipped to contribute meaningfully to
+                        their communities.</p>
+                </div>
+
+                <div class="value-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="value-icon"><i class="fa-solid fa-globe"></i></div>
+                    <h3>Global Citizenship</h3>
+                    <p>International education breaks down cultural barriers and builds bridges between nations. We
+                        prepare students not just for global careers, but for lives of cross-cultural understanding and
+                        global contribution.</p>
+                </div>
+
+                <div class="value-card" data-aos="fade-up" data-aos-delay="80">
+                    <div class="value-icon"><i class="fa-solid fa-star"></i></div>
+                    <h3>Excellence Without Compromise</h3>
+                    <p>MYERT Corp's 98% visa success rate and thousands of successful placements reflect a relentless
+                        commitment to excellence — in the universities we partner with, the counseling we offer, and the
+                        results we deliver.</p>
+                </div>
+
+                <div class="value-card" data-aos="fade-up" data-aos-delay="160">
+                    <div class="value-icon"><i class="fa-solid fa-seedling"></i></div>
+                    <h3>Community Impact</h3>
+                    <p>Dr. George's leadership extends beyond MYERT — through public speaking, community development
+                        advocacy, and mentorship programs that inspire the next generation of global leaders across
+                        Africa and beyond.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========== CREDENTIALS & RECOGNITION ========== -->
+    <section class="py-24 bg-[#0A1F44] paddinglr">
+        <div class="mx-auto px-6 lg:px-10">
+
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="sec-tag" style="color:#D4AF37;">CREDENTIALS & RECOGNITION</span>
+                <h2 class="text-4xl font-bold text-white mt-4 mb-2">
+                    Academic Excellence &
+                    <span class="text-yellow-400"> Global Recognition</span>
+                </h2>
+                <div class="gold-divider"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <div class="cred-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="cred-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div>
+                        <h4>Ph.D. — Education Leadership</h4>
+                        <p>Doctorate in Education Leadership & Policy — equipping Dr. George with the academic rigor to
+                            guide thousands of students toward globally recognized education pathways.</p>
+                    </div>
+                </div>
+
+                <div class="cred-card" data-aos="fade-up" data-aos-delay="80">
+                    <div class="cred-icon"><i class="fa-solid fa-gavel"></i></div>
+                    <div>
+                        <h4>LL.M. — International Law</h4>
+                        <p>Master of Laws with specialization in international and constitutional law — providing expert
+                            knowledge of student immigration regulations, visa frameworks, and international legal
+                            structures.</p>
+                    </div>
+                </div>
+
+                <div class="cred-card" data-aos="fade-up" data-aos-delay="160">
+                    <div class="cred-icon"><i class="fa-solid fa-landmark"></i></div>
+                    <div>
+                        <h4>PAA — Public Administration</h4>
+                        <p>Certification in Public Administration & Accountability — reflecting Dr. George's deep
+                            commitment to ethical leadership, institutional governance, and accountable service
+                            delivery.</p>
+                    </div>
+                </div>
+
+                <div class="cred-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="cred-icon"><i class="fa-solid fa-book-open"></i></div>
+                    <div>
+                        <h4>Master of Arts (MA)</h4>
+                        <p>Advanced postgraduate qualification in Leadership and Education Studies — forming the
+                            foundation of MYERT's student-centered counseling philosophy and academic partnership
+                            strategy.</p>
+                    </div>
+                </div>
+
+                <div class="cred-card" data-aos="fade-up" data-aos-delay="80">
+                    <div class="cred-icon"><i class="fa-solid fa-handshake"></i></div>
+                    <div>
+                        <h4>TWU Strategic Partner</h4>
+                        <p>Official education partner of Trinity Western University — Canada's premier private
+                            university — giving MYERT students direct access to 45+ accredited programs and
+                            post-graduation work permit pathways.</p>
+                    </div>
+                </div>
+
+                <div class="cred-card" data-aos="fade-up" data-aos-delay="160">
+                    <div class="cred-icon"><i class="fa-solid fa-trophy"></i></div>
+                    <div>
+                        <h4>30+ Years of Impact</h4>
+                        <p>Over three decades of leadership in international education, community development, and
+                            public policy — with 5,000+ students guided to successful university admissions across 20+
+                            countries globally.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========== ADMISSION OPEN ========== -->
+    <section class="py-24 bg-white paddinglr">
+        <div class="mx-auto px-6" data-aos="fade-up">
+            <div class="admission-band">
+                <div class="relative z-10">
+
+                    <!-- Pulsing badge -->
+                    <div
+                        style="display:inline-flex;align-items:center;gap:10px;background:rgba(212,175,55,0.2);border:1px solid rgba(212,175,55,0.5);color:#D4AF37;padding:10px 22px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">
+                        <span
+                            style="width:10px;height:10px;border-radius:50%;background:#D4AF37;display:inline-block;animation:pulse 1.5s infinite;"></span>
+                        ADMISSIONS NOW OPEN — 2025 / 2026
+                    </div>
+
+                    <h2 class="text-2xl lg:text-5xl font-black text-white marbttm leading-tight">
+                        Ready to Begin Your<br>
+                        <span class="text-yellow-400" style="font-family:'Playfair Display',serif;">Global Education
+                            Journey?</span>
+                    </h2>
+
+                    <p class="text-white text-lg leading-relaxed  mx-auto marbttm">
+                        Dr. Imbenzi George and the MYERT Corps Inc. team are ready to guide you. Book your free
+                        consultation today and take the first step toward studying at Trinity Western University,
+                        Canada.
+                    </p>
+
+                    <!-- Quote -->
+                    <p class="text-yellow-400 text-base italic font-medium mx-auto marbttm"
+                        style="font-family:'Playfair Display',serif;">
+                        "The world is waiting for your contribution. Let us help you get there."
+                        <span class="block text-white text-sm font-normal mt-2 not-italic"
+                            style="font-family:'Poppins',sans-serif;">— Dr. Imbenzi George</span>
+                    </p>
+
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-6 mx-auto marbttm2">
+                        <div class="text-center">
+                            <p class="text-yellow-400 font-black text-3xl">45+</p>
+                            <p class="text-white text-sm mt-1">Programs</p>
+                        </div>
+                        <div class="text-center"
+                            style="border-left:1px solid rgba(255,255,255,0.15);border-right:1px solid rgba(255,255,255,0.15);">
+                            <p class="text-yellow-400 font-black text-3xl">98%</p>
+                            <p class="text-white text-sm mt-1">Visa Success</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-yellow-400 font-black text-3xl">Free</p>
+                            <p class="text-white text-sm mt-1">Consultation</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-5 justify-center marbttm2 ">
+                        <a href="index.html#contact"
+                            class="bg-yellow-500 hover:bg-yellow-400 text-black rounded-full font-bold text-base transition duration-300 hover:scale-105 shadow-2xl inline-block padsmlr">
+                            Book Free Consultation <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </a>
+                        <a href="courses.html"
+                            class="border-2 border-white/40 hover:border-white text-white rounded-full font-semibold text-base transition duration-300 inline-block hover:bg-white/10 padsmlr">
+                            Explore Programs
+                        </a>
+                    </div>
+
+                    <p class="text-white text-sm mt-8">
+                        <i class="fa-solid fa-clock text-yellow-400 mr-2"></i>
+                        Limited seats available — Applications close soon for 2025 intake
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp + Contact Floating Buttons -->
+    <div class="floating-btns">
+
+        <a href="https://wa.me/16048074723" target="_blank" class="float-btn float-whatsapp" title="Chat on WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+
+        <a href="contact.html" class="float-btn float-contact" title="Contact Us">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-[#07152d] paddfoot">
+
+        <div class="mx-auto px-6 lg:px-10">
+
+            <!-- Footer Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 padtp">
+
+                <!-- About -->
+                <div>
+
+                    <img src="images/footer.png" alt="MYERT Logo" class="footimghad marbttm">
+
+                    <p class="text-white leading-relaxed marbttm">
+
+                        MYERT Corps Inc. is a trusted overseas education consultancy
+                        helping students achieve global academic success.
+
+                    </p>
+
+                    <!-- Social -->
+                    <div class="flex gap-4">
+
+                        <a href="https://www.facebook.com/centrelsd/videos/leadership-that-transforms-communities-not-leaders-who-accumulate-wealthdr-georg/811775314991868/"
+                            class="social-icon">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+
+                        <a href="https://www.instagram.com/p/DVNhY88DNuK/" class="social-icon">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/imbenzi-george-ma-ll-m-paa-ph-d-415402232/overlay/contact-info/"
+                            class="social-icon">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+
+                        <a href="https://www.youtube.com/watch?v=aGjiYcA9Gac" class="social-icon">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+
+                    <h3 class="footer-title">
+
+                        Quick Links
+
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="courses.html">Course</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="#">Contact us</a></li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Countries -->
+                <div>
+
+                    <h3 class="footer-title">
+
+                        Study Destinations
+
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li><a href="#">Canada</a></li>
+                        <li><a href="#">United Kingdom</a></li>
+                        <li><a href="#">USA</a></li>
+                        <li><a href="#">Australia</a></li>
+                        <li><a href="#">Germany</a></li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+
+                    <h3 class="footer-title">
+
+                        Contact Info
+
+                    </h3>
+                    <ul class="footer-links footer-contact">
+
+                        <!-- Phone -->
+                        <li>
+
+                            <a href="tel:+116048074723">
+
+                                <span class="footer-contact-icon">
+                                    <i class="fa-solid fa-phone"></i>
+                                </span>
+
+                                +1 16048074723
+
+                            </a>
+
+                        </li>
+
+                        <!-- Email -->
+                        <li>
+
+                            <a href="mailto:info@myert.com">
+
+                                <span class="footer-contact-icon">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </span>
+
+                                info@myert.com
+
+                            </a>
+
+                        </li>
+
+                        <!-- Support -->
+                        <li>
+
+                            <a href="mailto:support@myert.com">
+
+                                <span class="footer-contact-icon">
+                                    <i class="fa-solid fa-headset"></i>
+                                </span>
+
+                                support@myert.com
+
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <!-- Bottom -->
+            <div class="border-t border-white pt-8 text-center text-white padtp">
+
+                © 2026 MYERT Corps Inc. All Rights Reserved.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <button id="scrollTopBtn"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- AOS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // AOS
+            if (typeof AOS !== "undefined") {
+                AOS.init({
+                    duration: 900,
+                    once: true,
+                    offset: 60
+                });
+            }
+
+            // MOBILE MENU
+            const menuBtn = document.getElementById("menu-btn");
+            const mobileMenu = document.getElementById("mobile-menu");
+
+            if (menuBtn && mobileMenu) {
+                menuBtn.addEventListener("click", () => {
+                    mobileMenu.classList.toggle("hidden");
+                });
+            }
+
+            // STICKY NAVBAR
+            const navbar = document.querySelector(".navbar");
+            const scrollBtn = document.getElementById("scrollTopBtn");
+
+            window.addEventListener("scroll", () => {
+
+                if (navbar) {
+                    navbar.classList.toggle("sticky-nav", window.scrollY > 50);
+                }
+
+                if (scrollBtn) {
+                    scrollBtn.style.display =
+                        window.scrollY > 300 ? "block" : "none";
+                }
+            });
+
+            // SCROLL TOP
+            if (scrollBtn) {
+                scrollBtn.addEventListener("click", () => {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: "smooth"
+                    });
+                });
+            }
+
+            // ABOUT DROPDOWN
+            const aT = document.getElementById("aboutToggle");
+            const aD = document.getElementById("aboutDropdown");
+            const aA = document.getElementById("aboutArrow");
+
+            if (aT && aD && aA) {
+
+                aT.addEventListener("click", (e) => {
+                    e.stopPropagation();
+
+                    aD.classList.toggle("opacity-0");
+                    aD.classList.toggle("invisible");
+                    aD.classList.toggle("translate-y-4");
+
+                    aA.classList.toggle("rotate-180");
+                });
+
+                document.addEventListener("click", (e) => {
+
+                    if (!aD.contains(e.target) && !aT.contains(e.target)) {
+
+                        aD.classList.add("opacity-0");
+                        aD.classList.add("invisible");
+                        aD.classList.add("translate-y-4");
+
+                        aA.classList.remove("rotate-180");
+                    }
+                });
+            }
+
+        });
+    </script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

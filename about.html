@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About Us | MYERT Corps Inc.</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        :root {
+            --navy: #0A1F44;
+            --navy-mid: #1a3a6b;
+            --navy-dark: #07152d;
+            --gold: #D4AF37;
+            --gold-light: rgba(212, 175, 55, 0.14);
+        }
+
+        /* ===== SECTION TAG ===== */
+        .sec-tag {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            position: relative;
+            padding-left: 38px;
+            display: inline-block;
+        }
+
+        .sec-tag::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 26px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .gold-divider {
+            width: 60px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 2px;
+            margin: 16px auto 0;
+        }
+
+        /* ===== STAT STRIP ===== */
+        .stat-strip {
+            background: var(--gold);
+            padding: 22px 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item h4 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1;
+        }
+
+        .stat-item p {
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(10, 31, 68, 0.72);
+            margin-top: 4px;
+        }
+
+        /* ===== GOAL / VISION CARDS ===== */
+        .goal-card {
+            background: #fff;
+            border-radius: 24px;
+            border: 1.5px solid #f0f0f0;
+            padding: 40px 32px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .goal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gold);
+            border-radius: 4px 0 0 4px;
+            transform: scaleY(0);
+            transition: transform 0.4s ease;
+            transform-origin: bottom;
+        }
+
+        .goal-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 30px 70px rgba(212, 175, 55, 0.18);
+        }
+
+        .goal-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .goal-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            background: var(--gold-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            transition: 0.4s;
+        }
+
+        .goal-card:hover .goal-icon {
+            background: var(--navy);
+        }
+
+        .goal-icon i {
+            font-size: 30px;
+            color: var(--gold);
+        }
+
+        .goal-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 14px;
+        }
+
+        .goal-card p {
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.8;
+        }
+
+        /* ===== FACILITY CARDS ===== */
+        .fac-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 22px;
+            padding: 36px 28px;
+            transition: 0.4s;
+            text-align: center;
+        }
+
+        .fac-card:hover {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.07);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.15);
+        }
+
+        .fac-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 22px;
+            transition: 0.4s;
+        }
+
+        .fac-card:hover .fac-icon {
+            background: var(--gold);
+        }
+
+        .fac-card:hover .fac-icon i {
+            color: var(--navy);
+        }
+
+        .fac-icon i {
+            font-size: 28px;
+            color: var(--gold);
+            transition: 0.4s;
+        }
+
+        .fac-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .fac-card p {
+            font-size: 13px;
+            color: #9ca3af;
+            line-height: 1.75;
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline-item {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .timeline-dot {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--gold-light);
+            border: 2px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-weight: 800;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .timeline-line {
+            position: relative;
+        }
+
+        .timeline-line::after {
+            content: '';
+            position: absolute;
+            left: 24px;
+            top: 56px;
+            width: 2px;
+            height: calc(100% - 16px);
+            background: linear-gradient(to bottom, var(--gold), transparent);
+        }
+
+        /* ===== ADMISSION BAND ===== */
+        .admission-band {
+            background: linear-gradient(135deg, var(--navy) 0%, #1a3a6b 60%, #07152d 100%);
+            border-radius: 32px;
+            padding: 80px 60px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .admission-band::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.18) 0%, transparent 70%);
+            top: -200px;
+            right: -150px;
+        }
+
+        .admission-band::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+            bottom: -100px;
+            left: -80px;
+        }
+
+        /* ===== TEAM CARD ===== */
+        .team-card {
+            background: #fff;
+            border-radius: 24px;
+            border: 1.5px solid #f0f0f0;
+            overflow: hidden;
+            transition: 0.4s;
+            text-align: center;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 30px 70px rgba(212, 175, 55, 0.2);
+        }
+
+        .team-img-wrap {
+            background: var(--gold-light);
+            padding: 32px;
+        }
+
+        .team-img-wrap img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto;
+            border: 4px solid var(--gold);
+        }
+
+        .team-body {
+            padding: 24px 20px 28px;
+        }
+
+        .team-body h4 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .team-body p {
+            font-size: 13px;
+            color: #9ca3af;
+            margin-bottom: 16px;
+        }
+
+        .team-body .tag {
+            display: inline-block;
+            background: var(--gold-light);
+            color: #8a6d10;
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* ===== STEP CARD ===== */
+        .step-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 32px 24px;
+            border: 1.5px solid #f0f0f0;
+            text-align: center;
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .step-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.15);
+        }
+
+        .step-num {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--navy);
+            color: var(--gold);
+            font-size: 20px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .step-card h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .step-card p {
+            font-size: 13px;
+            color: #6b7280;
+            line-height: 1.7;
+        }
+
+        .step-connector {
+            position: absolute;
+            top: 28px;
+            right: -22px;
+            color: var(--gold);
+            font-size: 18px;
+            z-index: 5;
+        }
+
+        /* ===== HERO BADGE ===== */
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold);
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+            margin-top: 28px;
+        }
+
+        /* ===== COUNTER ANIM ===== */
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stat-item {
+            animation: countUp 0.6s ease forwards;
+        }
+
+        @media (max-width: 768px) {
+            .admission-band {
+                padding: 50px 24px;
+            }
+
+            .step-connector {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-white text-gray-900 overflow-x-hidden">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="fixed w-full top-0 left-0 z-50 navbar bg-white">
+
+        <div class="mx-auto">
+
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+
+                    <img src="images/logo.png" alt="MYERT Logo" class="h-16 w-auto">
+
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center gap-8">
+
+                    <a href="index.html" class="nav-link">Home</a>
+                    <div class="relative">
+                        <button id="aboutToggle" class="nav-link flex items-center gap-2 font-semibold">
+
+                            About
+
+                            <i id="aboutArrow" class="fa-solid fa-chevron-down text-[11px] transition duration-300">
+                            </i>
+
+                        </button>
+
+                        <!-- Dropdown -->
+                        <div id="aboutDropdown"
+                            class="absolute top-[48px] left-[-20px] backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] border border-gray-100 overflow-hidden opacity-0  translate-y-4 transition-all duration-300 z-50 rounded-md">
+
+                            <!-- About -->
+                            <a href="about.html"
+                                class="block hover:bg-[#D4AF37] rounded-md transition duration-300 group">
+
+                                <div>
+
+                                    <h4 class="font-semibold text-[#0A1F44] group-hover:text-white">
+
+                                        About MYERT
+
+                                    </h4>
+
+
+                                </div>
+
+                            </a>
+
+                            <!-- Director Message -->
+                            <a href="director.html"
+                                class="block px-6 py-5 hover:bg-[#D4AF37] hover:rounded-xln transition duration-300 group  rounded-md">
+
+                                <div>
+
+                                    <h4 class="font-semibold text-[#0A1F44] group-hover:text-white">
+
+                                        Director Message
+
+                                    </h4>
+
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+                    <a href="courses.html" class="nav-link">Course</a>
+
+                    <a href="career.html" class="nav-link">Career</a>
+
+                    <a href="news.html" class="nav-link">News</a>
+
+                    <a href="Faq.html" class="nav-link">FAQ</a>
+
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+
+                    <a href="apply.html" class="nav-link">Apply Now</a>
+
+                    <!-- Apply Now Button -->
+                    <a href="contact.html"
+                        class="bg-yellow-500 hover:bg-yellow-400 text-black contact-btn rounded-full font-semibold transition duration-300 shadow-xl inline-flex items-center justify-center whitespace-nowrap hover:scale-105">
+
+                        Contact us
+
+                    </a>
+
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-btn" class="lg:hidden text-black text-2xl">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#0A1F44] space-y-4">
+
+            <a href="index.html" class="mobile-link active marleft">Home</a>
+            <a href="about.html" class="mobile-link marleft">About</a>
+            <a href="courses.html" class="mobile-link marleft">course</a>
+            <a href="career.html" class="mobile-link marleft">career</a>
+            <a href="news.html" class="mobile-link marleft">News</a>
+            <a href="Faq.html" class="mobile-link marleft">FAQ</a>
+            <a href="gallery.html" class="mobile-link marleft">Gallery</a>
+            <a href="apply.html" class="mobile-link marleft marbttm">Apply Now</a>
+
+
+            <a href="contact.html" class=" bg-yellow-400 text-black font-semibold marleft paddmob">
+                Contact us
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="min-h-[80vh] flex items-center justify-center relative overflow-hidden bg-[#07152d] paddinglr"
+        style="padding-top:80px;">
+        <!-- Decorative circles -->
+        <div
+            style="position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,0.15) 0%,transparent 70%);top:-200px;right:-150px;pointer-events:none;">
+        </div>
+        <div
+            style="position:absolute;width:350px;height:350px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,0.08) 0%,transparent 70%);bottom:-100px;left:-80px;pointer-events:none;">
+        </div>
+
+        <div class="absolute inset-0 bg-black/50"></div>
+
+        <div class="relative z-10 text-center text-white max-w-4xl mx-auto px-4" data-aos="fade-up">
+            <div class="hero-badge">
+                <i class="fa-solid fa-building-columns"></i>
+                ABOUT MYERT CORPS INC.
+            </div>
+            <h1 class="text-2xl lg:text-4xl font-black leading-tight marbttm">
+                Empowering Students For<br>
+                <span class="text-yellow-400">Global Success</span>
+            </h1>
+            <p class="text-lg text-gray-300 leading-relaxed pb-8 max-w-2xl mx-auto marbttm">
+                MYERT Corps Inc. is a trusted international education consultancy helping students achieve academic
+                excellence through global university admissions, career counseling, and study abroad pathways.
+            </p>
+            <div class="flex flex-wrap gap-4 justify-center marbttm">
+                <a href="#who-we-are"
+                    class="bg-yellow-500 hover:bg-yellow-400 text-black px-10 py-4 rounded-xl font-bold text-base transition duration-300 hover:scale-105 shadow-2xl padsmlr">
+                    Learn More &nbsp;<i class="fa-solid fa-arrow-down"></i>
+                </a>
+                <a href="#admission"
+                    class="border-2 border-white/50 hover:border-white text-white px-10 py-4 rounded-full font-semibold text-base transition duration-300 hover:bg-white/10 padsmlr">
+                    Apply Now
+                </a>
+            </div>
+            <!-- Trust badges -->
+            <div class="flex flex-wrap justify-center gap-3 mt-14" data-aos="fade-up" data-aos-delay="200 ">
+                <span
+                    class="bg-white/10 border border-white/20 text-white text-sm padsmlr rounded-full backdrop-blur-sm"><i
+                        class="fa-solid fa-check text-yellow-400 mr-3 "></i>Globally Accredited</span>
+                <span
+                    class="bg-white/10 border border-white/20 text-white text-sm padsmlr rounded-full backdrop-blur-sm"><i
+                        class="fa-solid fa-check text-yellow-400 mr-2"></i>98% Visa Success</span>
+                <span
+                    class="bg-white/10 border border-white/20 text-white text-sm padsmlr rounded-full backdrop-blur-sm"><i
+                        class="fa-solid fa-check text-yellow-400 mr-2"></i>Expert Counselors</span>
+                <span
+                    class="bg-white/10 border border-white/20 text-white text-sm padsmlr rounded-full backdrop-blur-sm"><i
+                        class="fa-solid fa-check text-yellow-400 mr-2"></i>30+ Years Experience</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= STAT STRIP ================= -->
+    <div class="stat-strip">
+
+        <div class="max-w-8xl mx-auto grid grid-cols-2 lg:grid-cols-5 gap-6">
+
+            <div class="stat-item">
+                <h4>5000+</h4>
+                <p>Students Guided</p>
+            </div>
+
+            <div class="stat-item">
+                <h4>98%</h4>
+                <p>Visa Success Rate</p>
+            </div>
+
+            <div class="stat-item">
+                <h4>45+</h4>
+                <p>Programs Available</p>
+            </div>
+
+            <div class="stat-item">
+                <h4>30+</h4>
+                <p>Years of Excellence</p>
+            </div>
+
+            <!-- NEW ITEM -->
+            <div class="stat-item">
+                <h4>20+</h4>
+                <p>Countries Covered</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= WHO WE ARE ================= -->
+    <section id="who-we-are" class="py-24 bg-white paddinglr">
+        <div class="mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <!-- Left -->
+            <div data-aos="fade-right">
+                <div class="relative">
+                    <img src="images/who.png" class="rounded-3xl shadow-2xl w-full object-cover"
+                        style="max-height:520px;">
+                    <!-- Floating badge -->
+                    <div class="absolute -bottom-6 -right-6 bg-[#0A1F44] text-white rounded-2xl padsmlr shadow-xl"
+                        style="z-index:5;">
+                        <p class="text-yellow-400 font-bold text-3xl">5000+</p>
+                        <p class="text-sm text-gray-300 mt-1">Students Placed Globally</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Right -->
+            <div data-aos="fade-left">
+                <span class="sec-tag">WHO WE ARE</span>
+                <h2 class="text-3xl lg:text-4xl font-bold text-[#0A1F44] mb-6 leading-tight marbttm">
+                    Building International<br>
+                    <span class="text-yellow-500">Education Opportunities</span>
+                </h2>
+                <p class="text-gray-600 leading-relaxed text-justify">
+                    MYERT Corps Inc. is a leading overseas education consultancy dedicated to guiding students toward
+                    internationally recognized universities and career opportunities. We believe every student deserves
+                    access to world-class education.
+                </p>
+                <p class="text-gray-600 leading-relaxed text-justify  marbttm">
+                    We specialize in admissions guidance, student visa support, scholarship assistance, career
+                    counseling, and partnerships with globally respected universities including Trinity Western
+                    University, Canada.
+                </p>
+                <div class="grid sm:grid-cols-2 gap-5">
+                    <div class="feature-box"><i class="fa-solid fa-check"></i><span>Global Network</span></div>
+                    <div class="feature-box"><i class="fa-solid fa-check"></i><span>Expert Visa Support</span></div>
+                    <div class="feature-box"><i class="fa-solid fa-check"></i><span>Career-Focused Programs</span></div>
+                    <div class="feature-box"><i class="fa-solid fa-check"></i><span>Scholarship Assistance</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= OUR GOALS / VISION CARDS ================= -->
+    <section class="py-24 bg-[#F8FAFC] paddinglr">
+        <div class="mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="sec-tag" style="padding-left:0;padding-right:38px;text-align:center;display:block;">
+                    <span style="position:relative;display:inline-block;padding-left:38px;">
+                        OUR GOALS & VISION
+                        <span
+                            style="position:absolute;left:0;top:50%;transform:translateY(-50%);width:26px;height:2px;background:#D4AF37;"></span>
+                    </span>
+                </span>
+                <h2 class="text-4xl font-bold text-[#0A1F44] mt-4 mb-2">
+                    What Drives <span class="text-yellow-500">MYERT Forward</span>
+                </h2>
+                <div class="gold-divider"></div>
+                <p class="text-gray-600 text-center mx-auto mt-6 leading-relaxed marbttm martop">
+                    Every decision we make is guided by our core goals and a shared vision of global educational
+                    excellence for every student we serve.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Mission -->
+                <div class="goal-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="goal-icon"><i class="fa-solid fa-bullseye"></i></div>
+                    <h3>Our Mission</h3>
+                    <p>To provide students with globally recognized education opportunities, professional counseling,
+                        and career-focused international pathways that transform lives and open new horizons.</p>
+                </div>
+
+                <!-- Vision -->
+                <div class="goal-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="goal-icon"><i class="fa-solid fa-eye"></i></div>
+                    <h3>Our Vision</h3>
+                    <p>To become a globally trusted international education consultancy empowering future leaders
+                        through education, innovation, and compassionate mentorship across every continent.</p>
+                </div>
+
+                <!-- Core Values -->
+                <div class="goal-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="goal-icon"><i class="fa-solid fa-gem"></i></div>
+                    <h3>Our Core Values</h3>
+                    <p>Integrity, excellence, and student-first service are at the heart of everything we do. We build
+                        lifelong relationships built on trust, transparency, and transformational results.</p>
+                </div>
+
+                <!-- Global Reach -->
+                <div class="goal-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="goal-icon"><i class="fa-solid fa-globe"></i></div>
+                    <h3>Global Reach</h3>
+                    <p>With partnerships across Canada, UK, USA, Australia, and beyond — MYERT gives students access to
+                        a worldwide network of top universities and career opportunities.</p>
+                </div>
+
+                <!-- Student Success -->
+                <div class="goal-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="goal-icon"><i class="fa-solid fa-trophy"></i></div>
+                    <h3>Student Success First</h3>
+                    <p>Every student is unique. Our goal is to craft personalized pathways — matching academic
+                        backgrounds, career goals, and life ambitions with the perfect university program.</p>
+                </div>
+
+                <!-- Innovation -->
+                <div class="goal-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="goal-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                    <h3>Innovation in Education</h3>
+                    <p>We constantly evolve our counseling methods, digital tools, and university partnerships to ensure
+                        every student receives the most current, effective guidance available.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= INSTRUCTIONS / FACILITIES ================= -->
+    <section class="py-24 bg-[#0A1F44] paddinglr">
+        <div class="mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="sec-tag" style="color:#D4AF37;padding-left:0;display:block;text-align:center;">
+                    <span style="position:relative;display:inline-block;padding-left:38px;">
+                        OUR SERVICES & FACILITIES
+                        <span
+                            style="position:absolute;left:0;top:50%;transform:translateY(-50%);width:26px;height:2px;background:#D4AF37;"></span>
+                    </span>
+                </span>
+                <h2 class="text-4xl font-bold text-white marbttm martop">
+                    Everything You Need —
+                    <span class="text-yellow-400">Under One Roof</span>
+                </h2>
+                <div class="gold-divider"></div>
+                <p class="text-gray-400 mx-auto mt-6 leading-relaxed marbttm martop text-center">
+                    From your first consultation to graduation day, MYERT Corps Inc. provides comprehensive support at
+                    every stage of your international education journey.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                <div class="fac-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="fac-icon"><i class="fa-solid fa-user-graduate"></i></div>
+                    <h3>Free Counseling</h3>
+                    <p>One-on-one expert counseling sessions to evaluate your profile, shortlist programs, and create
+                        your personalized study abroad roadmap.</p>
+                </div>
+
+                <div class="fac-card" data-aos="fade-up" data-aos-delay="80">
+                    <div class="fac-icon"><i class="fa-solid fa-file-contract"></i></div>
+                    <h3>Admissions Guidance</h3>
+                    <p>End-to-end application support — SOP writing, document preparation, university submissions, and
+                        follow-ups until you receive your offer letter.</p>
+                </div>
+
+                <div class="fac-card" data-aos="fade-up" data-aos-delay="160">
+                    <div class="fac-icon"><i class="fa-solid fa-passport"></i></div>
+                    <h3>Visa Assistance</h3>
+                    <p>Our 98% visa success rate speaks for itself. We handle your complete visa file — documentation,
+                        interview prep, and embassy submissions.</p>
+                </div>
+
+                <div class="fac-card" data-aos="fade-up" data-aos-delay="240">
+                    <div class="fac-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                    <h3>Scholarship Support</h3>
+                    <p>Identify and apply for merit-based scholarships and financial aid to make your world-class
+                        international education more affordable.</p>
+                </div>
+
+                <div class="fac-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="fac-icon"><i class="fa-solid fa-briefcase"></i></div>
+                    <h3>Career Counseling</h3>
+                    <p>Align your academic choices with long-term career goals through industry-mapped counseling and
+                        post-graduation work permit guidance.</p>
+                </div>
+
+                <div class="fac-card" data-aos="fade-up" data-aos-delay="80">
+                    <div class="fac-icon"><i class="fa-solid fa-house-chimney"></i></div>
+                    <h3>Accommodation Help</h3>
+                    <p>We help you find safe, affordable student housing near your campus so you can settle in quickly
+                        and focus on your studies from day one.</p>
+                </div>
+
+                <div class="fac-card" data-aos="fade-up" data-aos-delay="160">
+                    <div class="fac-icon"><i class="fa-solid fa-chalkboard-teacher"></i></div>
+                    <h3>Test Preparation</h3>
+                    <p>IELTS, TOEFL, and SAT preparation guidance to help you meet university language and academic
+                        entry requirements with confidence.</p>
+                </div>
+
+                <div class="fac-card" data-aos="fade-up" data-aos-delay="240">
+                    <div class="fac-icon"><i class="fa-solid fa-handshake-angle"></i></div>
+                    <h3>Pre-Departure Support</h3>
+                    <p>Comprehensive pre-departure orientation covering travel tips, banking, health insurance, cultural
+                        adaptation, and campus life guidance.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS (PROCESS STEPS) ================= -->
+    <section class="py-24 bg-[#F8FAFC] paddinglr">
+        <div class="mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="sec-tag" style="padding-left:0;display:block;text-align:center;">
+                    <span style="position:relative;display:inline-block;padding-left:38px;">
+                        HOW IT WORKS
+                        <span
+                            style="position:absolute;left:0;top:50%;transform:translateY(-50%);width:26px;height:2px;background:#D4AF37;"></span>
+                    </span>
+                </span>
+                <h2 class="text-4xl font-bold text-[#0A1F44] mt-4 mb-2">
+                    Your Journey to <span class="text-yellow-500">Global Education</span>
+                </h2>
+                <div class="gold-divider"></div>
+                <p class="text-gray-600 mx-auto marbttm martop leading-relaxed text-center">
+                    Our streamlined 5-step process ensures every student moves from aspiration to enrollment with
+                    complete clarity and confidence.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-6 relative">
+
+                <div class="step-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="step-num">01</div>
+                    <h4>Free Consultation</h4>
+                    <p>Book your free session and share your academic background, goals, and dream destination with our
+                        experts.</p>
+                    <span class="step-connector hidden lg:block"><i class="fa-solid fa-chevron-right"></i></span>
+                </div>
+
+                <div class="step-card" data-aos="fade-up" data-aos-delay="80">
+                    <div class="step-num">02</div>
+                    <h4>Profile Evaluation</h4>
+                    <p>We assess your academic profile and shortlist the best universities and programs aligned with
+                        your goals.</p>
+                    <span class="step-connector hidden lg:block"><i class="fa-solid fa-chevron-right"></i></span>
+                </div>
+
+                <div class="step-card" data-aos="fade-up" data-aos-delay="160">
+                    <div class="step-num">03</div>
+                    <h4>Application & Offer</h4>
+                    <p>We prepare and submit your complete application. Celebrate your offer letter from your dream
+                        university!</p>
+                    <span class="step-connector hidden lg:block"><i class="fa-solid fa-chevron-right"></i></span>
+                </div>
+
+                <div class="step-card" data-aos="fade-up" data-aos-delay="240">
+                    <div class="step-num">04</div>
+                    <h4>Visa Processing</h4>
+                    <p>Our visa specialists compile your complete file and prepare you thoroughly for embassy
+                        submissions.</p>
+                    <span class="step-connector hidden lg:block"><i class="fa-solid fa-chevron-right"></i></span>
+                </div>
+
+                <div class="step-card" data-aos="fade-up" data-aos-delay="320">
+                    <div class="step-num">05</div>
+                    <h4>Fly & Succeed</h4>
+                    <p>Pre-departure briefing, accommodation setup, and ongoing support after you land at your
+                        destination.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ADMISSION OPEN ================= -->
+    <section id="admission" class="py-24 bg-white paddinglr">
+        <div class="mx-auto paddinglr" data-aos="fade-up">
+            <div class="admission-band">
+                <div class="relative z-10">
+                    <!-- Pulsing dot -->
+                    <div
+                        style="display:inline-flex;align-items:center;gap:10px;background:rgba(212,175,55,0.2);border:1px solid rgba(212,175,55,0.5);color:#D4AF37;padding:10px 22px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">
+                        <span
+                            style="width:10px;height:10px;border-radius:50%;background:#D4AF37;display:inline-block;animation:pulse 1.5s infinite;"></span>
+                        ADMISSIONS NOW OPEN — 2025 / 2026
+                    </div>
+
+                    <h2 class="text-2xl lg:text-3xl font-black text-white text-center marbttm leading-tight">
+                        Ready to Study at<br>
+                        <span class="text-yellow-400">Trinity Western University?</span>
+                    </h2>
+                    <p class="text-gray-300 text-lg leading-relaxed text-center mx-auto marbttm">
+                        Seats are limited for the upcoming intake. Get a free consultation from MYERT Corps Inc. today
+                        and secure your spot at one of Canada's leading universities.
+                    </p>
+
+                    <!-- Stats row -->
+                    <div class="grid grid-cols-3 gap-6 mx-auto marbttm text-center">
+                        <div class="text-center">
+                            <p class="text-yellow-400 font-black text-3xl">45+</p>
+                            <p class="text-gray-400 text-sm mt-1">Programs</p>
+                        </div>
+                        <div class="text-center"
+                            style="border-left:1px solid rgba(255,255,255,0.15);border-right:1px solid rgba(255,255,255,0.15);">
+                            <p class="text-yellow-400 font-black text-3xl">98%</p>
+                            <p class="text-gray-400 text-sm mt-1">Visa Success</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-yellow-400 font-black text-3xl">Free</p>
+                            <p class="text-gray-400 text-sm mt-1">Consultation</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-5 justify-center marbttm">
+                        <a href="#"
+                            class="bg-yellow-500 hover:bg-yellow-400 text-black padsmlr rounded-full font-bold text-base transition duration-300 hover:scale-105 shadow-2xl inline-block">
+                            Apply Now &nbsp;<i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="courses.html"
+                            class="border-2 border-white/40 hover:border-white text-white padsmlr rounded-full font-semibold text-base transition duration-300 inline-block hover:bg-white/10">
+                            Explore Programs
+                        </a>
+                    </div>
+
+                    <!-- Urgency note -->
+                    <p class="text-gray-500 text-sm mt-8">
+                        <i class="fa-solid fa-clock text-yellow-400 mr-2"></i>
+                        Limited seats available — Applications close soon for 2025 intake
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+        <!-- WhatsApp + Contact Floating Buttons -->
+<div class="floating-btns">
+
+    <a href="https://wa.me/16048074723" target="_blank" class="float-btn float-whatsapp" title="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <a href="contact.html" class="float-btn float-contact" title="Contact Us">
+        <i class="fa-solid fa-phone"></i>
+    </a>
+
+</div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-[#07152d] paddfoot">
+
+        <div class="mx-auto px-6 lg:px-10">
+
+            <!-- Footer Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 padtp">
+
+                <!-- About -->
+                <div>
+
+                    <img src="images/footer.png" alt="MYERT Logo" class="footimghad marbttm">
+
+                    <p class="text-white leading-relaxed marbttm">
+
+                        MYERT Corps Inc. is a trusted overseas education consultancy
+                        helping students achieve global academic success.
+
+                    </p>
+
+                    <!-- Social -->
+                    <div class="flex gap-4">
+
+                        <a href="https://www.facebook.com/centrelsd/videos/leadership-that-transforms-communities-not-leaders-who-accumulate-wealthdr-georg/811775314991868/"
+                            class="social-icon">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+
+                        <a href="https://www.instagram.com/p/DVNhY88DNuK/" class="social-icon">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/imbenzi-george-ma-ll-m-paa-ph-d-415402232/overlay/contact-info/"
+                            class="social-icon">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+
+                        <a href="https://www.youtube.com/watch?v=aGjiYcA9Gac" class="social-icon">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+
+                    <h3 class="footer-title">
+
+                        Quick Links
+
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="courses.html">Course</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="#">Contact us</a></li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Countries -->
+                <div>
+
+                    <h3 class="footer-title">
+
+                        Study Destinations
+
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li><a href="#">Canada</a></li>
+                        <li><a href="#">United Kingdom</a></li>
+                        <li><a href="#">USA</a></li>
+                        <li><a href="#">Australia</a></li>
+                        <li><a href="#">Germany</a></li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+
+                    <h3 class="footer-title">
+
+                        Contact Info
+
+                    </h3>
+                    <ul class="footer-links footer-contact">
+
+                        <!-- Phone -->
+                        <li>
+
+                            <a href="tel:+116048074723">
+
+                                <span class="footer-contact-icon">
+                                    <i class="fa-solid fa-phone"></i>
+                                </span>
+
+                                +1 16048074723
+
+                            </a>
+
+                        </li>
+
+                        <!-- Email -->
+                        <li>
+
+                            <a href="mailto:info@myert.com">
+
+                                <span class="footer-contact-icon">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </span>
+
+                                info@myert.com
+
+                            </a>
+
+                        </li>
+
+                        <!-- Support -->
+                        <li>
+
+                            <a href="mailto:support@myert.com">
+
+                                <span class="footer-contact-icon">
+                                    <i class="fa-solid fa-headset"></i>
+                                </span>
+
+                                support@myert.com
+
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <!-- Bottom -->
+            <div class="border-t border-white pt-8 text-center text-white padtp">
+
+                © 2026 MYERT Corps Inc. All Rights Reserved.
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <!-- Scroll Top Button -->
+    <button id="scrollTopBtn"
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- AOS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script src="js/script.js"></script>
+
+    <script>
+        // AOS Init
+        AOS.init({ duration: 900, once: true, offset: 60 });
+
+        // Mobile Menu
+        const menuBtn = document.getElementById('menu-btn');
+        if (menuBtn) {
+            menuBtn.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.toggle('hidden');
+            });
+        }
+
+
+
+        // MOBILE ABOUT DROPDOWN
+        const mobileAboutToggle = document.getElementById("mobileAboutToggle");
+        const mobileAboutMenu = document.getElementById("mobileAboutMenu");
+        const mobileAboutArrow = document.getElementById("mobileAboutArrow");
+
+        if (mobileAboutToggle && mobileAboutMenu) {
+
+            mobileAboutToggle.addEventListener("click", () => {
+
+                mobileAboutMenu.classList.toggle("hidden");
+
+                mobileAboutArrow.classList.toggle("rotate-180");
+            });
+        }
+
+        // Sticky Navbar + Scroll Top Button
+        window.addEventListener('scroll', () => {
+            document.querySelector('.navbar').classList.toggle('sticky-nav', window.scrollY > 50);
+            const btn = document.getElementById('scrollTopBtn');
+            if (btn) btn.style.display = window.scrollY > 300 ? 'block' : 'none';
+        });
+
+        // Scroll Top
+        const scrollBtn = document.getElementById('scrollTopBtn');
+        if (scrollBtn) {
+            scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        }
+
+        // About Dropdown
+        const aT = document.getElementById('aboutToggle');
+        const aD = document.getElementById('aboutDropdown');
+        const aA = document.getElementById('aboutArrow');
+
+        if (aT && aD && aA) {
+            aT.addEventListener('click', e => {
+                e.stopPropagation();
+                aD.classList.remove('opacity-0', 'invisible', 'translate-y-4');
+                aA.classList.add('rotate-180');
+            });
+            aD.addEventListener('mouseleave', () => {
+                aD.classList.add('opacity-0', 'invisible', 'translate-y-4');
+                aA.classList.remove('rotate-180');
+            });
+            document.addEventListener('click', () => {
+                aD.classList.add('opacity-0', 'invisible', 'translate-y-4');
+                aA.classList.remove('rotate-180');
+            });
+        }
+
+        // Pulse animation for admission badge
+        const style = document.createElement('style');
+        style.textContent = `
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.3); }
+        }
+    `;
+        document.head.appendChild(style);
+    </script>
+
+</body>
+
+</html>

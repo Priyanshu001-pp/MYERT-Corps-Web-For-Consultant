@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Course Detail | MYERT Courses</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        :root {
+            --navy: #0A1F44;
+            --navy-dark: #07152d;
+            --gold: #D4AF37;
+            --light: #f8fafc;
+            --text: #4b5563;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: var(--light);
+            margin: 0;
+            color: #111827;
+        }
+
+        .detail-hero {
+            margin-top: 80px;
+            min-height: 430px;
+            background:
+                radial-gradient(circle at top right, rgba(212, 175, 55, 0.25), transparent 35%),
+                linear-gradient(135deg, rgba(7, 21, 45, 0.98), rgba(10, 31, 68, 0.94)),
+                url("images/hero.jpg") center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .detail-hero::after {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.08);
+            left: -120px;
+            bottom: -150px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(212, 175, 55, 0.15);
+            color: var(--gold);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            padding: 9px 20px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            margin-bottom: 18px;
+        }
+
+        .hero-title {
+            font-size: clamp(34px, 5vw, 58px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin: 0;
+        }
+
+        .hero-subtitle {
+            color: #d1d5db;
+            margin-top: 16px;
+            font-size: 17px;
+        }
+
+        .detail-wrapper {
+            max-width: 1180px;
+            margin: -70px auto 80px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .detail-card {
+            background: #fff;
+            border-radius: 30px;
+            padding: 38px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.14);
+            border: 1px solid #eef2f7;
+        }
+
+        .top-layout {
+            display: grid;
+            grid-template-columns: 1.5fr 0.9fr;
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .overview-box {
+            background: #fff;
+            border-radius: 24px;
+            border: 1px solid #e5e7eb;
+            padding: 28px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-title {
+            color: var(--navy);
+            font-size: 28px;
+            font-weight: 900;
+            margin-bottom: 14px;
+        }
+
+        .course-text {
+            color: var(--text);
+            line-height: 1.85;
+            font-size: 15.5px;
+        }
+
+        .side-card {
+            background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+            border-radius: 24px;
+            padding: 28px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .side-card::before {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.15);
+            right: -60px;
+            top: -60px;
+        }
+
+        .side-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            background: rgba(212, 175, 55, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .side-icon i {
+            font-size: 30px;
+            color: var(--gold);
+        }
+
+        .side-card h3 {
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .side-card p {
+            color: #d1d5db;
+            line-height: 1.7;
+            position: relative;
+            z-index: 2;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin: 32px 0;
+        }
+
+        .info-box {
+            background: #f8fafc;
+            border: 1.5px solid #e5e7eb;
+            padding: 20px;
+            border-radius: 18px;
+            transition: 0.3s;
+        }
+
+        .info-box:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+            box-shadow: 0 18px 40px rgba(212, 175, 55, 0.12);
+        }
+
+        .info-box i {
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .info-box h4 {
+            margin: 5px 0;
+            color: var(--navy);
+            font-size: 15px;
+            font-weight: 800;
+        }
+
+        .info-box p {
+            margin: 0;
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .scope-box {
+            background:
+                radial-gradient(circle at top right, rgba(212, 175, 55, 0.18), transparent 35%),
+                linear-gradient(135deg, var(--navy), var(--navy-dark));
+            color: white;
+            padding: 32px;
+            border-radius: 24px;
+            margin-top: 30px;
+        }
+
+        .scope-box h2 {
+            color: var(--gold);
+            font-size: 26px;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        .scope-box p {
+            color: #e5e7eb;
+            line-height: 1.85;
+            margin: 0;
+        }
+
+        .career-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .career-card {
+            background: #fff;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 16px;
+            color: var(--navy);
+            font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+        }
+
+        .career-card i {
+            color: var(--gold);
+            margin-right: 8px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 16px;
+        }
+
+        .tag {
+            background: rgba(212, 175, 55, 0.15);
+            color: #8a6d10;
+            padding: 7px 15px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .cta-box {
+            margin-top: 34px;
+            background: #f8fafc;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 24px;
+            padding: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .cta-box h3 {
+            color: var(--navy);
+            font-size: 24px;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        .cta-box p {
+            color: #6b7280;
+            margin: 0;
+        }
+
+        .btn-row {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--navy);
+            padding: 13px 24px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            background: #eac64b;
+        }
+
+        .btn-dark {
+            background: var(--navy);
+            color: white;
+            padding: 13px 24px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-dark:hover {
+            transform: translateY(-3px);
+            background: var(--navy-dark);
+        }
+
+        .not-found {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .not-found-box {
+            background: #fff;
+            padding: 45px;
+            border-radius: 24px;
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.12);
+        }
+
+        @media(max-width: 992px) {
+            .top-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .career-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 600px) {
+            .detail-card {
+                padding: 22px;
+                border-radius: 22px;
+            }
+
+            .info-grid,
+            .career-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-box {
+                padding: 22px;
+            }
+
+            .detail-wrapper {
+                margin-top: -45px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="fixed w-full top-0 left-0 z-50 navbar bg-white">
+
+        <div class="mx-auto">
+            <div class="flex items-center justify-between h-20">
+
+                <div class="flex items-center gap-3">
+                    <img src="images/logo.png" alt="MYERT Logo" class="h-16 w-auto">
+                </div>
+
+                <nav class="hidden lg:flex items-center gap-8">
+                    <a href="index.html" class="nav-link">Home</a>
+
+                    <div class="relative">
+                        <button id="aboutToggle" class="nav-link flex items-center gap-2 font-semibold">
+                            About
+                            <i id="aboutArrow" class="fa-solid fa-chevron-down text-[11px] transition duration-300"></i>
+                        </button>
+
+                        <div id="aboutDropdown"
+                            class="absolute top-[48px] left-[-20px] backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] border border-gray-100 overflow-hidden opacity-0 translate-y-4 transition-all duration-300 z-50 rounded-md">
+
+                            <a href="about.html"
+                                class="block hover:bg-[#D4AF37] rounded-md transition duration-300 group">
+                                <div>
+                                    <h4 class="font-semibold text-[#0A1F44] group-hover:text-white">
+                                        About MYERT
+                                    </h4>
+                                </div>
+                            </a>
+
+                            <a href="director.html"
+                                class="block px-6 py-5 hover:bg-[#D4AF37] transition duration-300 group rounded-md">
+                                <div>
+                                    <h4 class="font-semibold text-[#0A1F44] group-hover:text-white">
+                                        Director Message
+                                    </h4>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="courses.html" class="nav-link">Course</a>
+                    <a href="career.html" class="nav-link">Career</a>
+                    <a href="news.html" class="nav-link">News</a>
+                    <a href="Faq.html" class="nav-link">FAQ</a>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+                    <a href="apply.html" class="nav-link">Apply Now</a>
+
+                    <a href="contact.html"
+                        class="bg-yellow-500 hover:bg-yellow-400 text-black contact-btn rounded-full font-semibold transition duration-300 shadow-xl inline-flex items-center justify-center whitespace-nowrap hover:scale-105">
+                        Contact us
+                    </a>
+                </nav>
+
+                <button id="menu-btn" class="lg:hidden text-black text-2xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#0A1F44] space-y-4">
+            <a href="index.html" class="mobile-link active marleft">Home</a>
+            <a href="about.html" class="mobile-link marleft">About</a>
+            <a href="courses.html" class="mobile-link marleft">Course</a>
+            <a href="career.html" class="mobile-link marleft">Career</a>
+            <a href="news.html" class="mobile-link marleft">News</a>
+            <a href="Faq.html" class="mobile-link marleft">FAQ</a>
+            <a href="gallery.html" class="mobile-link marleft">Gallery</a>
+            <a href="apply.html" class="mobile-link marleft marbttm">Apply Now</a>
+
+            <a href="contact.html" class="bg-yellow-400 text-black font-semibold marleft paddmob">
+                Contact us
+            </a>
+        </div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="detail-hero">
+        <div class="hero-content">
+            <span class="badge">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span id="courseDegree"></span>
+            </span>
+
+            <h1 id="courseTitle" class="hero-title"></h1>
+            <p id="courseSchool" class="hero-subtitle"></p>
+        </div>
+    </section>
+
+    <!-- ================= COURSE DETAIL ================= -->
+    <main class="detail-wrapper">
+        <div class="detail-card">
+
+            <div class="top-layout">
+                <div class="overview-box">
+                    <span class="section-badge">Course Overview</span>
+                    <h2 class="section-title">About This Program</h2>
+                    <p id="courseDesc" class="course-text"></p>
+                </div>
+
+                <div class="side-card">
+                    <div class="side-icon">
+                        <i id="courseIcon" class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <h3>Study at TWU Canada</h3>
+                    <p>
+                        Get complete admission guidance, application support, and counseling through MYERT Corps Inc.
+                    </p>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-box">
+                    <i class="fa-solid fa-clock"></i>
+                    <h4>Duration</h4>
+                    <p id="courseDuration"></p>
+                </div>
+
+                <div class="info-box">
+                    <i class="fa-solid fa-calendar-days"></i>
+                    <h4>Intake</h4>
+                    <p id="courseIntake"></p>
+                </div>
+
+                <div class="info-box">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <h4>Campus</h4>
+                    <p id="courseCampus"></p>
+                </div>
+
+                <div class="info-box">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <h4>Degree</h4>
+                    <p id="courseDegreeBox"></p>
+                </div>
+
+                <div class="info-box">
+                    <i class="fa-solid fa-school"></i>
+                    <h4>School</h4>
+                    <p id="courseSchoolBox"></p>
+                </div>
+
+                <div class="info-box">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <h4>Program Types</h4>
+                    <p id="courseTypes"></p>
+                </div>
+            </div>
+
+            <div class="overview-box">
+                <span class="section-badge">Admission Requirement</span>
+                <h2 class="section-title">Eligibility</h2>
+                <p id="courseEligibility" class="course-text"></p>
+            </div>
+
+            <div class="scope-box">
+                <h2>Scope After This Course</h2>
+                <p id="courseScope"></p>
+            </div>
+
+            <div style="margin-top: 32px;">
+                <span class="section-badge">Career Path</span>
+                <h2 class="section-title">Career Opportunities</h2>
+                <div id="courseCareers" class="career-grid"></div>
+            </div>
+
+            <div style="margin-top: 32px;">
+                <span class="section-badge">Program Keywords</span>
+                <h2 class="section-title">Program Tags</h2>
+                <div id="courseTags" class="tags"></div>
+            </div>
+
+            <div class="cta-box">
+                <div>
+                    <h3>Interested in this course?</h3>
+                    <p>Apply now or explore more programs offered through MYERT Corps Inc.</p>
+                </div>
+
+                <div class="btn-row">
+                    <a id="courseApply" href="apply.html" class="btn-primary">
+                        Apply Now <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                    <a href="courses.html" class="btn-dark">
+                        <i class="fa-solid fa-arrow-left"></i> Back to Courses
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-[#07152d] paddfoot">
+        <div class="mx-auto px-6 lg:px-10">
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 padtp">
+
+                <div>
+                    <img src="images/footer.png" alt="MYERT Logo" class="marbttm footimghad">
+
+                    <p class="text-white leading-relaxed marbttm">
+                        MYERT Corps Inc. is a trusted overseas education consultancy
+                        helping students achieve global academic success.
+                    </p>
+
+                    <div class="flex gap-4">
+                        <a href="https://www.facebook.com/centrelsd/videos/leadership-that-transforms-communities-not-leaders-who-accumulate-wealthdr-georg/811775314991868/"
+                            class="social-icon">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+
+                        <a href="https://www.instagram.com/p/DVNhY88DNuK/" class="social-icon">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/imbenzi-george-ma-ll-m-paa-ph-d-415402232/overlay/contact-info/"
+                            class="social-icon">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+
+                        <a href="https://www.youtube.com/watch?v=aGjiYcA9Gac" class="social-icon">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="courses.html">Course</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="contact.html">Contact us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Study Destinations</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Canada</a></li>
+                        <li><a href="#">United Kingdom</a></li>
+                        <li><a href="#">USA</a></li>
+                        <li><a href="#">Australia</a></li>
+                        <li><a href="#">Germany</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-title">Contact Info</h3>
+                    <ul class="footer-links footer-contact">
+                        <li>
+                            <a href="tel:+116048074723">
+                                <span class="footer-contact-icon">
+                                    <i class="fa-solid fa-phone"></i>
+                                </span>
+                                +1 16048074723
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="mailto:info@myert.com">
+                                <span class="footer-contact-icon">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </span>
+                                info@myert.com
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="mailto:support@myert.com">
+                                <span class="footer-contact-icon">
+                                    <i class="fa-solid fa-headset"></i>
+                                </span>
+                                support@myert.com
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-white pt-8 text-center text-white padtp">
+                © 2026 MYERT Corps Inc. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/courses-data.js"></script>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const courseId = params.get("id");
+        const course = coursesData.find(item => item.id === courseId);
+
+        if (!course) {
+            document.body.innerHTML = `
+                <div class="not-found">
+                    <div class="not-found-box">
+                        <h1 style="font-size:36px;color:#0A1F44;font-weight:900;margin-bottom:12px;">
+                            Course Not Found
+                        </h1>
+                        <p style="color:#6b7280;margin-bottom:24px;">
+                            The course you are looking for does not exist or the course ID is incorrect.
+                        </p>
+                        <a href="courses.html" class="btn-primary">
+                            Back to Courses
+                        </a>
+                    </div>
+                </div>
+            `;
+        } else {
+            document.title = `${course.title} | MYERT Courses`;
+
+            document.getElementById("courseTitle").innerText = course.title;
+            document.getElementById("courseSchool").innerText = course.school;
+            document.getElementById("courseDegree").innerText = course.degree;
+
+            document.getElementById("courseDesc").innerText =
+                course.overview || course.shortDescription || "Course details will be updated soon.";
+
+            document.getElementById("courseDuration").innerText = course.duration || "Not Available";
+            document.getElementById("courseIntake").innerText = course.intake || "Not Available";
+            document.getElementById("courseCampus").innerText = course.campus || "Not Available";
+            document.getElementById("courseDegreeBox").innerText = course.degree || "Not Available";
+            document.getElementById("courseSchoolBox").innerText = course.school || "Not Available";
+
+            document.getElementById("courseTypes").innerText = Array.isArray(course.types)
+                ? course.types.map(t => t.toUpperCase()).join(" / ")
+                : "Not Available";
+
+            document.getElementById("courseEligibility").innerText =
+                course.eligibility || "Eligibility details will be shared by the admission counselor.";
+
+            document.getElementById("courseScope").innerText =
+                course.scope || "This course offers strong academic and career opportunities in related industries.";
+
+            document.getElementById("courseCareers").innerHTML = Array.isArray(course.careerOptions)
+                ? course.careerOptions.map(career => `
+                    <div class="career-card">
+                        <i class="fa-solid fa-check-circle"></i>${career}
+                    </div>
+                `).join("")
+                : "";
+
+            document.getElementById("courseTags").innerHTML = Array.isArray(course.tags)
+                ? course.tags.map(tag => `<span class="tag">${tag}</span>`).join("")
+                : "";
+
+            document.getElementById("courseApply").href = `apply.html?id=${course.id}`;
+
+            if (course.icon) {
+                document.getElementById("courseIcon").className = course.icon;
+            }
+        }
+    </script>
+
+</body>
+
+</html>

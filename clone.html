@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Courses & Programs | MYERT Corps Inc. – Trinity Western University</title>
+    <meta name="description" content="Explore Trinity Western University undergraduate, graduate & certificate programs through MYERT Corps Inc. – Canada's premier study abroad consultancy." />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        :root {
+            --navy: #0A1F44;
+            --navy-mid: #1a3a6b;
+            --navy-dark: #07152d;
+            --gold: #D4AF37;
+            --gold-light: rgba(212,175,55,0.14);
+        }
+
+        /* ===== HERO ===== */
+        .courses-hero {
+            min-height: 88vh;
+            background:
+                linear-gradient(135deg, rgba(7,21,45,0.97) 0%, rgba(10,31,68,0.92) 60%, rgba(26,58,107,0.88) 100%),
+                url('images/hero.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 140px 20px 80px;
+        }
+        .courses-hero::before {
+            content:'';position:absolute;width:700px;height:700px;border-radius:50%;
+            background:radial-gradient(circle,rgba(212,175,55,0.18) 0%,transparent 70%);
+            top:-200px;right:-200px;pointer-events:none;
+        }
+        .courses-hero::after {
+            content:'';position:absolute;width:400px;height:400px;border-radius:50%;
+            background:radial-gradient(circle,rgba(212,175,55,0.10) 0%,transparent 70%);
+            bottom:-100px;left:-100px;pointer-events:none;
+        }
+
+        .hero-badge {
+            display:inline-flex;align-items:center;gap:10px;
+            background:rgba(212,175,55,0.15);border:1px solid rgba(212,175,55,0.4);
+            color:var(--gold);padding:10px 22px;border-radius:999px;
+            font-size:13px;font-weight:600;letter-spacing:3px;margin-bottom:28px;
+        }
+
+        /* ===== GOLD STRIP ===== */
+        .stat-strip { background:var(--gold); padding:22px 40px; }
+        .stat-item { text-align:center; }
+        .stat-item h4 { font-size:32px;font-weight:800;color:var(--navy);line-height:1; }
+        .stat-item p { font-size:13px;font-weight:600;color:rgba(10,31,68,0.72);margin-top:4px; }
+
+        /* ===== SECTION TAG ===== */
+        .sec-tag {
+            color:var(--gold);font-weight:700;font-size:12px;
+            letter-spacing:4px;text-transform:uppercase;
+            margin-bottom:14px;position:relative;padding-left:38px;display:inline-block;
+        }
+        .sec-tag::before {
+            content:'';position:absolute;left:0;top:50%;
+            transform:translateY(-50%);width:26px;height:2px;background:var(--gold);
+        }
+        .gold-divider { width:60px;height:4px;background:var(--gold);border-radius:2px;margin:16px auto 0; }
+
+        /* ===== FILTER BAR ===== */
+        .filter-wrap {
+            background:#f8fafc;border-radius:20px;padding:8px;
+            display:inline-flex;flex-wrap:wrap;gap:6px;
+            box-shadow:0 4px 20px rgba(0,0,0,0.06);
+        }
+        .f-btn {
+            padding:11px 24px;border-radius:14px;border:none;
+            background:transparent;color:#6b7280;
+            font-family:'Poppins',sans-serif;font-size:14px;font-weight:600;
+            cursor:pointer;transition:0.3s;white-space:nowrap;
+        }
+        .f-btn:hover{color:var(--navy);background:#fff;}
+        .f-btn.active{background:var(--navy);color:#fff;box-shadow:0 8px 20px rgba(10,31,68,0.25);}
+
+        /* ===== PROGRAM CARD ===== */
+        .prog-card {
+            background:#fff;border-radius:24px;border:1.5px solid #f0f0f0;
+            overflow:hidden;transition:all 0.4s ease;
+            position:relative;display:flex;flex-direction:column;
+        }
+        .prog-card:hover {
+            transform:translateY(-10px);border-color:var(--gold);
+            box-shadow:0 30px 70px rgba(212,175,55,0.2);
+        }
+        .prog-card-top { padding:32px 28px 0; }
+        .prog-icon-wrap {
+            width:64px;height:64px;border-radius:18px;
+            background:var(--gold-light);display:flex;align-items:center;
+            justify-content:center;margin-bottom:20px;transition:0.4s;
+        }
+        .prog-card:hover .prog-icon-wrap { background:var(--navy); }
+        .prog-icon-wrap i { font-size:28px;color:var(--gold); }
+        .prog-school {
+            font-size:11px;font-weight:700;letter-spacing:2px;
+            color:var(--gold);text-transform:uppercase;margin-bottom:10px;display:block;
+        }
+        .prog-card h3 { font-size:20px;font-weight:700;color:var(--navy);margin-bottom:12px;line-height:1.35; }
+        .prog-card p { font-size:14px;color:#6b7280;line-height:1.75;margin-bottom:20px; }
+        .prog-tags { display:flex;flex-wrap:wrap;gap:8px;padding:0 28px 18px; }
+        .prog-tag { font-size:12px;font-weight:600;background:#f3f4f6;color:#374151;padding:5px 14px;border-radius:999px; }
+        .prog-footer {
+            margin-top:auto;border-top:1px solid #f3f4f6;padding:18px 28px;
+            display:flex;align-items:center;justify-content:space-between;
+        }
+        .prog-location { font-size:13px;color:#9ca3af;display:flex;align-items:center;gap:6px; }
+        .prog-link {
+            font-size:13px;font-weight:700;color:var(--navy);text-decoration:none;
+            display:flex;align-items:center;gap:5px;transition:0.3s;
+        }
+        .prog-link:hover { color:var(--gold); }
+        .prog-card.hidden-card { display:none; }
+
+        /* ===== FACULTY CARD ===== */
+        .fac-card {
+            background:#fff;border-radius:20px;padding:32px 24px;
+            border:1.5px solid #f0f0f0;text-align:center;transition:0.4s;cursor:pointer;
+        }
+        .fac-card:hover { transform:translateY(-8px);border-color:var(--gold);box-shadow:0 20px 50px rgba(212,175,55,0.18); }
+        .fac-icon {
+            width:72px;height:72px;margin:0 auto 20px;border-radius:50%;
+            background:var(--gold-light);display:flex;align-items:center;justify-content:center;transition:0.4s;
+        }
+        .fac-card:hover .fac-icon { background:var(--navy); }
+        .fac-icon i { font-size:30px;color:var(--gold); }
+        .fac-card h3 { font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px; }
+        .fac-card p { font-size:13px;color:#6b7280;line-height:1.65; }
+
+        /* ===== WHY TWU ===== */
+        .why-card {
+            background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);
+            border-radius:22px;padding:34px 28px;transition:0.4s;
+        }
+        .why-card:hover { border-color:var(--gold);background:rgba(212,175,55,0.06);transform:translateY(-6px); }
+        .why-icon {
+            width:60px;height:60px;border-radius:16px;background:rgba(212,175,55,0.15);
+            display:flex;align-items:center;justify-content:center;margin-bottom:20px;
+        }
+        .why-icon i { font-size:26px;color:var(--gold); }
+        .why-card h3 { font-size:18px;font-weight:700;color:#fff;margin-bottom:12px; }
+        .why-card p { font-size:14px;color:#9ca3af;line-height:1.75; }
+
+        /* ===== CTA BAND ===== */
+        .cta-band {
+            background:var(--navy);border-radius:32px;padding:80px 60px;
+            position:relative;overflow:hidden;text-align:center;
+        }
+        .cta-band::before {
+            content:'';position:absolute;width:500px;height:500px;border-radius:50%;
+            background:radial-gradient(circle,rgba(212,175,55,0.15) 0%,transparent 70%);
+            top:-200px;right:-200px;
+        }
+        .cta-band::after {
+            content:'';position:absolute;width:300px;height:300px;border-radius:50%;
+            background:radial-gradient(circle,rgba(212,175,55,0.10) 0%,transparent 70%);
+            bottom:-100px;left:-50px;
+        }
+
+        /* ===== PROGRAM TABLE ===== */
+        .prog-table {
+            width:100%;border-collapse:separate;border-spacing:0;
+            border-radius:20px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,0.07);
+        }
+        .prog-table thead tr { background:var(--navy); }
+        .prog-table thead th {
+            color:#fff;font-size:13px;font-weight:700;
+            letter-spacing:1px;padding:20px 24px;text-align:left;
+        }
+        .prog-table tbody tr { background:#fff;transition:0.25s;border-bottom:1px solid #f3f4f6; }
+        .prog-table tbody tr:hover { background:#fffbeb; }
+        .prog-table tbody td { padding:18px 24px;font-size:14px; }
+        .prog-table tbody td:first-child { font-weight:700;color:var(--navy); }
+        .prog-table tbody td:not(:first-child) { color:#6b7280; }
+        .badge-degree {
+            display:inline-block;background:var(--gold-light);color:#8a6d10;
+            padding:3px 12px;border-radius:999px;font-size:12px;font-weight:600;
+        }
+
+        /* ===== SCROLL BTN ===== */
+        #scrollTopBtn {
+            position:fixed;bottom:105px;right:25px;width:55px;height:55px;
+            border:none;border-radius:50%;background:var(--gold);color:#000;
+            font-size:20px;cursor:pointer;display:none;z-index:999;transition:0.3s;
+        }
+        #scrollTopBtn:hover { transform:translateY(-5px); }
+
+        html { scroll-behavior:smooth; }
+
+        @media(max-width:768px) {
+            .cta-band { padding:50px 24px; }
+            .filter-wrap { width:100%;justify-content:center; }
+        }
+    </style>
+</head>
+
+<body class="bg-white text-gray-900 overflow-x-hidden">
+
+<!-- ========== NAVBAR ========== -->
+<header class="fixed w-full top-0 left-0 z-50 navbar bg-white px-10">
+    <div class="max-w-7xl mx-auto">
+        <div class="flex items-center justify-between h-20">
+            <a href="index.html">
+                <img src="images/logo.png" alt="MYERT Logo" class="h-16 w-auto">
+            </a>
+            <nav class="hidden lg:flex items-center gap-8">
+                <a href="index.html" class="nav-link">Home</a>
+                <div class="relative">
+                    <button id="aboutToggle" class="nav-link flex items-center gap-2 font-semibold">
+                        About <i id="aboutArrow" class="fa-solid fa-chevron-down text-[11px] transition duration-300"></i>
+                    </button>
+                    <div id="aboutDropdown" class="absolute top-[48px] left-[-20px] w-[260px] bg-white/95 backdrop-blur-xl rounded-3xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] border border-gray-100 overflow-hidden opacity-0 invisible translate-y-4 transition-all duration-300 z-50">
+                        <a href="index.html#about" class="flex items-center gap-4 px-6 py-5 hover:bg-[#0A1F44] transition duration-300 group">
+                            <div class="w-11 h-11 rounded-2xl bg-[#0A1F44]/10 flex items-center justify-center group-hover:bg-white/10">
+                                <i class="fa-solid fa-building text-[#D4AF37]"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-[#0A1F44] group-hover:text-white">About MYERT</h4>
+                                <p class="text-sm text-gray-500 group-hover:text-gray-300">Company Overview</p>
+                            </div>
+                        </a>
+                        <a href="index.html#director-message" class="flex items-center gap-4 px-6 py-5 hover:bg-[#0A1F44] transition duration-300 group">
+                            <div class="w-11 h-11 rounded-2xl bg-[#0A1F44]/10 flex items-center justify-center group-hover:bg-white/10">
+                                <i class="fa-solid fa-user-tie text-[#D4AF37]"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-[#0A1F44] group-hover:text-white">Director Message</h4>
+                                <p class="text-sm text-gray-500 group-hover:text-gray-300">Leadership Vision</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <a href="courses.html" class="nav-link" style="color:#D4AF37;">Course</a>
+                <a href="#" class="nav-link">Career</a>
+                <a href="#" class="nav-link">News</a>
+                <a href="#" class="nav-link">FAQ</a>
+                <a href="#" class="nav-link">Gallery</a>
+                <a href="#" class="nav-link">Apply Now</a>
+                <a href="index.html#contact" class="bg-yellow-500 hover:bg-yellow-400 text-black contact-btn rounded-full font-semibold transition duration-300 shadow-xl inline-flex items-center justify-center whitespace-nowrap hover:scale-105">
+                    Contact Us
+                </a>
+            </nav>
+            <button id="menu-btn" class="lg:hidden text-black text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#0A1F44] px-6 py-6 space-y-4 text-center">
+        <a href="index.html" class="mobile-link">Home</a>
+        <a href="index.html#about" class="mobile-link">About</a>
+        <a href="courses.html" class="mobile-link" style="color:#D4AF37;">Course</a>
+        <a href="#" class="mobile-link">Career</a>
+        <a href="#" class="mobile-link">News</a>
+        <a href="#" class="mobile-link">FAQ</a>
+        <a href="#" class="mobile-link">Gallery</a>
+        <a href="#" class="mobile-link">Apply Now</a>
+        <a href="index.html#contact" class="block bg-yellow-500 text-black font-semibold py-3 rounded-full mt-2">Contact Us</a>
+    </div>
+</header>
+
+
+<!-- ========== HERO ========== -->
+<section class="courses-hero">
+    <div class="relative z-10 text-center max-w-4xl mx-auto px-4">
+        <div class="hero-badge" data-aos="fade-down">
+            <i class="fa-solid fa-graduation-cap"></i>
+            TRINITY WESTERN UNIVERSITY — CANADA
+        </div>
+        <h1 class="text-5xl lg:text-7xl font-black text-white leading-tight mb-6" data-aos="fade-up" data-aos-delay="100">
+            Discover World-Class<br>
+            <span class="text-yellow-400">Programs & Courses</span>
+        </h1>
+        <p class="text-gray-300 text-lg leading-relaxed max-w-2xl mx-auto mb-10" data-aos="fade-up" data-aos-delay="200">
+            Explore 45+ internationally recognized undergraduate, graduate & certificate programs at Trinity Western University — guided by MYERT Corps Inc., your trusted Canadian education partner.
+        </p>
+        <div class="flex flex-wrap gap-4 justify-center" data-aos="fade-up" data-aos-delay="300">
+            <a href="#programs" class="bg-yellow-500 hover:bg-yellow-400 text-black px-10 py-4 rounded-full font-bold text-base transition duration-300 hover:scale-105 shadow-2xl">
+                Browse Programs &nbsp;<i class="fa-solid fa-arrow-down"></i>
+            </a>
+            <a href="index.html#contact" class="border-2 border-white/50 hover:border-white text-white px-10 py-4 rounded-full font-semibold text-base transition duration-300 hover:bg-white/10">
+                Free Counseling
+            </a>
+        </div>
+        <div class="flex flex-wrap justify-center gap-3 mt-14" data-aos="fade-up" data-aos-delay="400">
+            <span class="bg-white/10 border border-white/20 text-white text-sm px-5 py-2 rounded-full backdrop-blur-sm"><i class="fa-solid fa-check text-yellow-400 mr-2"></i>Post-Study Work Permit</span>
+            <span class="bg-white/10 border border-white/20 text-white text-sm px-5 py-2 rounded-full backdrop-blur-sm"><i class="fa-solid fa-check text-yellow-400 mr-2"></i>Globally Accredited</span>
+            <span class="bg-white/10 border border-white/20 text-white text-sm px-5 py-2 rounded-full backdrop-blur-sm"><i class="fa-solid fa-check text-yellow-400 mr-2"></i>Scholarships Available</span>
+            <span class="bg-white/10 border border-white/20 text-white text-sm px-5 py-2 rounded-full backdrop-blur-sm"><i class="fa-solid fa-check text-yellow-400 mr-2"></i>3 Campus Locations</span>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========== GOLD STAT STRIP ========== -->
+<div class="stat-strip">
+    <div class="max-w-5xl mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="stat-item"><h4>45+</h4><p>Programs Offered</p></div>
+        <div class="stat-item"><h4>10</h4><p>Schools & Faculties</p></div>
+        <div class="stat-item"><h4>3</h4><p>Campus Locations</p></div>
+        <div class="stat-item"><h4>98%</h4><p>Visa Success Rate</p></div>
+    </div>
+</div>
+
+
+<!-- ========== TWU OVERVIEW ========== -->
+<section class="py-24 bg-white paddinglr">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+            <div data-aos="fade-right">
+                <div class="relative">
+                    <img src="images/university1.jpg" alt="Trinity Western University"
+                        class="rounded-3xl shadow-2xl w-full object-cover" style="height:520px;">
+                    <div class="absolute -bottom-6 -right-6 bg-[#0A1F44] text-white rounded-2xl px-8 py-5 shadow-xl" style="z-index:5;">
+                        <p class="text-yellow-400 font-bold text-3xl">30,000+</p>
+                        <p class="text-sm text-gray-300 mt-1">Alumni Worldwide</p>
+                    </div>
+                </div>
+            </div>
+            <div data-aos="fade-left">
+                <span class="sec-tag">FEATURED PARTNER UNIVERSITY</span>
+                <h2 class="text-4xl font-bold text-[#0A1F44] mb-6 leading-tight">
+                    Trinity Western University —<br>
+                    <span class="text-yellow-500">Canada's Premier Institution</span>
+                </h2>
+                <p class="text-gray-600 leading-relaxed text-justify mb-5">
+                    Trinity Western University (TWU) is one of Canada's leading private universities — recognized nationally for academic excellence, leadership development, innovative research, and student success. Located in Langley, British Columbia with campuses in Richmond and Ottawa.
+                </p>
+                <p class="text-gray-600 leading-relaxed text-justify mb-8">
+                    Through MYERT Corps Inc., international students receive complete guidance for admissions, scholarships, visa support, and career-focused academic pathways at TWU. Our collaboration ensures every student gets personalized mentorship from start to graduation.
+                </p>
+                <div class="grid sm:grid-cols-2 gap-4 mb-8">
+                    <div class="feature-box"><i class="fa-solid fa-check"></i><span>Globally Recognized Degrees</span></div>
+                    <div class="feature-box"><i class="fa-solid fa-check"></i><span>Liberal Arts Core Curriculum</span></div>
+                    <div class="feature-box"><i class="fa-solid fa-check"></i><span>Research Opportunities</span></div>
+                    <div class="feature-box"><i class="fa-solid fa-check"></i><span>Post-Graduation Work Permit</span></div>
+                </div>
+                <a href="https://www.twu.ca/academics" target="_blank" class="discover-btn martop">
+                    Visit TWU Website <i class="fa-solid fa-arrow-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========== SCHOOLS & FACULTIES ========== -->
+<section class="py-24 bg-[#f8fafc] paddinglr">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <span class="sec-tag">SCHOOLS & FACULTIES</span>
+            <h2 class="text-4xl font-bold text-[#0A1F44] mt-4 mb-2">
+                10 World-Class Academic <span class="text-yellow-500">Departments</span>
+            </h2>
+            <div class="gold-divider"></div>
+            <p class="text-gray-600 max-w-2xl mx-auto mt-6 leading-relaxed">
+                Each faculty is led by expert professors active in their fields — offering mentorship, research, and real-world career pathways for international students.
+            </p>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <div class="fac-card" data-aos="fade-up" data-aos-delay="0"><div class="fac-icon"><i class="fa-solid fa-landmark"></i></div><h3>Humanities & Social Sciences</h3><p>History, Philosophy, Psychology, Sociology, Political Studies, International Studies & more.</p></div>
+            <div class="fac-card" data-aos="fade-up" data-aos-delay="70"><div class="fac-icon"><i class="fa-solid fa-flask"></i></div><h3>Natural & Applied Sciences</h3><p>Biology, Chemistry, Computing Science, Mathematics, Biotechnology, Geography & Engineering Transfer.</p></div>
+            <div class="fac-card" data-aos="fade-up" data-aos-delay="140"><div class="fac-icon"><i class="fa-solid fa-palette"></i></div><h3>Arts, Media + Culture</h3><p>Art + Design, Game Development, Media & Communication, Music, Corporate Communication.</p></div>
+            <div class="fac-card" data-aos="fade-up" data-aos-delay="210"><div class="fac-icon"><i class="fa-solid fa-briefcase"></i></div><h3>School of Business</h3><p>Bachelor of Business Administration — finance, management, leadership & entrepreneurship.</p></div>
+            <div class="fac-card" data-aos="fade-up" data-aos-delay="0"><div class="fac-icon"><i class="fa-solid fa-chalkboard-teacher"></i></div><h3>School of Education</h3><p>Bachelor of Education, Education Assistant Certificate — building tomorrow's educators.</p></div>
+            <div class="fac-card" data-aos="fade-up" data-aos-delay="70"><div class="fac-icon"><i class="fa-solid fa-heartbeat"></i></div><h3>School of Nursing</h3><p>BSN — clinically focused, compassion-driven healthcare education for global nursing careers.</p></div>
+            <div class="fac-card" data-aos="fade-up" data-aos-delay="140"><div class="fac-icon"><i class="fa-solid fa-person-running"></i></div><h3>School of Human Kinetics</h3><p>Human Kinetics & Sport Management — science of movement and athletics careers.</p></div>
+            <div class="fac-card" data-aos="fade-up" data-aos-delay="210"><div class="fac-icon"><i class="fa-solid fa-globe"></i></div><h3>TWU GLOBAL</h3><p>Leadership degree completion programs — available fully online and at multiple campuses.</p></div>
+            <div class="fac-card" data-aos="fade-up" data-aos-delay="0"><div class="fac-icon"><i class="fa-solid fa-book-open"></i></div><h3>School of Graduate Studies</h3><p>MA Leadership and advanced graduate programs for working professionals and researchers.</p></div>
+            <div class="fac-card" data-aos="fade-up" data-aos-delay="70"><div class="fac-icon"><i class="fa-solid fa-church"></i></div><h3>Trinity Evangelical Divinity</h3><p>Theology, ministry, and divinity programs rooted in Christian scholarship and global mission.</p></div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========== PROGRAM CARDS ========== -->
+<section id="programs" class="py-24 bg-white paddinglr">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="text-center mb-14" data-aos="fade-up">
+            <span class="sec-tag">TWU PROGRAMS</span>
+            <h2 class="text-4xl font-bold text-[#0A1F44] mt-4 mb-2">
+                Find Your <span class="text-yellow-500">Perfect Program</span>
+            </h2>
+            <div class="gold-divider"></div>
+            <p class="text-gray-600 max-w-2xl mx-auto mt-6 leading-relaxed mb-10">
+                Browse all programs available through MYERT Corps Inc. Filter by degree type or field of study to find the right fit for your career goals.
+            </p>
+            <div class="flex justify-center">
+                <div class="filter-wrap" id="filterWrap">
+                    <button class="f-btn active" data-filter="all">All Programs</button>
+                    <button class="f-btn" data-filter="undergraduate">Undergraduate</button>
+                    <button class="f-btn" data-filter="graduate">Graduate</button>
+                    <button class="f-btn" data-filter="certificate">Certificate</button>
+                    <button class="f-btn" data-filter="sciences">Sciences</button>
+                    <button class="f-btn" data-filter="arts">Arts & Humanities</button>
+                    <button class="f-btn" data-filter="business">Business</button>
+                    <button class="f-btn" data-filter="health">Health</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7" id="cardsGrid">
+
+            <div class="prog-card" data-cat="undergraduate business" data-aos="fade-up">
+                <div class="prog-card-top">
+                    <div class="prog-icon-wrap"><i class="fa-solid fa-briefcase"></i></div>
+                    <span class="prog-school">School of Business</span>
+                    <h3>Business Administration (BBA)</h3>
+                    <p>Comprehensive degree covering management, finance, marketing, and leadership. Prepares graduates for global business environments with strategic and entrepreneurial thinking skills.</p>
+                </div>
+                <div class="prog-tags"><span class="prog-tag">BBA</span><span class="prog-tag">BA</span><span class="prog-tag">Minor</span><span class="prog-tag">Concentration</span></div>
+                <div class="prog-footer"><span class="prog-location"><i class="fa-solid fa-location-dot text-yellow-500"></i>Langley</span><a href="https://www.twu.ca/academics/school-business" target="_blank" class="prog-link">Explore <i class="fa-solid fa-arrow-right text-xs"></i></a></div>
+            </div>
+
+            <div class="prog-card" data-cat="undergraduate arts" data-aos="fade-up" data-aos-delay="80">
+                <div class="prog-card-top">
+                    <div class="prog-icon-wrap"><i class="fa-solid fa-brain"></i></div>
+                    <span class="prog-school">Humanities & Social Sciences</span>
+                    <h3>Psychology</h3>
+                    <p>Study human behavior, mental processes, and psychological research methods. Opens doors to counseling, healthcare, education, social work, and research careers worldwide.</p>
+                </div>
+                <div class="prog-tags"><span class="prog-tag">BA</span><span class="prog-tag">Minor</span><span class="prog-tag">Concentration</span><span class="prog-tag">Degree Completion</span></div>
+                <div class="prog-footer"><span class="prog-location"><i class="fa-solid fa-location-dot text-yellow-500"></i>Langley / Online</span><a href="https://www.twu.ca/academics/faculty-humanities-social-sciences/psychology" target="_blank" class="prog-link">Explore <i class="fa-solid fa-arrow-right text-xs"></i></a></div>
+            </div>
+
+            <div class="prog-card" data-cat="undergraduate health sciences" data-aos="fade-up" data-aos-delay="160">
+                <div class="prog-card-top">
+                    <div class="prog-icon-wrap"><i class="fa-solid fa-heartbeat"></i></div>
+                    <span class="prog-school">School of Nursing</span>
+                    <h3>Nursing — BSN</h3>
+                    <p>Clinically intensive nursing program developing compassionate, competent healthcare professionals for hospitals, clinics, and community settings globally. Extremely high global demand.</p>
+                </div>
+                <div class="prog-tags"><span class="prog-tag">BSN</span><span class="prog-tag">4 Years</span></div>
+                <div class="prog-footer"><span class="prog-location"><i class="fa-solid fa-location-dot text-yellow-500"></i>Langley</span><a href="https://www.twu.ca/academics/school-nursing" target="_blank" class="prog-link">Explore <i class="fa-solid fa-arrow-right text-xs"></i></a></div>
+            </div>
+
+            <div class="prog-card" data-cat="undergraduate sciences" data-aos="fade-up">
+                <div class="prog-card-top">
+                    <div class="prog-icon-wrap"><i class="fa-solid fa-laptop-code"></i></div>
+                    <span class="prog-school">Natural & Applied Sciences</span>
+                    <h3>Computing Science</h3>
+                    <p>Develop expertise in programming, software engineering, AI, data science, and cloud computing. One of the highest-demand skills in the global technology industry today.</p>
+                </div>
+                <div class="prog-tags"><span class="prog-tag">BSc</span><span class="prog-tag">Minor</span><span class="prog-tag">Concentration</span></div>
+                <div class="prog-footer"><span class="prog-location"><i class="fa-solid fa-location-dot text-yellow-500"></i>Langley</span><a href="https://www.twu.ca/academics/faculty-natural-applied-sciences" target="_blank" class="prog-link">Explore <i class="fa-solid fa-arrow-right text-xs"></i></a></div>
+            </div>
+
+            <div class="prog-card" data-cat="undergraduate arts" data-aos="fade-up" data-aos-delay="80">
+                <div class="prog-card-top">
+                    <div class="prog-icon-wrap"><i class="fa-solid fa-chalkboard-teacher"></i></div>
+                    <span class="prog-school">School of Education</span>
+                    <h3>Education — BEd</h3>
+                    <p>Professional teacher education combining academic theory with real classroom practice. Prepares graduates for elementary and secondary school teaching with BC certification pathways.</p>
+                </div>
+                <div class="prog-tags"><span class="prog-tag">BEd</span><span class="prog-tag">Minor</span><span class="prog-tag">Concentration</span></div>
+                <div class="prog-footer"><span class="prog-location"><i class="fa-solid fa-location-dot text-yellow-500"></i>Langley</span><a href="https://www.twu.ca/academics/school-education" target="_blank" class="prog-link">Explore <i class="fa-solid fa-arrow-right text-xs"></i></a></div>
+            </div>
+
+            <div class="prog-card" data-cat="undergraduate sciences" data-aos="fade-up" data-aos-delay="160">
+                <div class="prog-card-top">
+                    <div class="prog-icon-wrap"><i class="fa-solid fa-dna"></i></div>
+                    <span class="prog-school">Natural & Applied Sciences</span>
+                    <h3>Biology</h3>
+                    <p>Broad coverage of cellular biology, ecology, genetics, and environmental science. Strong foundation for healthcare, research, lab science, and environmental careers globally.</p>
+                </div>
+                <div class="prog-tags"><span class="prog-tag">BSc</span><span class="prog-tag">Minor</span><span class="prog-tag">Concentration</span></div>
+                <div class="prog-footer"><span class="prog-location"><i class="fa-solid fa-location-dot text-yellow-500"></i>Langley</span><a href="https://www.twu.ca/academics/faculty-natural-applied-sciences" target="_blank" class="prog-link">Explore <i class="fa-solid fa-arrow-right text-xs"></i></a></div>
+            </div>
+
+            <div class="prog-card" data-cat="undergraduate arts" data-aos="fade-up">
+                <div class="prog-card-top">
+                    <div class="prog-icon-wrap"><i class="fa-solid fa-globe"></i></div>
+                    <span class="prog-school">Humanities & Social Sciences</span>
+                    <h3>International Studies</h3>
+                    <p>Explore global politics, international relations, and cross-cultural communication. Ideal for careers in diplomacy, international NGOs, global business, and government affairs.</p>
+                </div>
+                <div class="prog-tags"><span class="prog-tag">BA</span><span class="prog-tag">BA Honours</span></div>
+                <div class="prog-footer"><span class="prog-location"><i class="fa-solid fa-location-dot text-yellow-500"></i>Langley</span><a href="https://www.twu.ca/academics/faculty-humanities-social-sciences" target="_blank" class="prog-link">Explore <i class="fa-solid fa-arrow-right text-xs"></i></a></div>
+            </div>
+
+            <div class="prog-card" data-cat="graduate" data-aos="fade-up" data-aos-delay="80">
+                <div class="prog-card-top">
+                    <div class="prog-icon-wrap"><i class="fa-solid fa-user-tie"></i></div>
+                    <span class="prog-school">School of Graduate Studies</span>
+                    <h3>Leadership — MA</h3>
+                    <p>Graduate-level program developing transformational leaders for organizations, governments, and global institutions. Available online and on campus for working professionals.</p>
+                </div>
+                <div class="prog-tags"><span class="prog-tag">MA Graduate</span><span class="prog-tag">Online Available</span></div>
+                <div class="prog-footer"><span class="prog-location"><i class="fa-solid fa-location-dot text-yellow-500"></i>Langley / Richmond</span><a href="https://www.twu.ca/academics/school-graduate-studies" target="_blank" class="prog-link">Explore <i class="fa-solid fa-arrow-right text-xs"></i></a></div>
+            </div>
+
+            <div class="prog-card" data-cat="undergraduate sciences" data-aos="fade-up" data-aos-delay="160">
+                <div class="prog-card-top">
+                    <div class="prog-icon-wrap"><i class="fa-solid fa-microscope"></i></div>
+                    <span class="prog-school">Natural & Applied Sciences</span>
+                    <h3>Biotechnology</h3>
+                    <p>Cutting-edge program combining biology, chemistry, and technology for healthcare, agriculture, and environmental solutions in Canada's rapidly growing biotech industry.</p>
+                </div>
+                <div class="prog-tags"><span class="prog-tag">BSc</span><span class="prog-tag">BSc Honours</span></div>
+                <div class="prog-footer"><span class="prog-location"><i class="fa-solid fa-location-dot text-yellow-500"></i>Langley</span><a href="https://www.twu.ca/academics/faculty-natural-applied-sciences" target="_blank" class="prog-link">Explore <i class="fa-solid fa-arrow-right text-xs"></i></a></div>
+            </div>
+
+            <div class="prog-card" data-cat="undergraduate arts" data-aos="fade-up">
+                <div class="prog-card-top">
+                    <div class="prog-icon-wrap"><i class="fa-solid fa-photo-film"></i></div>
+                    <span class="prog-school">Arts, Media + Culture</span>
+                    <h3>Media + Communication</h3>
+                    <p>Study journalism, digital media, film, broadcasting, and strategic communication. Build skills for media production, public relations, and digital content creation careers.</p>
+                </div>
+                <div class="prog-tags"><span class="prog-tag">BA</span><span class="prog-tag">Minor</span><span class="prog-tag">Concentration</span></div>
+                <div class="prog-footer"><span class="prog-location"><i class="fa-solid fa-location-dot text-yellow-500"></i>Langley</span><a href="https://www.twu.ca/academics/school-arts-media-culture" target="_blank" class="prog-link">Explore <i class="fa-solid fa-arrow-right text-xs"></i></a></div>
+            </div>
+
+            <div class="prog-card" data-cat="undergraduate health sciences" data-aos="fade-up" data-aos-delay="80">
+                <div class="prog-card-top">
+                    <div class="prog-icon-wrap"><i class="fa-solid fa-person-running"></i></div>
+                    <span class="prog-school">School of Human Kinetics</span>
+                    <h3>Human Kinetics</h3>
+                    <p>Science of human movement, physical fitness, sport, and wellness. A pathway to physiotherapy, athletic training, coaching, kinesiologist, and exercise science careers.</p>
+                </div>
+                <div class="prog-tags"><span class="prog-tag">BHK</span><span class="prog-tag">BA</span><span class="prog-tag">Minor</span></div>
+                <div class="prog-footer"><span class="prog-location"><i class="fa-solid fa-location-dot text-yellow-500"></i>Langley</span><a href="https://www.twu.ca/academics/school-human-kinetics" target="_blank" class="prog-link">Explore <i class="fa-solid fa-arrow-right text-xs"></i></a></div>
+            </div>
+
+            <div class="prog-card" data-cat="undergraduate arts" data-aos="fade-up" data-aos-delay="160">
+                <div class="prog-card-top">
+                    <div class="prog-icon-wrap"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <span class="prog-school">Humanities & Social Sciences</span>
+                    <h3>Political Studies</h3>
+                    <p>Analyze governments, political systems, public policy, and international relations. Strong preparation for law, civil service, diplomacy, and public administration careers.</p>
+                </div>
+                <div class="prog-tags"><span class="prog-tag">BA</span><span class="prog-tag">BA Honours</span><span class="prog-tag">Minor</span></div>
+                <div class="prog-footer"><span class="prog-location"><i class="fa-solid fa-location-dot text-yellow-500"></i>Langley</span><a href="https://www.twu.ca/academics/faculty-humanities-social-sciences" target="_blank" class="prog-link">Explore <i class="fa-solid fa-arrow-right text-xs"></i></a></div>
+            </div>
+
+            <div class="prog-card" data-cat="undergraduate arts" data-aos="fade-up">
+                <div class="prog-card-top">
+                    <div class="prog-icon-wrap"><i class="fa-solid fa-pen-fancy"></i></div>
+                    <span class="prog-school">Humanities & Social Sciences</span>
+                    <h3>English & Creative Writing</h3>
+                    <p>Develop literary analysis, writing craft, and critical thinking. Opens opportunities in publishing, content creation, education, and graduate literary studies at top institutions.</p>
+                </div>
+                <div class="prog-tags"><span class="prog-tag">BA</span><span class="prog-tag">BA Honours</span><span class="prog-tag">Minor</span></div>
+                <div class="prog-footer"><span class="prog-location"><i class="fa-solid fa-location-dot text-yellow-500"></i>Langley</span><a href="https://www.twu.ca/academics/faculty-humanities-social-sciences" target="_blank" class="prog-link">Explore <i class="fa-solid fa-arrow-right text-xs"></i></a></div>
+            </div>
+
+            <div class="prog-card" data-cat="undergraduate arts" data-aos="fade-up" data-aos-delay="80">
+                <div class="prog-card-top">
+                    <div class="prog-icon-wrap"><i class="fa-solid fa-gamepad"></i></div>
+                    <span class="prog-school">Arts, Media + Culture</span>
+                    <h3>Game Development</h3>
+                    <p>Combine creativity and technical skill in game design, development, and interactive storytelling. A booming global field with massive career opportunities in the gaming industry.</p>
+                </div>
+                <div class="prog-tags"><span class="prog-tag">BA</span><span class="prog-tag">Minor</span><span class="prog-tag">Concentration</span></div>
+                <div class="prog-footer"><span class="prog-location"><i class="fa-solid fa-location-dot text-yellow-500"></i>Langley</span><a href="https://www.twu.ca/academics/school-arts-media-culture" target="_blank" class="prog-link">Explore <i class="fa-solid fa-arrow-right text-xs"></i></a></div>
+            </div>
+
+            <div class="prog-card" data-cat="undergraduate health sciences" data-aos="fade-up" data-aos-delay="160">
+                <div class="prog-card-top">
+                    <div class="prog-icon-wrap"><i class="fa-solid fa-trophy"></i></div>
+                    <span class="prog-school">School of Human Kinetics</span>
+                    <h3>Sport Management</h3>
+                    <p>Combine business and sports industry expertise covering event management, sports marketing, athletic administration, facility management, and sports broadcasting career pathways.</p>
+                </div>
+                <div class="prog-tags"><span class="prog-tag">BSM</span><span class="prog-tag">4 Years</span></div>
+                <div class="prog-footer"><span class="prog-location"><i class="fa-solid fa-location-dot text-yellow-500"></i>Langley</span><a href="https://www.twu.ca/academics/school-human-kinetics" target="_blank" class="prog-link">Explore <i class="fa-solid fa-arrow-right text-xs"></i></a></div>
+            </div>
+
+            <div class="prog-card" data-cat="certificate" data-aos="fade-up">
+                <div class="prog-card-top">
+                    <div class="prog-icon-wrap"><i class="fa-solid fa-diagram-project"></i></div>
+                    <span class="prog-school">TWU GLOBAL</span>
+                    <h3>Project Management Professional</h3>
+                    <p>Online certificate equipping professionals with PM tools, methodologies, and leadership skills for global workplace success. Ideal for working professionals seeking career advancement.</p>
+                </div>
+                <div class="prog-tags"><span class="prog-tag">Certificate</span><span class="prog-tag">100% Online</span></div>
+                <div class="prog-footer"><span class="prog-location"><i class="fa-solid fa-location-dot text-yellow-500"></i>Online</span><a href="https://www.twu.ca/academics/twu-global" target="_blank" class="prog-link">Explore <i class="fa-solid fa-arrow-right text-xs"></i></a></div>
+            </div>
+
+            <div class="prog-card" data-cat="certificate arts" data-aos="fade-up" data-aos-delay="80">
+                <div class="prog-card-top">
+                    <div class="prog-icon-wrap"><i class="fa-solid fa-gavel"></i></div>
+                    <span class="prog-school">Humanities & Social Sciences</span>
+                    <h3>Pre-Law Certificate</h3>
+                    <p>Structured preparatory certificate for students aiming for law school admission. Covers legal reasoning, ethics, and foundational knowledge for Canadian and international law programs.</p>
+                </div>
+                <div class="prog-tags"><span class="prog-tag">Certificate</span><span class="prog-tag">Langley</span></div>
+                <div class="prog-footer"><span class="prog-location"><i class="fa-solid fa-location-dot text-yellow-500"></i>Langley</span><a href="https://www.twu.ca/academics/faculty-humanities-social-sciences" target="_blank" class="prog-link">Explore <i class="fa-solid fa-arrow-right text-xs"></i></a></div>
+            </div>
+
+            <div class="prog-card" data-cat="certificate graduate" data-aos="fade-up" data-aos-delay="160">
+                <div class="prog-card-top">
+                    <div class="prog-icon-wrap"><i class="fa-solid fa-award"></i></div>
+                    <span class="prog-school">TWU GLOBAL</span>
+                    <h3>Leadership — Degree Completion</h3>
+                    <p>Designed for working adults — complete your BA in Leadership online or at Langley and Richmond campuses. Flexible scheduling purpose-built for international working professionals.</p>
+                </div>
+                <div class="prog-tags"><span class="prog-tag">BA</span><span class="prog-tag">Online</span><span class="prog-tag">Langley / Richmond</span></div>
+                <div class="prog-footer"><span class="prog-location"><i class="fa-solid fa-location-dot text-yellow-500"></i>Multiple</span><a href="https://www.twu.ca/academics/twu-global" target="_blank" class="prog-link">Explore <i class="fa-solid fa-arrow-right text-xs"></i></a></div>
+            </div>
+
+        </div>
+
+        <div id="noResults" class="hidden text-center py-20">
+            <i class="fa-solid fa-search text-5xl text-gray-200 mb-5"></i>
+            <p class="text-gray-400 text-lg">No programs match this filter.</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========== FULL PROGRAM TABLE ========== -->
+<section class="py-24 bg-[#f8fafc] paddinglr">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="text-center mb-14" data-aos="fade-up">
+            <span class="sec-tag">COMPLETE PROGRAM LIST</span>
+            <h2 class="text-4xl font-bold text-[#0A1F44] mt-4 mb-2">
+                All TWU Programs <span class="text-yellow-500">At a Glance</span>
+            </h2>
+            <div class="gold-divider"></div>
+        </div>
+        <div class="overflow-x-auto rounded-2xl" data-aos="fade-up" data-aos-delay="100">
+            <table class="prog-table">
+                <thead>
+                    <tr>
+                        <th>Program Name</th>
+                        <th>Degree Type</th>
+                        <th>Faculty / School</th>
+                        <th>Location</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Business Administration</td><td><span class="badge-degree">BBA / BA</span></td><td>School of Business</td><td>Langley</td></tr>
+                    <tr><td>Psychology</td><td><span class="badge-degree">BA</span></td><td>Humanities & Social Sciences</td><td>Langley / Online</td></tr>
+                    <tr><td>Nursing (BSN)</td><td><span class="badge-degree">BSN</span></td><td>School of Nursing</td><td>Langley</td></tr>
+                    <tr><td>Computing Science</td><td><span class="badge-degree">BSc</span></td><td>Natural & Applied Sciences</td><td>Langley</td></tr>
+                    <tr><td>Education (BEd)</td><td><span class="badge-degree">BEd</span></td><td>School of Education</td><td>Langley</td></tr>
+                    <tr><td>Biology</td><td><span class="badge-degree">BSc</span></td><td>Natural & Applied Sciences</td><td>Langley</td></tr>
+                    <tr><td>Biotechnology</td><td><span class="badge-degree">BSc / BSc Honours</span></td><td>Natural & Applied Sciences</td><td>Langley</td></tr>
+                    <tr><td>Chemistry</td><td><span class="badge-degree">BSc / BSc Honours</span></td><td>Natural & Applied Sciences</td><td>Langley</td></tr>
+                    <tr><td>Mathematics</td><td><span class="badge-degree">BSc</span></td><td>Natural & Applied Sciences</td><td>Langley</td></tr>
+                    <tr><td>Geography & Environment</td><td><span class="badge-degree">BSc / BA</span></td><td>Natural & Applied Sciences</td><td>Langley</td></tr>
+                    <tr><td>International Studies</td><td><span class="badge-degree">BA / BA Honours</span></td><td>Humanities & Social Sciences</td><td>Langley</td></tr>
+                    <tr><td>Political Studies</td><td><span class="badge-degree">BA / BA Honours</span></td><td>Humanities & Social Sciences</td><td>Langley</td></tr>
+                    <tr><td>English & Creative Writing</td><td><span class="badge-degree">BA / BA Honours</span></td><td>Humanities & Social Sciences</td><td>Langley</td></tr>
+                    <tr><td>History</td><td><span class="badge-degree">BA</span></td><td>Humanities & Social Sciences</td><td>Langley</td></tr>
+                    <tr><td>Philosophy</td><td><span class="badge-degree">BA / BA Honours</span></td><td>Humanities & Social Sciences</td><td>Langley</td></tr>
+                    <tr><td>Sociology</td><td><span class="badge-degree">BA</span></td><td>Humanities & Social Sciences</td><td>Langley</td></tr>
+                    <tr><td>Applied Linguistics</td><td><span class="badge-degree">BA</span></td><td>Humanities & Social Sciences</td><td>Langley</td></tr>
+                    <tr><td>Biblical Studies</td><td><span class="badge-degree">BA</span></td><td>Humanities & Social Sciences</td><td>Langley</td></tr>
+                    <tr><td>Intercultural Religious Studies</td><td><span class="badge-degree">BA</span></td><td>Humanities & Social Sciences</td><td>Langley</td></tr>
+                    <tr><td>Media + Communication</td><td><span class="badge-degree">BA</span></td><td>Arts, Media + Culture</td><td>Langley</td></tr>
+                    <tr><td>Game Development</td><td><span class="badge-degree">BA</span></td><td>Arts, Media + Culture</td><td>Langley</td></tr>
+                    <tr><td>Art + Design</td><td><span class="badge-degree">BA / BA Honours</span></td><td>Arts, Media + Culture</td><td>Langley</td></tr>
+                    <tr><td>Music</td><td><span class="badge-degree">BA</span></td><td>Arts, Media + Culture</td><td>Langley</td></tr>
+                    <tr><td>Corporate Communication</td><td><span class="badge-degree">BA</span></td><td>Arts, Media + Culture / Business</td><td>Langley</td></tr>
+                    <tr><td>Human Kinetics</td><td><span class="badge-degree">BHK / BA</span></td><td>School of Human Kinetics</td><td>Langley</td></tr>
+                    <tr><td>Sport Management</td><td><span class="badge-degree">BSM</span></td><td>School of Human Kinetics</td><td>Langley</td></tr>
+                    <tr><td>Leadership (MA)</td><td><span class="badge-degree">MA — Graduate</span></td><td>School of Graduate Studies</td><td>Langley / Online</td></tr>
+                    <tr><td>Leadership — Degree Completion</td><td><span class="badge-degree">BA</span></td><td>TWU GLOBAL</td><td>Langley / Richmond / Online</td></tr>
+                    <tr><td>Project Management Professional</td><td><span class="badge-degree">Certificate</span></td><td>TWU GLOBAL</td><td>Online</td></tr>
+                    <tr><td>Pre-Law</td><td><span class="badge-degree">Certificate</span></td><td>Humanities & Social Sciences</td><td>Langley</td></tr>
+                    <tr><td>Education Assistant</td><td><span class="badge-degree">Certificate</span></td><td>School of Education</td><td>Langley</td></tr>
+                    <tr><td>Geographic Information Systems</td><td><span class="badge-degree">Certificate</span></td><td>Natural & Applied Sciences</td><td>Langley</td></tr>
+                    <tr><td>Arts Leadership & Entrepreneurship</td><td><span class="badge-degree">Certificate</span></td><td>Arts, Media + Culture</td><td>Langley</td></tr>
+                    <tr><td>Human Services</td><td><span class="badge-degree">Certificate</span></td><td>Humanities & Social Sciences</td><td>Langley</td></tr>
+                    <tr><td>Engineering Transfer</td><td><span class="badge-degree">Transfer Program</span></td><td>Natural & Applied Sciences</td><td>Langley</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========== WHY TWU ========== -->
+<section class="py-24 bg-[#0A1F44] paddinglr">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="text-center mb-16" data-aos="fade-up">
+            <span class="sec-tag" style="color:#D4AF37;">WHY CHOOSE TWU</span>
+            <h2 class="text-4xl font-bold text-white mt-4 mb-2">
+                More Than a Degree —
+                <span class="text-yellow-400">A Life-Changing Experience</span>
+            </h2>
+            <div class="gold-divider"></div>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <div class="why-card" data-aos="fade-up"><div class="why-icon"><i class="fa-solid fa-ranking-star"></i></div><h3>Globally Ranked & Accredited</h3><p>TWU programs are fully accredited and internationally recognized, giving your Canadian degree global credibility for graduate school and top employer applications worldwide.</p></div>
+            <div class="why-card" data-aos="fade-up" data-aos-delay="80"><div class="why-icon"><i class="fa-solid fa-users"></i></div><h3>Small Class Sizes</h3><p>Personalized mentorship and small class environments ensure every student receives individual professor attention, research collaboration, and dedicated academic support.</p></div>
+            <div class="why-card" data-aos="fade-up" data-aos-delay="160"><div class="why-icon"><i class="fa-solid fa-laptop"></i></div><h3>Flexible Learning Options</h3><p>Study in-person at Langley, Richmond, or Ottawa, or complete programs fully online — designed for international and working students with varied schedules and commitments.</p></div>
+            <div class="why-card" data-aos="fade-up"><div class="why-icon"><i class="fa-solid fa-passport"></i></div><h3>Post-Study Work Rights</h3><p>TWU graduates qualify for Canada's Post-Graduation Work Permit (PGWP), opening valuable pathways to Canadian Permanent Residency and long-term settlement after graduation.</p></div>
+            <div class="why-card" data-aos="fade-up" data-aos-delay="80"><div class="why-icon"><i class="fa-solid fa-award"></i></div><h3>Scholarships Available</h3><p>International students have access to merit-based scholarships and financial aid, significantly reducing the cost of your world-class Canadian education at Trinity Western University.</p></div>
+            <div class="why-card" data-aos="fade-up" data-aos-delay="160"><div class="why-icon"><i class="fa-solid fa-handshake"></i></div><h3>Full MYERT Support</h3><p>MYERT Corps Inc. guides you every step — admission, visa, accommodation, and career planning — ensuring a completely smooth and stress-free transition to studying in Canada.</p></div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========== CTA ========== -->
+<section class="py-24 bg-white paddinglr">
+    <div class="max-w-5xl mx-auto px-6" data-aos="fade-up">
+        <div class="cta-band">
+            <div class="relative z-10">
+                <div class="hero-badge" style="display:inline-flex;margin-bottom:24px;">
+                    <i class="fa-solid fa-rocket"></i> START YOUR JOURNEY TODAY
+                </div>
+                <h2 class="text-4xl lg:text-5xl font-black text-white mb-6 leading-tight">
+                    Ready to Study at<br>
+                    <span class="text-yellow-400">Trinity Western University?</span>
+                </h2>
+                <p class="text-gray-300 text-lg leading-relaxed max-w-xl mx-auto mb-10">
+                    Get a free consultation from MYERT Corps Inc. Our experts will help you choose the right program, complete your TWU application, and secure your Canadian student visa.
+                </p>
+                <div class="flex flex-wrap gap-5 justify-center">
+                    <a href="index.html#contact" class="bg-yellow-500 hover:bg-yellow-400 text-black px-12 py-4 rounded-full font-bold text-base transition duration-300 hover:scale-105 shadow-2xl inline-block">
+                        Get Free Consultation
+                    </a>
+                    <a href="https://www.twu.ca/admissions-aid/international" target="_blank" class="border-2 border-white/40 hover:border-white text-white px-12 py-4 rounded-full font-semibold text-base transition duration-300 inline-block hover:bg-white/10">
+                        TWU International Info
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ========== FOOTER ========== -->
+<footer class="bg-[#07152d] pt-20 pb-10 paddinglr">
+    <div class="max-w-7xl mx-auto px-6 lg:px-10">
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="index.html"><img src="images/logo.png" alt="MYERT Logo" class="h-16 marbttm"></a>
+                <p class="text-white leading-relaxed marbttm" style="font-size:14px;">MYERT Corps Inc. is a trusted overseas education consultancy helping students achieve global academic success through Trinity Western University.</p>
+                <div class="flex gap-4 mt-4">
+                    <a href="https://www.facebook.com/centrelsd/videos/811775314991868/" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/p/DVNhY88DNuK/" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.linkedin.com/in/imbenzi-george-ma-ll-m-paa-ph-d-415402232/" class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                    <a href="https://www.youtube.com/watch?v=aGjiYcA9Gac" class="social-icon"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div>
+                <h3 class="footer-title">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About Us</a></li>
+                    <li><a href="courses.html">Courses</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                    <li><a href="#">Apply Now</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-title">Study Destinations</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Canada</a></li>
+                    <li><a href="#">United Kingdom</a></li>
+                    <li><a href="#">USA</a></li>
+                    <li><a href="#">Australia</a></li>
+                    <li><a href="#">Germany</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="footer-title">Newsletter</h3>
+                <p class="text-white marbttm" style="font-size:14px;">Subscribe for TWU updates, study abroad news, and scholarship opportunities.</p>
+                <button class="w-full bg-yellow-500 hover:bg-yellow-400 text-black py-3 rounded-full font-semibold transition duration-300 mt-2">Subscribe Now</button>
+            </div>
+        </div>
+        <div class="border-t border-white/15 pt-8 text-center text-white martop" style="font-size:14px;">
+            © 2026 MYERT Corps Inc. All Rights Reserved. &nbsp;|&nbsp; Partner: Trinity Western University, Langley, Canada
+        </div>
+    </div>
+</footer>
+
+<button id="scrollTopBtn"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- AOS -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({ duration: 900, once: true, offset: 60 });
+
+    // Mobile Menu
+    document.getElementById('menu-btn').addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+
+    // Sticky Navbar
+    window.addEventListener('scroll', () => {
+        document.querySelector('.navbar').classList.toggle('sticky-nav', window.scrollY > 50);
+        document.getElementById('scrollTopBtn').style.display = window.scrollY > 300 ? 'block' : 'none';
+    });
+
+    // Scroll Top
+    document.getElementById('scrollTopBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // About Dropdown
+    const aT = document.getElementById('aboutToggle');
+    const aD = document.getElementById('aboutDropdown');
+    const aA = document.getElementById('aboutArrow');
+    aT.addEventListener('click', e => {
+        e.stopPropagation();
+        aD.classList.remove('opacity-0','invisible','translate-y-4');
+        aA.classList.add('rotate-180');
+    });
+    aD.addEventListener('mouseleave', () => {
+        aD.classList.add('opacity-0','invisible','translate-y-4');
+        aA.classList.remove('rotate-180');
+    });
+    document.addEventListener('click', () => {
+        aD.classList.add('opacity-0','invisible','translate-y-4');
+        aA.classList.remove('rotate-180');
+    });
+
+    // Filter Buttons
+    document.querySelectorAll('.f-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const filter = btn.dataset.filter;
+            let count = 0;
+            document.querySelectorAll('.prog-card').forEach(card => {
+                const cats = card.dataset.cat || '';
+                const show = filter === 'all' || cats.includes(filter);
+                card.classList.toggle('hidden-card', !show);
+                if (show) count++;
+            });
+            document.getElementById('noResults').classList.toggle('hidden', count > 0);
+        });
+    });
+</script>
+
+</body>
+</html>

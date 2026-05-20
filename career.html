@@ -1,0 +1,2066 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Career Pathways | MYERT Corps Inc. – Trinity Western University</title>
+    <meta name="description"
+        content="Explore career pathways and post-graduation opportunities available through MYERT Corps Inc. and Trinity Western University programs in Canada." />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        :root {
+            --navy: #0A1F44;
+            --navy-mid: #1a3a6b;
+            --navy-dark: #07152d;
+            --gold: #D4AF37;
+            --gold-light: rgba(212, 175, 55, 0.14);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* ===== HERO ===== */
+        .career-hero {
+            min-height: 90vh;
+            background:
+                linear-gradient(135deg, rgba(7, 21, 45, 0.97) 0%, rgba(10, 31, 68, 0.93) 55%, rgba(26, 58, 107, 0.88) 100%),
+                url('images/hero.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 140px 20px 80px;
+        }
+
+        .career-hero::before {
+            content: '';
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.18) 0%, transparent 70%);
+            top: -220px;
+            right: -180px;
+            pointer-events: none;
+        }
+
+        .career-hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.10) 0%, transparent 70%);
+            bottom: -120px;
+            left: -100px;
+            pointer-events: none;
+        }
+
+        /* ===== HERO BADGE ===== */
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold);
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+        }
+
+        /* ===== GOLD STAT STRIP ===== */
+        .stat-strip {
+            background: var(--gold);
+            padding: 22px 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item h4 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1;
+        }
+
+        .stat-item p {
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(10, 31, 68, 0.72);
+            margin-top: 4px;
+        }
+
+        /* ===== SEC TAG ===== */
+        .sec-tag {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            position: relative;
+            padding-left: 38px;
+            display: inline-block;
+        }
+
+        .sec-tag::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 26px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .gold-divider {
+            width: 60px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 2px;
+            margin-top: 16px;
+            margin-right: auto;
+            margin-bottom: 10px;
+            margin-left: auto;
+        }
+
+        /* ===== CAREER DOMAIN CARD ===== */
+        .domain-card {
+            background: #fff;
+            border-radius: 24px;
+            border: 2px solid #d8d8d8;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .domain-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .domain-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 30px 70px rgba(212, 175, 55, 0.2);
+        }
+
+        .domain-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .domain-card-body {
+            padding: 36px 32px;
+        }
+
+        .domain-icon {
+            width: 68px;
+            height: 68px;
+            border-radius: 20px;
+            background: var(--gold-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 22px;
+            transition: 0.4s;
+        }
+
+        .domain-card:hover .domain-icon {
+            background: var(--navy);
+        }
+
+        .domain-icon i {
+            font-size: 28px;
+            color: var(--gold);
+        }
+
+        .domain-card h3 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 12px;
+        }
+
+        .domain-card p {
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.8;
+            margin-bottom: 18px;
+        }
+
+        .domain-jobs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .domain-job-tag {
+            font-size: 12px;
+            font-weight: 600;
+            background: #f3f4f6;
+            color: #374151;
+            padding: 5px 13px;
+            border-radius: 999px;
+        }
+
+        /* ===== BENEFIT CARD (dark bg) ===== */
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 22px;
+            padding: 34px 28px;
+            transition: 0.4s;
+        }
+
+        .benefit-card:hover {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.07);
+            transform: translateY(-6px);
+        }
+
+        .benefit-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: rgba(212, 175, 55, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: 0.4s;
+        }
+
+        .benefit-card:hover .benefit-icon {
+            background: var(--gold);
+        }
+
+        .benefit-card:hover .benefit-icon i {
+            color: var(--navy);
+        }
+
+        .benefit-icon i {
+            font-size: 26px;
+            color: var(--gold);
+            transition: 0.4s;
+        }
+
+        .benefit-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .benefit-card p {
+            font-size: 14px;
+            color: #9ca3af;
+            line-height: 1.75;
+        }
+
+        /* ===== EMPLOYER LOGOS STRIP ===== */
+        .employer-logo {
+            background: #fff;
+            border-radius: 16px;
+            border: 2px solid #d8d8d8;
+            padding: 20px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--navy);
+            transition: 0.3s;
+            text-align: center;
+            min-height: 80px;
+        }
+
+        .employer-logo:hover {
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.15);
+            color: var(--gold);
+        }
+
+        /* ===== PATHWAY STEP ===== */
+        .pathway-step {
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+            margin-bottom: 40px;
+        }
+
+        .pathway-dot {
+            flex-shrink: 0;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            background: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--gold);
+            margin-top: 2px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .pathway-line-wrap {
+            position: relative;
+        }
+
+        .pathway-line-wrap:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 26px;
+            top: 55px;
+            width: 2px;
+            height: calc(100% - 15px);
+            background: linear-gradient(to bottom, var(--gold) 0%, transparent 100%);
+        }
+
+        .pathway-content h4 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .pathway-content p {
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.75;
+        }
+
+        /* ===== GOAL CARD ===== */
+        .goal-card {
+            background: #fff;
+            border-radius: 24px;
+            border: 2px solid #d8d8d8;
+            padding: 40px 32px;
+            position: relative;
+            transition: all 0.45s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .goal-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            background: var(--navy);
+            box-shadow: 0 30px 70px rgba(212, 175, 55, 0.18);
+        }
+
+        .goal-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gold);
+            border-radius: 4px 0 0 4px;
+            transform: scaleY(0);
+            transform-origin: bottom;
+            transition: transform 0.45s ease;
+        }
+
+        .goal-card:hover .goal-line {
+            transform: scaleY(1);
+        }
+
+        .goal-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            background: rgba(212, 175, 55, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            transition: all 0.45s ease;
+        }
+
+        .goal-card:hover .goal-icon {
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .goal-icon i {
+            font-size: 28px;
+            color: var(--gold);
+        }
+
+        .goal-card h3 {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 14px;
+            transition: all 0.4s ease;
+        }
+
+        .goal-card p {
+            font-size: 14px;
+            color: #6b7280;
+            line-height: 1.8;
+            transition: all 0.4s ease;
+        }
+
+        .goal-card:hover h3 {
+            color: white;
+        }
+
+        .goal-card:hover p {
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        /* ===== PGWP INFO BOX ===== */
+        .pgwp-box {
+            background: var(--gold-light);
+            border: 1.5px solid rgba(212, 175, 55, 0.35);
+            border-radius: 20px;
+            padding: 28px 32px;
+        }
+
+        .pgwp-box h4 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 10px;
+        }
+
+        .pgwp-box p {
+            font-size: 14px;
+            color: #374151;
+            line-height: 1.75;
+        }
+
+        /* ===== SCROLL BTN ===== */
+        /* #scrollTopBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 25px;
+            width: 55px;
+            height: 55px;
+            border: none;
+            border-radius: 50%;
+            background: var(--gold);
+            color: #000;
+            font-size: 20px;
+            cursor: pointer;
+            display: none;
+            z-index: 999;
+            transition: 0.3s;
+        }
+
+        #scrollTopBtn:hover {
+            transform: translateY(-5px);
+        } */
+
+        /* ===== PULSE ===== */
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.3);
+            }
+        }
+
+        /* ===================================================
+           ===== CAREER PLACEMENT FORM SECTION (NEW) =========
+           =================================================== */
+
+        .placement-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #eef4ff 50%, #f5f9ff 100%);
+            padding: 90px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* .placement-section::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.10) 0%, transparent 70%);
+            top: -180px;
+            right: -140px;
+            pointer-events: none;
+        } */
+
+        .placement-section::after {
+            content: '';
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(10, 31, 68, 0.06) 0%, transparent 70%);
+            bottom: -120px;
+            left: -80px;
+            pointer-events: none;
+        }
+
+        .placement-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ---- Layout: form card left + info sidebar right ---- */
+        .placement-layout {
+            display: flex;
+            justify-content: center;
+            margin-top: 56px;
+        }
+
+        /* ---- Form card ---- */
+        .placement-form-card {
+            background: #fff;
+            border-radius: 28px;
+            border: 1.5px solid #e5e7eb;
+            padding: 48px 44px;
+            box-shadow: 0 20px 60px rgba(10, 31, 68, 0.07);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .placement-form-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--gold) 0%, #f0d060 50%, var(--gold) 100%);
+        }
+
+        .pf-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .pf-subtitle {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        /* Form section labels */
+        .pf-section-label {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--gold);
+            text-transform: uppercase;
+            margin-bottom: 16px;
+            margin-top: 26px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pf-section-label:first-of-type {
+            margin-top: 0;
+        }
+
+        .pf-section-label i {
+            font-size: 13px;
+            color: var(--gold);
+        }
+
+        /* Form rows and groups */
+        .pf-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        .pf-group {
+            margin-bottom: 16px;
+        }
+
+        .pf-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 7px;
+        }
+
+        .pf-group label .req {
+            color: #ef4444;
+            margin-left: 2px;
+        }
+
+        .pf-control {
+            width: 100%;
+            padding: 13px 16px;
+            border: 1.5px solid #9b9b9b;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: #374151;
+            outline: none;
+            transition: all 0.3s;
+            background: #fafafa;
+            appearance: none;
+        }
+
+        .pf-control:focus {
+            border-color: var(--gold);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+        }
+
+        select.pf-control {
+            cursor: pointer;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23D4AF37' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            padding-right: 40px;
+        }
+
+        textarea.pf-control {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        /* Radio group for experience */
+        .pf-radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .pf-radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .pf-radio-item input[type="radio"] {
+            width: 16px;
+            height: 16px;
+            accent-color: var(--navy);
+            cursor: pointer;
+        }
+
+        .pf-radio-item span {
+            font-size: 13px;
+            color: #374151;
+            font-weight: 500;
+        }
+
+        /* Checkbox group */
+        .pf-check-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .pf-check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+            font-size: 14px;
+            color: #374151;
+            cursor: pointer;
+        }
+
+        .pf-check-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            margin-top: 1px;
+            accent-color: var(--navy);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        /* Submit button */
+        .pf-submit-btn {
+            background: var(--navy);
+            color: #fff;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 999px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .pf-submit-btn:hover {
+            background: var(--gold);
+            color: var(--navy);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 36px rgba(212, 175, 55, 0.3);
+        }
+
+        .pf-note {
+            font-size: 12px;
+            color: #9ca3af;
+            text-align: center;
+            margin-top: 14px;
+            line-height: 1.65;
+        }
+
+        /* Success message */
+        .pf-success {
+            display: none;
+            background: rgba(74, 222, 128, 0.08);
+            border: 1.5px solid rgba(74, 222, 128, 0.4);
+            border-radius: 16px;
+            padding: 22px 24px;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .pf-success i {
+            color: #4ade80;
+            font-size: 30px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .pf-success h4 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 6px;
+        }
+
+        .pf-success p {
+            font-size: 13px;
+            color: #6b7280;
+        }
+
+        /* ---- Right sidebar ---- */
+        .placement-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Info card */
+        .pl-info-card {
+            background: #fff;
+            border-radius: 22px;
+            border: 1.5px solid #f0f0f0;
+            padding: 28px 24px;
+            transition: 0.4s;
+        }
+
+        .pl-info-card:hover {
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 12px 36px rgba(212, 175, 55, 0.1);
+        }
+
+        .pl-info-card-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pl-info-card-title i {
+            color: var(--gold);
+            font-size: 17px;
+        }
+
+        /* Benefit rows inside sidebar card */
+        .pl-benefit-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 11px 0;
+            border-bottom: 1px solid #f3f4f6;
+            font-size: 13px;
+            color: #374151;
+            line-height: 1.6;
+        }
+
+        .pl-benefit-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .pl-benefit-row .pli {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            background: var(--gold-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .pl-benefit-row .pli i {
+            font-size: 13px;
+            color: var(--gold);
+        }
+
+        /* Navy highlight card */
+        .pl-navy-card {
+            background: var(--navy);
+            border-radius: 22px;
+            padding: 28px 24px;
+        }
+
+        .pl-navy-card h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .pl-navy-card h4 i {
+            color: var(--gold);
+        }
+
+        .pl-stat-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .pl-stat-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .pl-stat-label {
+            font-size: 13px;
+            color: #d1d5db;
+        }
+
+        .pl-stat-val {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        /* Gold proof card */
+        .pl-proof-card {
+            background: var(--gold-light);
+            border: 1.5px solid rgba(212, 175, 55, 0.3);
+            border-radius: 22px;
+            padding: 26px 24px;
+            text-align: center;
+        }
+
+        .pl-proof-card .stars {
+            color: var(--gold);
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .pl-proof-card .big-num {
+            font-size: 30px;
+            font-weight: 900;
+            color: var(--navy);
+        }
+
+        .pl-proof-card p {
+            font-size: 13px;
+            color: #374151;
+            margin-top: 6px;
+            line-height: 1.55;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .placement-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .placement-sidebar {
+                order: -1;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .placement-form-card {
+                padding: 28px 20px;
+            }
+
+            .pf-row {
+                grid-template-columns: 1fr;
+            }
+
+            .pf-check-group {
+                grid-template-columns: 1fr;
+            }
+
+            .placement-sidebar {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-band {
+                padding: 50px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-white text-gray-900 overflow-x-hidden">
+
+    <!-- ========== NAVBAR (same as index.html — style.css + script.js) ========== -->
+    <header class="fixed w-full top-0 left-0 z-50 navbar bg-white">
+
+        <div class="mx-auto">
+
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <a href="index.html">
+                        <img src="images/logo.png" alt="MYERT Logo" class="h-16 w-auto">
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center gap-8">
+
+                    <a href="index.html" class="nav-link">Home</a>
+                    <div class="relative">
+                        <button id="aboutToggle" class="nav-link flex items-center gap-2 font-semibold">
+                            About
+                            <i id="aboutArrow" class="fa-solid fa-chevron-down text-[11px] transition duration-300"></i>
+                        </button>
+
+                        <div id="aboutDropdown"
+                            class="absolute top-[48px] left-[-20px] backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] border border-gray-100 overflow-hidden opacity-0 translate-y-4 transition-all duration-300 z-50 rounded-md">
+
+                            <a href="about.html"
+                                class="block hover:bg-[#D4AF37] rounded-md transition duration-300 group">
+                                <div>
+                                    <h4 class="font-semibold text-[#0A1F44] group-hover:text-white">About MYERT</h4>
+                                </div>
+                            </a>
+
+                            <a href="director.html"
+                                class="block px-6 py-5 hover:bg-[#D4AF37] hover:rounded-xln transition duration-300 group rounded-md">
+                                <div>
+                                    <h4 class="font-semibold text-[#0A1F44] group-hover:text-white">Director Message
+                                    </h4>
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+
+                    <a href="courses.html" class="nav-link">Course</a>
+                    <!-- Career — active (gold highlight) -->
+                    <a href="career.html" class="nav-link" style="color:#D4AF37;">Career</a>
+                    <a href="news.html" class="nav-link">News</a>
+                    <a href="Faq.html" class="nav-link">FAQ</a>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+                    <a href="apply.html" class="nav-link">Apply Now</a>
+
+                    <a href="contact.html"
+                        class="bg-yellow-500 hover:bg-yellow-400 text-black contact-btn rounded-full font-semibold transition duration-300 shadow-xl inline-flex items-center justify-center whitespace-nowrap hover:scale-105">
+                        Contact us
+                    </a>
+
+                </nav>
+
+                <button id="menu-btn" class="lg:hidden text-black text-2xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#0A1F44] space-y-4">
+            <a href="index.html" class="mobile-link marleft">Home</a>
+            <a href="about.html" class="mobile-link marleft">About</a>
+            <a href="courses.html" class="mobile-link marleft">Course</a>
+            <a href="career.html" class="mobile-link marleft" style="color:#D4AF37;">Career</a>
+            <a href="news.html" class="mobile-link marleft">News</a>
+            <a href="Faq.html" class="mobile-link marleft">FAQ</a>
+            <a href="gallery.html" class="mobile-link marleft">Gallery</a>
+            <a href="apply.html" class="mobile-link marleft marbttm">Apply Now</a>
+            <a href="contact.html" class="bg-yellow-400 text-black font-semibold marleft paddmob">
+                Contact us
+            </a>
+        </div>
+
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <section class="career-hero">
+        <div class="relative z-10 text-center max-w-4xl mx-auto px-4">
+            <div class="hero-badge" data-aos="fade-down">
+                <i class="fa-solid fa-briefcase"></i>
+                CAREER PATHWAYS — TRINITY WESTERN UNIVERSITY
+            </div>
+            <h1 class="text-2xl lg:text-5xl font-black text-white leading-tight marbttm" data-aos="fade-up"
+                data-aos-delay="100">
+                Launch Your Dream<br>
+                <span class="text-yellow-400">Career In Canada</span>
+            </h1>
+            <p class="text-gray-300 text-lg leading-relaxed mx-auto marbttm" data-aos="fade-up" data-aos-delay="200">
+                A TWU degree, guided by MYERT Corps Inc., opens doors to world-class careers across Canada and globally.
+                Explore career outcomes, post-graduation work permits, and top employer pathways.
+            </p>
+            <div class="flex flex-wrap gap-4 justify-center marbttm2" data-aos="fade-up" data-aos-delay="300">
+                <a href="#career-domains"
+                    class="bg-yellow-500 hover:bg-yellow-400 text-black padsmlr rounded-full font-bold text-base transition duration-300 hover:scale-105 shadow-2xl">
+                    Explore Careers &nbsp;<i class="fa-solid fa-arrow-down"></i>
+                </a>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3 mt-14" data-aos="fade-up" data-aos-delay="400">
+                <span
+                    class="bg-white/10 border border-white/20 text-white text-sm padsmlr rounded-full backdrop-blur-sm"><i
+                        class="fa-solid fa-check text-yellow-400 mr-2"></i>Post-Study Work Permit (PGWP)</span>
+                <span
+                    class="bg-white/10 border border-white/20 text-white text-sm padsmlr rounded-full backdrop-blur-sm"><i
+                        class="fa-solid fa-check text-yellow-400 mr-2"></i>PR Pathway Available</span>
+                <span
+                    class="bg-white/10 border border-white/20 text-white text-sm padsmlr rounded-full backdrop-blur-sm"><i
+                        class="fa-solid fa-check text-yellow-400 mr-2"></i>Global Job Market Access</span>
+                <span
+                    class="bg-white/10 border border-white/20 text-white text-sm padsmlr rounded-full backdrop-blur-sm"><i
+                        class="fa-solid fa-check text-yellow-400 mr-2"></i>30,000+ Alumni Network</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== GOLD STAT STRIP ========== -->
+    <div class="stat-strip">
+        <div class="mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="stat-item">
+                <h4>30,000+</h4>
+                <p>Alumni Worldwide</p>
+            </div>
+            <div class="stat-item">
+                <h4>95%</h4>
+                <p>Graduate Employment Rate</p>
+            </div>
+            <div class="stat-item">
+                <h4>3 Yrs</h4>
+                <p>Max PGWP Duration</p>
+            </div>
+            <div class="stat-item">
+                <h4>$60K+</h4>
+                <p>Avg. Starting Salary (CAD)</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== WHY A TWU CAREER DEGREE ========== -->
+    <section class="py-24 bg-white paddinglr">
+        <div class="mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <!-- Left -->
+            <div data-aos="fade-right">
+                <div class="relative">
+                    <img src="images/career.png" alt="Career Success" class="rounded-3xl shadow-2xl w-full object-cover"
+                        style="height:460px;">
+                    <div class="absolute -bottom-6 -right-6 bg-[#0A1F44] text-white rounded-2xl px-8 py-5 shadow-xl"
+                        style="z-index:5;">
+                        <p class="text-yellow-400 font-bold text-3xl padsmlr">95%</p>
+                        <p class="text-sm text-gray-300 padsmlr">Graduate Employment Rate</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Right -->
+            <div data-aos="fade-left">
+                <span class="sec-tag">WHY TWU FOR YOUR CAREER</span>
+                <h2 class="text-3xl lg:text-4xl font-bold text-[#0A1F44] marbttm leading-tight">
+                    More Than a Degree —<br>
+                    <span class="text-yellow-500">A Career Launchpad</span>
+                </h2>
+                <p class="text-gray-600 leading-relaxed mb-5 text-justify">
+                    Trinity Western University graduates are known for their integrity, leadership skills, and
+                    real-world readiness. TWU's liberal arts core combined with professional programs creates graduates
+                    who are adaptable, innovative, and highly sought after by employers worldwide.
+                </p>
+                <p class="text-gray-600 leading-relaxed marbttm text-justify">
+                    Through MYERT Corps Inc., international students receive career counseling from day one — matching
+                    academic choices with long-term career goals, industry trends, and Canadian job market demands.
+                </p>
+                <div class="pgwp-box mb-6">
+                    <h4><i class="fa-solid fa-passport text-yellow-500 mr-2"></i> Post-Graduation Work Permit (PGWP)
+                    </h4>
+                    <p>TWU graduates qualify for Canada's PGWP — work in Canada for up to 3 years after graduation, gain
+                        Canadian experience, and build your pathway to Permanent Residency (PR).</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CAREER DOMAINS (MAIN CARDS) ========== -->
+    <section id="career-domains" class="py-24 bg-[#f8fafc] paddinglr">
+        <div class="mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="sec-tag" style="padding-left:0;display:block;text-align:center;">
+                    <span style="position:relative;display:inline-block;padding-left:38px;">CAREER PATHWAYS<span
+                            style="position:absolute;left:0;top:50%;transform:translateY(-50%);width:26px;height:2px;background:#D4AF37;"></span></span>
+                </span>
+                <h2 class="text-4xl font-bold text-[#0A1F44] mt-4 mb-2">Explore Career Paths by <span
+                        class="text-yellow-500">Field of Study</span></h2>
+                <div class="gold-divider"></div>
+                <p class="text-gray-600 mx-auto leading-relaxed marbttm">Each TWU program unlocks a diverse range of
+                    high-demand career opportunities across Canada and around the world.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+                <div class="domain-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="domain-card-body">
+                        <div class="domain-icon"><i class="fa-solid fa-briefcase"></i></div>
+                        <h3>Business & Management</h3>
+                        <p>BBA graduates are equipped for dynamic careers in corporate finance, entrepreneurship, and
+                            global management. Canada's business sector is one of the fastest-growing in the world.</p>
+                        <div class="domain-jobs">
+                            <span class="domain-job-tag">Financial Analyst</span>
+                            <span class="domain-job-tag">Marketing Manager</span>
+                            <span class="domain-job-tag">Entrepreneur</span>
+                            <span class="domain-job-tag">HR Manager</span>
+                            <span class="domain-job-tag">Business Consultant</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="domain-card" data-aos="fade-up" data-aos-delay="80">
+                    <div class="domain-card-body">
+                        <div class="domain-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                        <h3>Technology & Computing</h3>
+                        <p>Computing Science and tech graduates enter Canada's booming tech industry with skills in AI,
+                            software engineering, data science, and cloud computing — among the highest-paying careers.
+                        </p>
+                        <div class="domain-jobs">
+                            <span class="domain-job-tag">Software Engineer</span>
+                            <span class="domain-job-tag">Data Scientist</span>
+                            <span class="domain-job-tag">AI Specialist</span>
+                            <span class="domain-job-tag">Cloud Architect</span>
+                            <span class="domain-job-tag">Cybersecurity Analyst</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="domain-card" data-aos="fade-up" data-aos-delay="160">
+                    <div class="domain-card-body">
+                        <div class="domain-icon"><i class="fa-solid fa-heartbeat"></i></div>
+                        <h3>Healthcare & Nursing</h3>
+                        <p>Canada faces a massive healthcare workforce shortage — TWU Nursing BSN graduates enjoy near
+                            100% employment rates, competitive salaries, and rapid career progression globally.</p>
+                        <div class="domain-jobs">
+                            <span class="domain-job-tag">Registered Nurse</span>
+                            <span class="domain-job-tag">Healthcare Manager</span>
+                            <span class="domain-job-tag">Public Health Officer</span>
+                            <span class="domain-job-tag">Clinical Research Nurse</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="domain-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="domain-card-body">
+                        <div class="domain-icon"><i class="fa-solid fa-chalkboard-teacher"></i></div>
+                        <h3>Education & Teaching</h3>
+                        <p>BEd graduates are certified to teach in BC and beyond. International teachers are highly
+                            valued in Canada, the UK, and the Middle East — with excellent salaries and job security.
+                        </p>
+                        <div class="domain-jobs">
+                            <span class="domain-job-tag">K-12 Teacher</span>
+                            <span class="domain-job-tag">School Counselor</span>
+                            <span class="domain-job-tag">Education Coordinator</span>
+                            <span class="domain-job-tag">Curriculum Developer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="domain-card" data-aos="fade-up" data-aos-delay="80">
+                    <div class="domain-card-body">
+                        <div class="domain-icon"><i class="fa-solid fa-brain"></i></div>
+                        <h3>Psychology & Social Sciences</h3>
+                        <p>Psychology graduates work in counseling, mental health, research, HR, and social work.
+                            Canada's growing mental health sector is creating thousands of new positions annually.</p>
+                        <div class="domain-jobs">
+                            <span class="domain-job-tag">Counselor</span>
+                            <span class="domain-job-tag">HR Specialist</span>
+                            <span class="domain-job-tag">Social Worker</span>
+                            <span class="domain-job-tag">Research Analyst</span>
+                            <span class="domain-job-tag">Mental Health Advocate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="domain-card" data-aos="fade-up" data-aos-delay="160">
+                    <div class="domain-card-body">
+                        <div class="domain-icon"><i class="fa-solid fa-flask"></i></div>
+                        <h3>Sciences & Biotechnology</h3>
+                        <p>Biology, Biotechnology, and Chemistry graduates enter Canada's rapidly expanding biotech,
+                            pharmaceutical, and environmental industries with strong research foundations.</p>
+                        <div class="domain-jobs">
+                            <span class="domain-job-tag">Biotech Researcher</span>
+                            <span class="domain-job-tag">Lab Scientist</span>
+                            <span class="domain-job-tag">Environmental Analyst</span>
+                            <span class="domain-job-tag">Pharmaceutical Rep</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="domain-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="domain-card-body">
+                        <div class="domain-icon"><i class="fa-solid fa-photo-film"></i></div>
+                        <h3>Media, Arts & Communication</h3>
+                        <p>Media, Game Development, and Communication graduates enter Canada's booming creative economy
+                            — content creation, digital media, public relations, film, and the global gaming industry.
+                        </p>
+                        <div class="domain-jobs">
+                            <span class="domain-job-tag">Game Developer</span>
+                            <span class="domain-job-tag">PR Specialist</span>
+                            <span class="domain-job-tag">Content Creator</span>
+                            <span class="domain-job-tag">Journalist</span>
+                            <span class="domain-job-tag">Digital Strategist</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="domain-card" data-aos="fade-up" data-aos-delay="80">
+                    <div class="domain-card-body">
+                        <div class="domain-icon"><i class="fa-solid fa-user-tie"></i></div>
+                        <h3>Leadership & Governance</h3>
+                        <p>MA Leadership graduates are equipped for executive roles in NGOs, government, international
+                            organizations, and corporate leadership — with a strong ethical and strategic foundation.
+                        </p>
+                        <div class="domain-jobs">
+                            <span class="domain-job-tag">Executive Director</span>
+                            <span class="domain-job-tag">Policy Analyst</span>
+                            <span class="domain-job-tag">NGO Leader</span>
+                            <span class="domain-job-tag">Government Advisor</span>
+                            <span class="domain-job-tag">Corporate Executive</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="domain-card" data-aos="fade-up" data-aos-delay="160">
+                    <div class="domain-card-body">
+                        <div class="domain-icon"><i class="fa-solid fa-person-running"></i></div>
+                        <h3>Sports, Kinesiology & Wellness</h3>
+                        <p>Human Kinetics and Sport Management graduates thrive in sports organizations, fitness
+                            facilities, physiotherapy clinics, and athletic programs across Canada, the USA, and UK.</p>
+                        <div class="domain-jobs">
+                            <span class="domain-job-tag">Kinesiologist</span>
+                            <span class="domain-job-tag">Sports Manager</span>
+                            <span class="domain-job-tag">Athletic Trainer</span>
+                            <span class="domain-job-tag">Physiotherapist</span>
+                            <span class="domain-job-tag">Wellness Coach</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ===================================================================
+         ========== CAREER PLACEMENT CONSULTATION FORM (REPLACES SALARY) ==
+         =================================================================== -->
+    <section class="placement-section">
+        <div class="placement-inner">
+
+            <!-- Section heading — same pattern as rest of career.html -->
+            <div class="flex flex-col items-center text-center" data-aos="fade-up">
+                <span class="sec-tag" style="padding-left:0;display:block;">
+                    <span style="position:relative;display:inline-block;padding-left:38px;">
+                        CAREER PLACEMENT
+                        <span
+                            style="position:absolute;left:0;top:50%;transform:translateY(-50%);width:26px;height:2px;background:#D4AF37;"></span>
+                    </span>
+                </span>
+                <h2 class="text-4xl font-bold text-[#0A1F44] mt-4 mb-2">
+                    Start Your Career Journey — <span class="text-yellow-500">Free Consultation</span>
+                </h2>
+                <div class="gold-divider"></div>
+                <p class="text-gray-600 mx-auto leading-relaxed marbttm martop" style="max-width:620px;">
+                    Tell us about your goals and academic background. Our career counselors will match you with the
+                    right TWU program and Canadian career pathway — completely free of charge.
+                </p>
+            </div>
+
+            <!-- Layout: form + sidebar -->
+            <div class="placement-layout">
+
+                <!-- ===== FORM CARD ===== -->
+                <div class="placement-form-card" data-aos="fade-right">
+
+                    <h2 class="pf-title">Career Placement Form</h2>
+                    <p class="pf-subtitle">Fill in your details below. Fields marked <span
+                            style="color:#ef4444;">*</span> are required. A counselor will respond within 24 hours.</p>
+
+                    <form id="careerPlacementForm" novalidate>
+
+                        <!-- PERSONAL INFO -->
+                        <div class="pf-section-label"><i class="fa-solid fa-user"></i> Personal Information</div>
+
+                        <div class="pf-row">
+                            <div class="pf-group">
+                                <label>First Name <span class="req">*</span></label>
+                                <input type="text" class="pf-control" placeholder="Your first name" required>
+                            </div>
+                            <div class="pf-group">
+                                <label>Last Name <span class="req">*</span></label>
+                                <input type="text" class="pf-control" placeholder="Your last name" required>
+                            </div>
+                        </div>
+
+                        <div class="pf-row">
+                            <div class="pf-group">
+                                <label>Email Address <span class="req">*</span></label>
+                                <input type="email" class="pf-control" placeholder="your@email.com" required>
+                            </div>
+                            <div class="pf-group">
+                                <label>Phone / WhatsApp <span class="req">*</span></label>
+                                <input type="tel" class="pf-control" placeholder="+1 000 000 0000" required>
+                            </div>
+                        </div>
+
+                        <div class="pf-row">
+                            <div class="pf-group">
+                                <label>Nationality / Country <span class="req">*</span></label>
+                                <input type="text" class="pf-control" placeholder="Your country" required>
+                            </div>
+                            <div class="pf-group">
+                                <label>City / Province</label>
+                                <input type="text" class="pf-control" placeholder="Your city">
+                            </div>
+                        </div>
+
+                        <!-- ACADEMIC BACKGROUND -->
+                        <div class="pf-section-label"><i class="fa-solid fa-graduation-cap"></i> Academic Background
+                        </div>
+
+                        <div class="pf-row">
+                            <div class="pf-group">
+                                <label>Highest Qualification <span class="req">*</span></label>
+                                <select class="pf-control" required>
+                                    <option value="" disabled selected>Select qualification</option>
+                                    <option>High School / O-Level</option>
+                                    <option>A-Level / Foundation</option>
+                                    <option>Bachelor's Degree</option>
+                                    <option>Master's Degree</option>
+                                    <option>Diploma / Certificate</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="pf-group">
+                                <label>English Proficiency</label>
+                                <select class="pf-control">
+                                    <option value="" disabled selected>Select level</option>
+                                    <option>IELTS — 6.0+</option>
+                                    <option>IELTS — 6.5+</option>
+                                    <option>IELTS — 7.0+</option>
+                                    <option>TOEFL iBT 80+</option>
+                                    <option>PTE 50+</option>
+                                    <option>Not yet taken</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- CAREER GOALS -->
+                        <div class="pf-section-label"><i class="fa-solid fa-bullseye"></i> Career Goals & Program
+                            Interest</div>
+
+                        <div class="pf-row">
+                            <div class="pf-group">
+                                <label>Career Field of Interest <span class="req">*</span></label>
+                                <select class="pf-control" required>
+                                    <option value="" disabled selected>Select career field</option>
+                                    <option>Business & Management</option>
+                                    <option>Technology & Computing</option>
+                                    <option>Healthcare & Nursing</option>
+                                    <option>Education & Teaching</option>
+                                    <option>Psychology & Social Sciences</option>
+                                    <option>Sciences & Biotechnology</option>
+                                    <option>Media, Arts & Communication</option>
+                                    <option>Leadership & Governance</option>
+                                    <option>Sports, Kinesiology & Wellness</option>
+                                    <option>Law & Public Administration</option>
+                                    <option>Not Sure Yet — Need Guidance</option>
+                                </select>
+                            </div>
+                            <div class="pf-group">
+                                <label>TWU Program of Interest <span class="req">*</span></label>
+                                <select class="pf-control" required>
+                                    <option value="" disabled selected>Select program</option>
+                                    <option>Business Administration (BBA)</option>
+                                    <option>Nursing — BSN</option>
+                                    <option>Computing Science (BSc)</option>
+                                    <option>Psychology (BA)</option>
+                                    <option>Education — BEd</option>
+                                    <option>Biology / Biotechnology</option>
+                                    <option>Leadership — MA</option>
+                                    <option>International Studies</option>
+                                    <option>Media & Communication</option>
+                                    <option>Game Development</option>
+                                    <option>Human Kinetics / Sport Management</option>
+                                    <option>Pre-Law Certificate</option>
+                                    <option>Other / Not Sure Yet</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="pf-row">
+                            <div class="pf-group">
+                                <label>Study Level</label>
+                                <select class="pf-control">
+                                    <option value="" disabled selected>Select level</option>
+                                    <option>Undergraduate (Bachelor's)</option>
+                                    <option>Graduate (Master's)</option>
+                                    <option>Certificate / Diploma</option>
+                                    <option>Degree Completion</option>
+                                </select>
+                            </div>
+                            <div class="pf-group">
+                                <label>Preferred Intake</label>
+                                <select class="pf-control">
+                                    <option value="" disabled selected>Select intake</option>
+                                    <option>September 2025</option>
+                                    <option>January 2026</option>
+                                    <option>May 2026</option>
+                                    <option>September 2026</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- WORK EXPERIENCE -->
+                        <div class="pf-section-label"><i class="fa-solid fa-briefcase"></i> Work Experience</div>
+
+                        <div class="pf-group">
+                            <label>Years of Work Experience</label>
+                            <div class="pf-radio-group">
+                                <label class="pf-radio-item">
+                                    <input type="radio" name="experience" value="none">
+                                    <span>No Experience</span>
+                                </label>
+                                <label class="pf-radio-item">
+                                    <input type="radio" name="experience" value="1-2">
+                                    <span>1 – 2 Years</span>
+                                </label>
+                                <label class="pf-radio-item">
+                                    <input type="radio" name="experience" value="3-5">
+                                    <span>3 – 5 Years</span>
+                                </label>
+                                <label class="pf-radio-item">
+                                    <input type="radio" name="experience" value="5+">
+                                    <span>5+ Years</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="pf-row">
+                            <div class="pf-group">
+                                <label>Current / Previous Job Title</label>
+                                <input type="text" class="pf-control" placeholder="e.g. Marketing Executive">
+                            </div>
+                            <div class="pf-group">
+                                <label>Industry / Sector</label>
+                                <input type="text" class="pf-control" placeholder="e.g. Healthcare, Finance">
+                            </div>
+                        </div>
+
+                        <!-- SERVICES NEEDED -->
+                        <div class="pf-section-label"><i class="fa-solid fa-hand-holding-heart"></i> Services You Need
+                        </div>
+
+                        <div class="pf-check-group">
+                            <label class="pf-check-item">
+                                <input type="checkbox" checked>
+                                <span>Career Counseling Session</span>
+                            </label>
+                            <label class="pf-check-item">
+                                <input type="checkbox" checked>
+                                <span>University Admissions Guidance</span>
+                            </label>
+                            <label class="pf-check-item">
+                                <input type="checkbox">
+                                <span>Resume & LinkedIn Building</span>
+                            </label>
+                            <label class="pf-check-item">
+                                <input type="checkbox">
+                                <span>Student Visa Assistance</span>
+                            </label>
+                            <label class="pf-check-item">
+                                <input type="checkbox">
+                                <span>Scholarship Guidance</span>
+                            </label>
+                            <label class="pf-check-item">
+                                <input type="checkbox">
+                                <span>PGWP & Immigration Support</span>
+                            </label>
+                            <label class="pf-check-item">
+                                <input type="checkbox">
+                                <span>Interview Preparation</span>
+                            </label>
+                            <label class="pf-check-item">
+                                <input type="checkbox">
+                                <span>SOP / Document Preparation</span>
+                            </label>
+                        </div>
+
+                        <!-- MESSAGE -->
+                        <div class="pf-section-label"><i class="fa-solid fa-comment-dots"></i> Your Career Goals</div>
+
+                        <div class="pf-group">
+                            <label>Tell Us About Your Career Aspirations</label>
+                            <textarea class="pf-control"
+                                placeholder="Describe your career goals, the industry you want to work in after graduation, and any specific challenges or questions you have for our counselors..."></textarea>
+                        </div>
+
+                        <!-- TERMS -->
+                        <label class="pf-check-item" style="margin-bottom:22px;font-size:13px;grid-column:unset;">
+                            <input type="checkbox" required>
+                            <span>I agree to be contacted by MYERT Corps Inc. for career counseling. I understand this
+                                is a free service with no obligation.</span>
+                        </label>
+
+                        <button type="submit" class="pf-submit-btn w-56">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Submit Request
+                        </button>
+
+                        <!-- Success -->
+                        <div class="pf-success" id="careerSuccessMsg">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <h4>Request Submitted Successfully!</h4>
+                            <p>Thank you! Our career counselor will contact you within 24 hours with your personalized
+                                career pathway plan.</p>
+                        </div>
+
+                        <p class="pf-note">
+                            <i class="fa-solid fa-lock" style="color:var(--gold);margin-right:5px;"></i>
+                            Your information is 100% secure and will never be shared with third parties.
+                        </p>
+
+                    </form>
+                </div>
+                <!-- END FORM CARD -->
+
+                <!-- ===== SIDEBAR ===== -->
+                <!-- <div class="placement-sidebar" data-aos="fade-left">
+                    
+                </div> -->
+                <!-- END SIDEBAR -->
+
+            </div>
+            <!-- END placement-layout -->
+
+        </div>
+    </section>
+    <!-- ===== END CAREER PLACEMENT FORM SECTION ===== -->
+
+
+    <!-- ========== POST-GRADUATION PATHWAY ========== -->
+    <section class="py-24 bg-[#0A1F44] paddinglr">
+        <div class="mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="sec-tag" style="color:#D4AF37;padding-left:0;display:block;text-align:center;">
+                    <span style="position:relative;display:inline-block;padding-left:38px;">POST-GRADUATION PATHWAY<span
+                            style="position:absolute;left:0;top:50%;transform:translateY(-50%);width:26px;height:2px;background:#D4AF37;"></span></span>
+                </span>
+                <h2 class="text-4xl font-bold text-white mt-4 mb-2">From Graduation to <span
+                        class="text-yellow-400">Canadian Residency</span></h2>
+                <div class="gold-divider"></div>
+                <p class="text-gray-400 mx-auto marbttm2 leading-relaxed">Canada offers one of the most student-friendly
+                    immigration pathways in the world. Here's how a TWU degree can lead to Canadian permanent residency.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <!-- Pathway Steps -->
+                <div>
+                    <div class="pathway-step pathway-line-wrap" data-aos="fade-right" data-aos-delay="0">
+                        <div class="pathway-dot">01</div>
+                        <div class="pathway-content">
+                            <h4>Study at TWU (2–4 Years)</h4>
+                            <p>Complete your undergraduate, graduate, or certificate program at Trinity Western
+                                University with a valid Canadian student visa (study permit) arranged by MYERT Corps
+                                Inc.</p>
+                        </div>
+                    </div>
+                    <div class="pathway-step pathway-line-wrap" data-aos="fade-right" data-aos-delay="80">
+                        <div class="pathway-dot">02</div>
+                        <div class="pathway-content">
+                            <h4>Apply for PGWP (Up to 3 Years)</h4>
+                            <p>After graduation, apply for the Post-Graduation Work Permit. This allows you to work for
+                                any Canadian employer, gain valuable experience, and build your immigration points.</p>
+                        </div>
+                    </div>
+                    <div class="pathway-step pathway-line-wrap" data-aos="fade-right" data-aos-delay="160">
+                        <div class="pathway-dot">03</div>
+                        <div class="pathway-content">
+                            <h4>Gain Canadian Work Experience</h4>
+                            <p>Work in your field, build your professional network, earn a competitive Canadian salary,
+                                and accumulate the Express Entry points needed for permanent residency applications.</p>
+                        </div>
+                    </div>
+                    <div class="pathway-step pathway-line-wrap" data-aos="fade-right" data-aos-delay="240">
+                        <div class="pathway-dot">04</div>
+                        <div class="pathway-content">
+                            <h4>Apply for Permanent Residency (PR)</h4>
+                            <p>Apply through Express Entry (CEC), Provincial Nominee Programs (PNP), or other
+                                immigration streams. Canadian work experience and a degree significantly boost your
+                                chances.</p>
+                        </div>
+                    </div>
+                    <div class="pathway-step" data-aos="fade-right" data-aos-delay="320">
+                        <div class="pathway-dot">05</div>
+                        <div class="pathway-content">
+                            <h4>Canadian Citizenship (After 3 Years as PR)</h4>
+                            <p>After holding PR status for 3 years, you may apply for Canadian citizenship — one of the
+                                most valued passports in the world, offering visa-free access to 185+ countries.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Benefits Cards -->
+                <div class="space-y-6" data-aos="fade-left">
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fa-solid fa-passport"></i></div>
+                        <h3>Post-Graduation Work Permit</h3>
+                        <p>TWU is a DLI (Designated Learning Institution) — making all graduates eligible for the PGWP.
+                            Work anywhere in Canada for up to 3 years with no employer restrictions.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fa-solid fa-house-flag"></i></div>
+                        <h3>Express Entry & PNP Pathways</h3>
+                        <p>Canadian work experience and a recognized TWU degree significantly boost your Comprehensive
+                            Ranking System (CRS) score for Express Entry and Provincial Nominee Programs.</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon"><i class="fa-solid fa-users-gear"></i></div>
+                        <h3>Family Sponsorship Rights</h3>
+                        <p>As a Canadian PR or citizen, you can sponsor eligible family members to immigrate — making
+                            Canada a long-term home for your entire family.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TOP EMPLOYERS ========== -->
+    <section class="py-24 bg-[#f8fafc] paddinglr">
+        <div class="mx-auto">
+            <div class="text-center mb-14" data-aos="fade-up">
+                <span class="sec-tag" style="padding-left:0;display:block;text-align:center;">
+                    <span style="position:relative;display:inline-block;padding-left:38px;">TOP EMPLOYERS<span
+                            style="position:absolute;left:0;top:50%;transform:translateY(-50%);width:26px;height:2px;background:#D4AF37;"></span></span>
+                </span>
+                <h2 class="text-4xl font-bold text-[#0A1F44] mt-4 mb-2">Where TWU Graduates <span
+                        class="text-yellow-500">Work</span></h2>
+                <div class="gold-divider"></div>
+                <p class="text-gray-600 mx-auto marbttm2 leading-relaxed">TWU alumni are employed across Canada's most
+                    respected organizations, government bodies, and global corporations.</p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5" data-aos="fade-up">
+                <div class="employer-logo"><i class="fa-solid fa-landmark marrigh text-yellow-500"></i>Government of
+                    Canada</div>
+                <div class="employer-logo"><i class="fa-solid fa-hospital marrigh text-yellow-500"></i>BC Health
+                    Authorities</div>
+                <div class="employer-logo"><i class="fa-solid fa-building-columns marrigh text-yellow-500"></i>Canadian
+                    Banks</div>
+                <div class="employer-logo"><i class="fa-solid fa-plane marrigh text-yellow-500"></i>Air Canada</div>
+                <div class="employer-logo"><i class="fa-solid fa-laptop marrigh text-yellow-500"></i>Amazon Canada</div>
+                <div class="employer-logo"><i class="fa-solid fa-gamepad marrigh text-yellow-500"></i>Gaming Studios
+                </div>
+                <div class="employer-logo"><i class="fa-solid fa-school marrigh text-yellow-500"></i>BC School Districts
+                </div>
+                <div class="employer-logo"><i class="fa-solid fa-globe marrigh text-yellow-500"></i>UN & International
+                    NGOs</div>
+                <div class="employer-logo"><i class="fa-solid fa-flask marrigh text-yellow-500"></i>Pharmaceutical</div>
+                <div class="employer-logo"><i class="fa-solid fa-chart-line marrigh text-yellow-500"></i>Deloitte & Big
+                    4 Firms</div>
+                <div class="employer-logo"><i class="fa-solid fa-tv marrigh text-yellow-500"></i>CBC / Media Outlets
+                </div>
+                <div class="employer-logo"><i class="fa-solid fa-medal marrigh text-yellow-500"></i>Canadian Olympic
+                    Teams</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CAREER SUPPORT FROM MYERT ========== -->
+    <section class="py-24 bg-white paddinglr">
+        <div class="mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="sec-tag" style="padding-left:0;display:block;text-align:center;">
+                    <span style="position:relative;display:inline-block;padding-left:38px;">MYERT CAREER SUPPORT<span
+                            style="position:absolute;left:0;top:50%;transform:translateY(-50%);width:26px;height:2px;background:#D4AF37;"></span></span>
+                </span>
+                <h2 class="text-4xl font-bold text-[#0A1F44] mt-4 mb-2">We Support You From <span
+                        class="text-yellow-500">Enrolment to Employment</span></h2>
+                <div class="gold-divider"></div>
+                <p class="text-gray-600 mx-auto marbttm leading-relaxed">MYERT Corps Inc. doesn't just help you get into
+                    university — we guide your entire career journey with dedicated support services.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+
+                <div class="goal-card">
+                    <div class="goal-line"></div>
+                    <div class="goal-icon"><i class="fa-solid fa-comments"></i></div>
+                    <h3>Career Counseling Sessions</h3>
+                    <p>One-on-one career counseling aligned with your academic program, personality, and long-term
+                        goals.</p>
+                </div>
+
+                <div class="goal-card">
+                    <div class="goal-line"></div>
+                    <div class="goal-icon"><i class="fa-solid fa-file-lines"></i></div>
+                    <h3>Resume & LinkedIn Building</h3>
+                    <p>Professional resume writing, LinkedIn profile optimization, and portfolio development tailored to
+                        Canadian and international employer expectations.</p>
+                </div>
+
+                <div class="goal-card">
+                    <div class="goal-line"></div>
+                    <div class="goal-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+                    <h3>Interview Preparation</h3>
+                    <p>Mock interview sessions, industry-specific question banks, and communication skills coaching to
+                        help you confidently ace Canadian employer interviews.</p>
+                </div>
+
+                <div class="goal-card">
+                    <div class="goal-line"></div>
+                    <div class="goal-icon"><i class="fa-solid fa-network-wired"></i></div>
+                    <h3>Networking & Industry Events</h3>
+                    <p>Access to TWU career fairs, alumni networking events, and industry connections across Canada's
+                        business, healthcare, tech, and education sectors.</p>
+                </div>
+
+                <div class="goal-card">
+                    <div class="goal-line"></div>
+                    <div class="goal-icon"><i class="fa-solid fa-passport"></i></div>
+                    <h3>PGWP & Immigration Guidance</h3>
+                    <p>Complete post-graduation work permit filing support, Express Entry strategy, and immigration
+                        pathway guidance for your Canadian PR journey.</p>
+                </div>
+
+                <div class="goal-card">
+                    <div class="goal-line"></div>
+                    <div class="goal-icon"><i class="fa-solid fa-road"></i></div>
+                    <h3>Career Progression Planning</h3>
+                    <p>Long-term career roadmaps including upskilling, graduate school pathways, professional
+                        certifications, and executive leadership development planning.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- WhatsApp + Contact Floating Buttons -->
+    <div class="floating-btns">
+
+        <a href="https://wa.me/16048074723" target="_blank" class="float-btn float-whatsapp" title="Chat on WhatsApp">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+
+        <a href="contact.html" class="float-btn float-contact" title="Contact Us">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-[#07152d] paddfoot">
+        <div class="mx-auto px-6 lg:px-10">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 padtp">
+                <div>
+                    <img src="images/footer.png" alt="MYERT Logo" class="footimghad marbttm">
+                    <p class="text-white leading-relaxed marbttm">MYERT Corps Inc. is a trusted overseas education
+                        consultancy helping students achieve global academic success.</p>
+                    <div class="flex gap-4">
+                        <a href="https://www.facebook.com/centrelsd/videos/811775314991868/" class="social-icon"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/p/DVNhY88DNuK/" class="social-icon"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/in/imbenzi-george-ma-ll-m-paa-ph-d-415402232/overlay/contact-info/"
+                            class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://www.youtube.com/watch?v=aGjiYcA9Gac" class="social-icon"><i
+                                class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="courses.html">Course</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="#">Contact us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="footer-title">Study Destinations</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Canada</a></li>
+                        <li><a href="#">United Kingdom</a></li>
+                        <li><a href="#">USA</a></li>
+                        <li><a href="#">Australia</a></li>
+                        <li><a href="#">Germany</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="footer-title">Contact Info</h3>
+                    <ul class="footer-links footer-contact">
+                        <li>
+                            <a href="tel:+116048074723">
+                                <span class="footer-contact-icon"><i class="fa-solid fa-phone"></i></span>
+                                +1 16048074723
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:info@myert.com">
+                                <span class="footer-contact-icon"><i class="fa-solid fa-envelope"></i></span>
+                                info@myert.com
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:support@myert.com">
+                                <span class="footer-contact-icon"><i class="fa-solid fa-headset"></i></span>
+                                support@myert.com
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white pt-8 text-center text-white padtp">
+                © 2026 MYERT Corps Inc. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollTopBtn"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+    <script>
+        AOS.init({ duration: 900, once: true, offset: 60 });
+
+        // Career placement form submit
+        document.getElementById('careerPlacementForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const btn = this.querySelector('.pf-submit-btn');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Submitting...';
+            btn.disabled = true;
+            setTimeout(() => {
+                btn.style.display = 'none';
+                document.getElementById('careerSuccessMsg').style.display = 'block';
+                document.getElementById('careerSuccessMsg').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 1800);
+        });
+    </script>
+    <script>
+        // AOS INIT
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 50
+        });
+
+        // EMAILJS INIT
+        emailjs.init("Myo4-kZcBeAAnvA93");
+
+        // FORM SUBMIT
+        const careerForm = document.getElementById("careerPlacementForm");
+
+        careerForm.addEventListener("submit", function (e) {
+
+            e.preventDefault();
+
+            const submitBtn = this.querySelector(".pf-submit-btn");
+
+            submitBtn.innerHTML =
+                '<i class="fa-solid fa-spinner fa-spin"></i> Sending...';
+
+            submitBtn.disabled = true;
+
+            // SERVICES SELECTED
+            const selectedServices = [];
+
+            document.querySelectorAll('.pf-check-group input[type="checkbox"]').forEach((checkbox) => {
+
+                if (checkbox.checked) {
+
+                    selectedServices.push(
+                        checkbox.parentElement.innerText.trim()
+                    );
+
+                }
+
+            });
+
+            // EXPERIENCE
+            let experience = "";
+
+            const expRadio = document.querySelector(
+                'input[name="experience"]:checked'
+            );
+
+            if (expRadio) {
+                experience = expRadio.value;
+            }
+
+            // FORM DATA
+            const templateParams = {
+
+                first_name:
+                    document.querySelectorAll(".pf-control")[0].value,
+
+                last_name:
+                    document.querySelectorAll(".pf-control")[1].value,
+
+                email:
+                    document.querySelectorAll(".pf-control")[2].value,
+
+                phone:
+                    document.querySelectorAll(".pf-control")[3].value,
+
+                country:
+                    document.querySelectorAll(".pf-control")[4].value,
+
+                city:
+                    document.querySelectorAll(".pf-control")[5].value,
+
+                qualification:
+                    document.querySelectorAll(".pf-control")[6].value,
+
+                english_level:
+                    document.querySelectorAll(".pf-control")[7].value,
+
+                career_field:
+                    document.querySelectorAll(".pf-control")[8].value,
+
+                program_interest:
+                    document.querySelectorAll(".pf-control")[9].value,
+
+                study_level:
+                    document.querySelectorAll(".pf-control")[10].value,
+
+                intake:
+                    document.querySelectorAll(".pf-control")[11].value,
+
+                experience: experience,
+
+                job_title:
+                    document.querySelectorAll(".pf-control")[12].value,
+
+                industry:
+                    document.querySelectorAll(".pf-control")[13].value,
+
+                services:
+                    selectedServices.join(", "),
+
+                goals:
+                    document.querySelector("textarea").value
+            };
+
+            // SEND EMAIL
+            emailjs.send(
+                "service_tiyb9em",
+                "template_2db01bf",
+                templateParams
+            )
+
+                .then(function () {
+
+                    submitBtn.style.display = "none";
+
+                    document.getElementById(
+                        "careerSuccessMsg"
+                    ).style.display = "block";
+
+                    careerForm.reset();
+
+                })
+
+                .catch(function (error) {
+
+                    console.log(error);
+
+                    submitBtn.innerHTML =
+                        '<i class="fa-solid fa-paper-plane"></i> Submit Request';
+
+                    submitBtn.disabled = false;
+
+                    alert("Something went wrong. Please try again.");
+
+                });
+
+        });
+    </script>
+
+    <!-- Shared JS: sticky-nav, menu-btn, aboutToggle, aboutDropdown, scrollTopBtn -->
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

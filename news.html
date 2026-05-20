@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>News & Updates | MYERT Corps Inc. – International Education News</title>
+    <meta name="description"
+        content="Stay updated with the latest news, student success stories, university admission updates, and study abroad insights from MYERT Corps Inc." />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        :root {
+            --navy: #0A1F44;
+            --navy-mid: #1a3a6b;
+            --navy-dark: #07152d;
+            --gold: #D4AF37;
+            --gold-light: rgba(212, 175, 55, 0.14);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* ===== HERO ===== */
+        .news-hero {
+            min-height: 72vh;
+            background:
+                linear-gradient(135deg, rgba(7, 21, 45, 0.97) 0%, rgba(10, 31, 68, 0.92) 55%, rgba(26, 58, 107, 0.88) 100%),
+                url('images/hero.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 140px 20px 80px;
+        }
+
+        .news-hero::before {
+            content: '';
+            position: absolute;
+            width: 650px;
+            height: 650px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.18) 0%, transparent 70%);
+            top: -200px;
+            right: -180px;
+            pointer-events: none;
+        }
+
+        .news-hero::after {
+            content: '';
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.10) 0%, transparent 70%);
+            bottom: -100px;
+            left: -80px;
+            pointer-events: none;
+        }
+
+        /* ===== HERO BADGE ===== */
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold);
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+        }
+
+        /* ===== GOLD STRIP ===== */
+        .stat-strip {
+            background: var(--gold);
+            padding: 18px 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item h4 {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1;
+        }
+
+        .stat-item p {
+            font-size: 12px;
+            font-weight: 600;
+            color: rgba(10, 31, 68, 0.72);
+            margin-top: 3px;
+        }
+
+        /* ===== SECTION TAG ===== */
+        .sec-tag {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            position: relative;
+            padding-left: 38px;
+            display: inline-block;
+        }
+
+        .sec-tag::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 26px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .gold-divider {
+            width: 60px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 2px;
+            margin: 16px auto 0;
+        }
+
+        /* ===== CATEGORY FILTER ===== */
+        .filter-wrap {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 8px;
+            display: inline-flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .f-btn {
+            padding: 11px 22px;
+            border-radius: 14px;
+            border: none;
+            background: transparent;
+            color: #6b7280;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .f-btn:hover {
+            color: var(--navy);
+            background: #fff;
+        }
+
+        .f-btn.active {
+            background: var(--navy);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(10, 31, 68, 0.25);
+        }
+
+        /* ===== FEATURED NEWS CARD ===== */
+        .featured-card {
+            background: #fff;
+            border-radius: 28px;
+            overflow: hidden;
+            border: 1.5px solid #f0f0f0;
+            transition: all 0.4s ease;
+            display: grid;
+        }
+
+        .featured-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 30px 70px rgba(212, 175, 55, 0.18);
+        }
+
+        .featured-img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            transition: 0.6s;
+        }
+
+        .featured-card:hover .featured-img {
+            transform: scale(1.04);
+        }
+
+        .featured-img-wrap {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .featured-cat-badge {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            background: var(--gold);
+            color: var(--navy);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 6px 16px;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+
+        .featured-body {
+            padding: 36px 40px;
+        }
+
+        .featured-meta {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 16px;
+        }
+
+        .featured-meta span {
+            font-size: 13px;
+            color: #9ca3af;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .featured-body h2 {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1.35;
+            margin-bottom: 14px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .featured-body p {
+            font-size: 15px;
+            color: #6b7280;
+            line-height: 1.8;
+            margin-bottom: 22px;
+            text-align: justify;
+        }
+
+        .read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--navy);
+            color: #fff;
+            padding: 12px 26px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .read-more:hover {
+            background: var(--gold);
+            color: var(--navy);
+        }
+
+        /* ===== NEWS CARD ===== */
+        .news-card {
+            background: #fff;
+            border-radius: 24px;
+            border: 1.5px solid #f0f0f0;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .news-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+            box-shadow: 0 25px 60px rgba(212, 175, 55, 0.18);
+        }
+
+        .news-img-wrap {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .news-img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .news-card:hover .news-img {
+            transform: scale(1.06);
+        }
+
+        .news-cat {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            text-transform: uppercase;
+        }
+
+        .cat-admission {
+            background: rgba(10, 31, 68, 0.85);
+            color: var(--gold);
+        }
+
+        .cat-visa {
+            background: rgba(212, 175, 55, 0.9);
+            color: var(--navy);
+        }
+
+        .cat-scholarship {
+            background: rgba(26, 58, 107, 0.85);
+            color: #fff;
+        }
+
+        .cat-success {
+            background: rgba(16, 185, 129, 0.85);
+            color: #fff;
+        }
+
+        .cat-twu {
+            background: rgba(139, 92, 246, 0.85);
+            color: #fff;
+        }
+
+        .cat-canada {
+            background: rgba(239, 68, 68, 0.85);
+            color: #fff;
+        }
+
+        .news-body {
+            padding: 24px 24px 20px;
+            flex: 1;
+            text-align: justify;
+        }
+
+        .news-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .news-meta span {
+            font-size: 12px;
+            color: #9ca3af;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .news-body h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--navy);
+            line-height: 1.4;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .news-body p {
+            font-size: 13px;
+            color: #6b7280;
+            line-height: 1.75;
+        }
+
+        .news-footer {
+            padding: 14px 24px 20px;
+            border-top: 1px solid #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .news-tag {
+            font-size: 11px;
+            font-weight: 600;
+            background: #f3f4f6;
+            color: #374151;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .news-link {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--navy);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.3s;
+        }
+
+        .news-link:hover {
+            color: var(--gold);
+        }
+
+        .news-card.hidden-card {
+            display: none;
+        }
+
+        /* ===== SIDEBAR NEWSLETTER ===== */
+        .newsletter-box {
+            background: var(--navy);
+            border-radius: 24px;
+            padding: 36px 30px;
+            text-align: center;
+        }
+
+        .newsletter-box h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .newsletter-box p {
+            font-size: 13px;
+            color: #9ca3af;
+            line-height: 1.7;
+            margin-bottom: 22px;
+        }
+
+        .nl-input {
+            width: 100%;
+            padding: 14px 18px;
+            border-radius: 12px;
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            margin-bottom: 10px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .nl-input::placeholder {
+            color: #6b7280;
+        }
+
+        .nl-input:focus {
+            border-color: var(--gold);
+        }
+
+        .nl-btn {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: none;
+            background: var(--gold);
+            color: var(--navy);
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .nl-btn:hover {
+            background: #e8c547;
+            transform: translateY(-2px);
+        }
+
+        /* ===== SIDEBAR POPULAR ===== */
+        .popular-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 16px 0;
+            border-bottom: 1px solid #f3f4f6;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .popular-item:last-child {
+            border-bottom: none;
+        }
+
+        .popular-item:hover {
+            transform: translateX(4px);
+        }
+
+        .popular-num {
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+            border-radius: 10px;
+            background: var(--gold-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--gold);
+        }
+
+        .popular-item h4 {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--navy);
+            line-height: 1.45;
+            margin-bottom: 4px;
+        }
+
+        .popular-item span {
+            font-size: 11px;
+            color: #9ca3af;
+        }
+
+        /* ===== SIDEBAR CATEGORIES ===== */
+        .cat-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: #f8fafc;
+            margin-bottom: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .cat-item:hover {
+            background: var(--navy);
+        }
+
+        .cat-item:hover span,
+        .cat-item:hover em {
+            color: #fff;
+        }
+
+        .cat-item span {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .cat-item em {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--gold);
+            font-style: normal;
+            background: var(--gold-light);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        /* ===== TRENDING TOPICS ===== */
+        .trend-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f8fafc;
+            border: 1.5px solid #f0f0f0;
+            color: var(--navy);
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 999px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .trend-tag:hover {
+            background: var(--navy);
+            color: #fff;
+            border-color: var(--navy);
+        }
+
+        .trend-tag i {
+            font-size: 11px;
+            color: var(--gold);
+        }
+
+        /* ===== TESTIMONIAL-STYLE NEWS HIGHLIGHT ===== */
+        .highlight-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 24px;
+            padding: 36px 32px;
+            transition: 0.4s;
+        }
+
+        .highlight-card:hover {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.06);
+            transform: translateY(-6px);
+        }
+
+        .highlight-card .hc-icon {
+            font-size: 32px;
+            color: var(--gold);
+            margin-bottom: 18px;
+        }
+
+        .highlight-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .highlight-card p {
+            font-size: 14px;
+            color: #9ca3af;
+            line-height: 1.8;
+            text-align:justify;
+        }
+
+        .highlight-card .hc-link {
+            color: var(--gold);
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 16px;
+        }
+
+        /* ===== CTA BAND ===== */
+        .cta-band {
+            background: linear-gradient(135deg, var(--navy) 0%, #1a3a6b 55%, #07152d 100%);
+            border-radius: 32px;
+            padding: 80px 60px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .cta-band::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.18) 0%, transparent 70%);
+            top: -200px;
+            right: -150px;
+        }
+
+        .cta-band::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+            bottom: -100px;
+            left: -60px;
+        }
+
+        /* ===== SCROLL BTN ===== */
+        /* #scrollTopBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 25px;
+            width: 55px;
+            height: 55px;
+            border: none;
+            border-radius: 50%;
+            background: var(--gold);
+            color: #000;
+            font-size: 20px;
+            cursor: pointer;
+            display: none;
+            z-index: 999;
+            transition: 0.3s;
+        }
+
+        #scrollTopBtn:hover {
+            transform: translateY(-5px);
+        } */
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+
+            50% {
+                opacity: 0.5;
+                transform: scale(1.3);
+            }
+        }
+
+        @media (max-width:768px) {
+            .cta-band {
+                padding: 50px 24px;
+            }
+
+            .filter-wrap {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .featured-body {
+                padding: 24px;
+            }
+
+            .featured-body h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-white text-gray-900 overflow-x-hidden">
+
+    <!-- ========== NAVBAR ========== -->
+     <header class="fixed w-full top-0 left-0 z-50 navbar bg-white">
+
+        <div class="mx-auto">
+
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+
+                    <img src="images/logo.png" alt="MYERT Logo" class="h-16 w-auto">
+
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center gap-8">
+
+                    <a href="index.html" class="nav-link">Home</a>
+                    <div class="relative">
+                        <button id="aboutToggle" class="nav-link flex items-center gap-2 font-semibold">
+
+                            About
+
+                            <i id="aboutArrow" class="fa-solid fa-chevron-down text-[11px] transition duration-300">
+                            </i>
+
+                        </button>
+
+                        <!-- Dropdown -->
+                        <div id="aboutDropdown"
+                            class="absolute top-[48px] left-[-20px] backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] border border-gray-100 overflow-hidden opacity-0  translate-y-4 transition-all duration-300 z-50 rounded-md">
+
+                            <!-- About -->
+                            <a href="about.html"
+                                class="block hover:bg-[#D4AF37] rounded-md transition duration-300 group">
+
+                                <div>
+
+                                    <h4 class="font-semibold text-[#0A1F44] group-hover:text-white">
+
+                                        About MYERT
+
+                                    </h4>
+
+
+                                </div>
+
+                            </a>
+
+                            <!-- Director Message -->
+                            <a href="director.html"
+                                class="block px-6 py-5 hover:bg-[#D4AF37] hover:rounded-xln transition duration-300 group  rounded-md">
+
+                                <div>
+
+                                    <h4 class="font-semibold text-[#0A1F44] group-hover:text-white">
+
+                                        Director Message
+
+                                    </h4>
+
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+                    <a href="courses.html" class="nav-link">Course</a>
+
+                    <a href="career.html" class="nav-link">Career</a>
+
+                    <a href="news.html" class="nav-link">News</a>
+
+                    <a href="Faq.html" class="nav-link">FAQ</a>
+
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+
+                    <a href="apply.html" class="nav-link">Apply Now</a>
+
+                    <!-- Apply Now Button -->
+                    <a href="contact.html"
+                        class="bg-yellow-500 hover:bg-yellow-400 text-black contact-btn rounded-full font-semibold transition duration-300 shadow-xl inline-flex items-center justify-center whitespace-nowrap hover:scale-105">
+
+                        Contact us
+
+                    </a>
+
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-btn" class="lg:hidden text-black text-2xl">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#0A1F44] space-y-4">
+
+            <a href="index.html" class="mobile-link active marleft">Home</a>
+            <a href="about.html" class="mobile-link marleft">About</a>
+            <a href="courses.html" class="mobile-link marleft">course</a>
+            <a href="career.html" class="mobile-link marleft">career</a>
+            <a href="news.html" class="mobile-link marleft">News</a>
+            <a href="Faq.html" class="mobile-link marleft">FAQ</a>
+            <a href="gallery.html" class="mobile-link marleft">Gallery</a>
+            <a href="apply.html" class="mobile-link marleft marbttm">Apply Now</a>
+
+
+            <a href="contact.html" class=" bg-yellow-400 text-black font-semibold marleft paddmob">
+                Contact us
+            </a>
+
+        </div>
+
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <section class="news-hero">
+        <div class="relative z-10 text-center max-w-4xl mx-auto px-4">
+            <div class="hero-badge" data-aos="fade-down">
+                <i class="fa-solid fa-newspaper"></i>
+                LATEST NEWS & UPDATES
+            </div>
+            <h1 class="text-2xl lg:text-4xl font-black text-white leading-tight marbttm" data-aos="fade-up"
+                data-aos-delay="100">
+                Stay Informed,
+                <span class="text-yellow-400">Stay Ahead</span>
+            </h1>
+            <p class="text-gray-300 text-lg leading-relaxed max-w-2xl mx-auto marbttm" data-aos="fade-up"
+                data-aos-delay="200">
+                The latest updates on international education, Trinity Western University news, student visa changes,
+                scholarship opportunities, and success stories from MYERT Corps Inc.
+            </p>
+            <div class="flex flex-wrap gap-4 justify-center marbttm" data-aos="fade-up" data-aos-delay="300">
+                <a href="#all-news"
+                    class="bg-yellow-500 hover:bg-yellow-400 text-black padsmlr rounded-full font-bold transition duration-300 hover:scale-105 shadow-2xl">
+                    Read Latest News &nbsp;<i class="fa-solid fa-arrow-down"></i>
+                </a>
+                <a href="index.html#contact"
+                    class="border-2 border-white/50 hover:border-white text-white padsmlr rounded-full font-semibold transition duration-300 hover:bg-white/10">
+                    Subscribe Updates
+                </a>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3" data-aos="fade-up" data-aos-delay="400">
+                <span
+                    class="bg-white/10 border border-white/20 text-white text-sm padsmlr rounded-full backdrop-blur-sm"><i
+                        class="fa-solid fa-university text-yellow-400 mr-2"></i> TWU Updates</span>
+                <span
+                    class="bg-white/10 border border-white/20 text-white text-sm padsmlr rounded-full backdrop-blur-sm"><i
+                        class="fa-solid fa-passport text-yellow-400 mr-2"></i> Visa Alerts</span>
+                <span
+                    class="bg-white/10 border border-white/20 text-white text-sm padsmlr rounded-full backdrop-blur-sm"><i
+                        class="fa-solid fa-award text-yellow-400 mr-2"></i> Scholarships</span>
+                <span
+                    class="bg-white/10 border border-white/20 text-white text-sm padsmlr rounded-full backdrop-blur-sm"><i
+                        class="fa-solid fa-star text-yellow-400 mr-2"></i> Success Stories</span>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========== GOLD STAT STRIP ========== -->
+    <div class="stat-strip">
+        <div class="mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="stat-item">
+                <h4>50+</h4>
+                <p>Articles Published</p>
+            </div>
+            <div class="stat-item">
+                <h4>Weekly</h4>
+                <p>News Updates</p>
+            </div>
+            <div class="stat-item">
+                <h4>20+</h4>
+                <p>Countries Covered</p>
+            </div>
+            <div class="stat-item">
+                <h4>Free</h4>
+                <p>Newsletter Subscription</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========== FEATURED NEWS ========== -->
+    <section class="py-20 bg-white paddinglr">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10">
+
+            <div class="text-center mb-14" data-aos="fade-up">
+                <span class="sec-tag">FEATURED STORY</span>
+                <h2 class="text-4xl font-bold text-[#0A1F44] mt-4 mb-2">
+                    This Week's <span class="text-yellow-500">Top Story</span>
+                </h2>
+                <div class="gold-divider"></div>
+            </div>
+
+            <!-- Featured Card (2-column layout) -->
+            <div class="featured-card lg:grid-cols-2" data-aos="fade-up" data-aos-delay="100" style="display:grid;">
+                <div class="featured-img-wrap">
+                    <img src="images/news1.jpg" alt="MYERT x TWU Partnership" class="featured-img"
+                        style="height:100%;min-height:360px;">
+                    <span class="featured-cat-badge">TWU NEWS</span>
+                </div>
+                <div class="featured-body" style="display:flex;flex-direction:column;justify-content:center;">
+                    <h2>MYERT Corps Inc. Strengthens Partnership with Trinity Western University for 2026 International
+                        Student Intake</h2>
+                    <p>MYERT Corps Inc. has officially renewed and expanded its strategic partnership with Trinity
+                        Western University — Canada's leading private university — to accommodate a significantly larger
+                        intake of international students for the 2025–2026 academic year. The agreement unlocks new
+                        scholarship pathways, enhanced visa support, and dedicated academic counseling for students from
+                        Africa, South Asia, and beyond.</p>
+                    <a href="https://www.twu.ca/profile/imbenzi-george" class="read-more"
+                        style="align-self:flex-start;">
+                        Read Full Story <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ========== ALL NEWS + SIDEBAR ========== -->
+    <section id="all-news" class="py-10 bg-[#f8fafc] paddinglr">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10">
+            <div class="grid lg:grid-cols-2 gap-12">
+
+                <!-- LEFT: News Grid (2/3) -->
+                <div class="lg:col-span-2">
+
+                    <!-- Filter -->
+                    <!-- <div class="mb-10" data-aos="fade-up">
+                    <div class="filter-wrap" id="filterWrap">
+                        <button class="f-btn active" data-filter="all">All News</button>
+                        <button class="f-btn" data-filter="twu">TWU Updates</button>
+                        <button class="f-btn" data-filter="visa">Visa & Immigration</button>
+                        <button class="f-btn" data-filter="scholarship">Scholarships</button>
+                        <button class="f-btn" data-filter="success">Success Stories</button>
+                        <button class="f-btn" data-filter="admission">Admissions</button>
+                    </div>
+                </div> -->
+
+                    <div class="grid sm:grid-cols-2 gap-7 marbttm" id="newsGrid">
+
+                        <!-- News 1 -->
+                        <div class="news-card" data-cat="twu admission" data-aos="fade-up" data-aos-delay="0">
+                            <div class="news-img-wrap">
+                                <img src="images/news2.jpg" alt="TWU Admission 2026" class="news-img">
+                                <span class="news-cat cat-twu">TWU Update</span>
+                            </div>
+                            <div class="news-body">
+                                <h3>TWU Opens 2026 Fall Applications — Deadline Approaching Fast</h3>
+                                <p>Trinity Western University has officially opened applications for the Fall 2026
+                                    semester. International students are encouraged to apply early as seats in
+                                    competitive programs fill quickly.</p>
+                            </div>
+                            <div class="news-footer">
+                                <span class="news-tag">Admissions</span>
+                                <a href="https://www.twu.ca/apply-twu" class="news-link">Read More <i
+                                        class="fa-solid fa-arrow-right text-xs"></i></a>
+                            </div>
+                        </div>
+
+
+
+                        <!-- News 3 -->
+                        <div class="news-card" data-cat="scholarship" data-aos="fade-up" data-aos-delay="0">
+                            <div class="news-img-wrap">
+                                <img src="images/news3.jpg" alt="Scholarship 2026" class="news-img">
+                                <span class="news-cat cat-scholarship">Scholarship</span>
+                            </div>
+                            <div class="news-body">
+                                <h3>TWU Announces New International Merit Scholarships Worth Up to CAD $10,000</h3>
+                                <p>Trinity Western University has launched a new scholarship program for outstanding
+                                    international students entering undergraduate programs in Fall 2026. MYERT students
+                                    receive exclusive application support.</p>
+                            </div>
+                            <div class="news-footer">
+                                <span class="news-tag">Financial Aid</span>
+                                <a href="https://www.twu.ca/admissions-aid/scholarships-financial-aid/undergraduate-students/twu-scholarships-aid"
+                                    class="news-link">Read More <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- News 4 -->
+                        <!-- <div class="news-card" data-cat="success" data-aos="fade-up" data-aos-delay="80">
+                        <div class="news-img-wrap">
+                            <img src="images/canada.jpg" alt="Student Success" class="news-img">
+                            <span class="news-cat cat-success">Success Story</span>
+                        </div>
+                        <div class="news-body">
+                            <h3>From Nigeria to Canada: How David Secured His TWU Nursing Admission in 60 Days</h3>
+                            <p>David Okafor's journey from Lagos to Langley, BC is a testament to what dedicated counseling and expert visa support can achieve. His full story from application to arrival in Canada.</p>
+                        </div>
+                        <div class="news-footer">
+                            <span class="news-tag">Nursing · Canada</span>
+                            <a href="#" class="news-link">Read More <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                        </div>
+                    </div> -->
+
+                        <!-- News 5 -->
+                        <div class="news-card" data-cat="twu" data-aos="fade-up" data-aos-delay="0">
+                            <div class="news-img-wrap">
+                                <img src="images/university1.jpg" alt="TWU Computing" class="news-img">
+                                <span class="news-cat cat-twu">TWU Update</span>
+                            </div>
+                            <div class="news-body">
+                                <!-- <div class="news-meta">
+                                <span><i class="fa-solid fa-calendar-days"></i> Apr 22, 2026</span>
+                                <span><i class="fa-solid fa-clock"></i> 3 min</span>
+                            </div> -->
+                                <h3>TWU Launches New AI and Data Science Concentration in Computing Science Program</h3>
+                                <p>Trinity Western University has added an Artificial Intelligence and Data Science
+                                    concentration to its Computing Science program — responding to record industry
+                                    demand for tech professionals across Canada.</p>
+                            </div>
+                            <div class="news-footer">
+                                <span class="news-tag">Technology</span>
+                                <a href="https://www.twu.ca/academics/faculty-natural-applied-sciences/computing-science"
+                                    class="news-link">Read More <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                            </div>
+                        </div>
+
+                        <!-- News 6 -->
+                        <div class="news-card" data-cat="visa" data-aos="fade-up" data-aos-delay="80">
+                            <div class="news-img-wrap">
+                                <img src="images/uk.jpg" alt="UK Visa" class="news-img">
+                                <span class="news-cat cat-visa">Visa Alert</span>
+                            </div>
+                            <div class="news-body">
+                                <!-- <div class="news-meta">
+                                <span><i class="fa-solid fa-calendar-days"></i> Apr 18, 2026</span>
+                                <span><i class="fa-solid fa-clock"></i> 4 min</span>
+                            </div> -->
+                                <h3>UK Student Visa — New Graduate Route Extension Confirmed for International Graduates
+                                </h3>
+                                <p>The UK Home Office has confirmed the continuation of the Graduate Route visa,
+                                    allowing international university graduates to remain in the UK for 2 years after
+                                    completing their degree without a job offer.</p>
+                            </div>
+                            <div class="news-footer">
+                                <span class="news-tag">UK Visa</span>
+
+                            </div>
+                        </div>
+
+                        <!-- News 2 -->
+                        <!-- <div class="news-card" data-cat="visa" data-aos="fade-up" data-aos-delay="80">
+                        <div class="news-img-wrap">
+                            <img src="images/canada.jpg" alt="Canada Visa Update" class="news-img">
+                            <span class="news-cat cat-visa">Visa Alert</span>
+                        </div>
+                        <div class="news-body">
+                            <h3>Canada Student Visa Processing Times Improve Significantly in 2026</h3>
+                            <p>IRCC reports a major improvement in Canadian student visa (study permit) processing times — now averaging 4–6 weeks globally. MYERT students report faster approvals through our dedicated documentation support.</p>
+                        </div>
+                        <div class="news-footer">
+                            <span class="news-tag">Canada Visa</span>
+                        </div>
+                    </div> -->
+
+                        <!-- News 7 -->
+                        <!-- <div class="news-card" data-cat="admission" data-aos="fade-up" data-aos-delay="0">
+                        <div class="news-img-wrap">
+                            <img src="images/usa.jpg" alt="USA Admission" class="news-img">
+                            <span class="news-cat cat-admission">Admissions</span>
+                        </div>
+                        <div class="news-body">
+                            <div class="news-meta">
+                                <span><i class="fa-solid fa-calendar-days"></i> Apr 12, 2026</span>
+                                <span><i class="fa-solid fa-clock"></i> 3 min</span>
+                            </div>
+                            <h3>MYERT Expands USA University Partnerships — 5 New Institutions Added for 2026</h3>
+                            <p>MYERT Corps Inc. has formalized admission partnerships with five new accredited US universities for the 2026 intake cycle, expanding program options for students interested in American higher education.</p>
+                        </div>
+                        <div class="news-footer">
+                            <span class="news-tag">USA · Admissions</span>
+                            <a href="#" class="news-link">Read More <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                        </div>
+                    </div> -->
+
+                        <!-- News 8 -->
+                        <!-- <div class="news-card" data-cat="success scholarship" data-aos="fade-up" data-aos-delay="80">
+                        <div class="news-img-wrap">
+                            <img src="images/Australia.jpg" alt="Australia Scholarship" class="news-img">
+                            <span class="news-cat cat-success">Success Story</span>
+                        </div>
+                        <div class="news-body">
+                            <div class="news-meta">
+                                <span><i class="fa-solid fa-calendar-days"></i> Apr 8, 2026</span>
+                                <span><i class="fa-solid fa-clock"></i> 4 min</span>
+                            </div>
+                            <h3>MYERT Student Wins Full Scholarship to Australian University — A Story of Persistence</h3>
+                            <p>Fatima Al-Rashidi from Sudan received a full scholarship to the University of Melbourne after 8 months of intensive preparation and guidance from MYERT's scholarship counseling team.</p>
+                        </div>
+                        <div class="news-footer">
+                            <span class="news-tag">Australia · Scholarship</span>
+                            <a href="#" class="news-link">Read More <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                        </div>
+                    </div> -->
+
+                        <!-- News 9 -->
+                        <!-- <div class="news-card" data-cat="twu admission" data-aos="fade-up" data-aos-delay="0">
+                        <div class="news-img-wrap">
+                            <img src="images/university2.jpg" alt="TWU Business" class="news-img">
+                            <span class="news-cat cat-twu">TWU Update</span>
+                        </div>
+                        <div class="news-body">
+                            <div class="news-meta">
+                                <span><i class="fa-solid fa-calendar-days"></i> Apr 3, 2026</span>
+                                <span><i class="fa-solid fa-clock"></i> 3 min</span>
+                            </div>
+                            <h3>TWU Business School Receives New International Accreditation — Enhancing Global Recognition</h3>
+                            <p>TWU's School of Business has received an additional international accreditation, further strengthening the global recognition of its BBA program and improving graduate employability worldwide.</p>
+                        </div>
+                        <div class="news-footer">
+                            <span class="news-tag">Business · TWU</span>
+                            <a href="#" class="news-link">Read More <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                        </div>
+                    </div> -->
+
+                        <!-- News 10 -->
+                        <!-- <div class="news-card" data-cat="visa" data-aos="fade-up" data-aos-delay="80">
+                        <div class="news-img-wrap">
+                            <img src="images/Germany.jpg" alt="Germany Visa" class="news-img">
+                            <span class="news-cat cat-visa">Visa Alert</span>
+                        </div>
+                        <div class="news-body">
+                            <h3>Germany Student Visa Made Easier — New Digital Application System Launched for 2026</h3>
+                            <p>Germany's Federal Foreign Office has launched a new fully digital student visa application system, significantly reducing processing times and paperwork for international students applying to German universities.</p>
+                        </div>
+                        <div class="news-footer">
+                            <span class="news-tag">Germany · Visa</span>
+                            
+                        </div>
+                    </div> -->
+
+                        <!-- News 11 -->
+                        <!-- <div class="news-card" data-cat="scholarship" data-aos="fade-up" data-aos-delay="0">
+                        <div class="news-img-wrap">
+                            <img src="images/Ireland.jpg" alt="Ireland Scholarship" class="news-img">
+                            <span class="news-cat cat-scholarship">Scholarship</span>
+                        </div>
+                        <div class="news-body">
+                            <h3>Ireland Government Scholarship 2026 — Applications Now Open for African Students</h3>
+                            <p>The Ireland Fellows Programme has announced 2026 fellowships for students from sub-Saharan Africa. MYERT Corps Inc. is assisting eligible students with application preparation and documentation.</p>
+                        </div>
+                        <div class="news-footer">
+                            <span class="news-tag">Ireland · Fellowship</span>
+                           
+                        </div>
+                    </div> -->
+
+                        <!-- News 12 -->
+                        <!-- <div class="news-card" data-cat="success" data-aos="fade-up" data-aos-delay="80">
+                        <div class="news-img-wrap">
+                            <img src="images/helpstudent.JPG" alt="MYERT Event" class="news-img">
+                            <span class="news-cat cat-success">MYERT News</span>
+                        </div>
+                        <div class="news-body">
+                            <h3>MYERT Corps Inc. Hosts Successful International Education Expo — 500+ Students Attended</h3>
+                            <p>MYERT Corps Inc. successfully organized its annual International Education Expo, connecting over 500 prospective students with university representatives, visa officers, and scholarship advisors from 8 countries.</p>
+                        </div>
+                        <div class="news-footer">
+                            <span class="news-tag">MYERT Event</span>
+                            <a href="#" class="news-link">Read More <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                        </div>
+                    </div> -->
+
+                    </div>
+
+                    <!-- No results -->
+                    <div id="noResults" class="hidden text-center py-16">
+                        <i class="fa-solid fa-search text-5xl text-gray-200 mb-4"></i>
+                        <p class="text-gray-400 text-lg">No articles found for this category.</p>
+                    </div>
+
+                    <!-- Load more -->
+                    <div class="text-center mt-12" data-aos="fade-up">
+                        <button
+                            class="border-2 border-[#0A1F44] text-[#0A1F44] hover:bg-[#0A1F44] hover:text-white px-12 py-4 rounded-full font-bold text-base transition duration-300 padsmlr">
+                            Load More Articles <i class="fa-solid fa-chevron-down ml-2"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- RIGHT: Sidebar (1/3) -->
+                <div class="space-y-8">
+
+                    <!-- Newsletter -->
+                    <!-- <div class="newsletter-box" data-aos="fade-left">
+                    <div class="w-14 h-14 rounded-2xl bg-yellow-400/20 flex items-center justify-center mx-auto mb-4">
+                        <i class="fa-solid fa-envelope text-yellow-400 text-2xl"></i>
+                    </div>
+                    <h3>Stay in the Loop</h3>
+                    <p>Get weekly education news, scholarship alerts, and visa updates directly in your inbox — completely free.</p>
+                    <input class="nl-input" type="text" placeholder="Your Full Name">
+                    <input class="nl-input" type="email" placeholder="Your Email Address">
+                    <button class="nl-btn">Subscribe for Free <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                    <p style="font-size:11px;color:#6b7280;margin-top:10px;">No spam. Unsubscribe anytime.</p>
+                </div> -->
+
+                    <!-- Popular Articles -->
+                    <!-- <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm" data-aos="fade-left" data-aos-delay="80">
+                    <h4 class="text-base font-bold text-[#0A1F44] mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-fire text-yellow-500"></i> Most Read This Week
+                    </h4>
+                    <a href="#" class="popular-item">
+                        <div class="popular-num">1</div>
+                        <div>
+                            <h4>How to Get a Canadian Student Visa in 2026 — Full Guide</h4>
+                            <span><i class="fa-solid fa-eye mr-1"></i> 8.2K views</span>
+                        </div>
+                    </a>
+                    <a href="#" class="popular-item">
+                        <div class="popular-num">2</div>
+                        <div>
+                            <h4>Top 10 Scholarships Available for International Students in Canada</h4>
+                            <span><i class="fa-solid fa-eye mr-1"></i> 6.7K views</span>
+                        </div>
+                    </a>
+                    <a href="#" class="popular-item">
+                        <div class="popular-num">3</div>
+                        <div>
+                            <h4>PGWP Explained — Work in Canada After Your TWU Degree</h4>
+                            <span><i class="fa-solid fa-eye mr-1"></i> 5.4K views</span>
+                        </div>
+                    </a>
+                    <a href="#" class="popular-item">
+                        <div class="popular-num">4</div>
+                        <div>
+                            <h4>TWU vs Other Canadian Universities — Which is Right for You?</h4>
+                            <span><i class="fa-solid fa-eye mr-1"></i> 4.1K views</span>
+                        </div>
+                    </a>
+                    <a href="#" class="popular-item">
+                        <div class="popular-num">5</div>
+                        <div>
+                            <h4>Statement of Purpose Writing Tips — Get Your Application Noticed</h4>
+                            <span><i class="fa-solid fa-eye mr-1"></i> 3.8K views</span>
+                        </div>
+                    </a>
+                </div> -->
+
+                    <!-- Categories -->
+                    <!-- <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm" data-aos="fade-left" data-aos-delay="120">
+                    <h4 class="text-base font-bold text-[#0A1F44] mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-tags text-yellow-500"></i> Browse by Category
+                    </h4>
+                    <a href="#" class="cat-item"><span><i class="fa-solid fa-university mr-2 text-yellow-500"></i>TWU Updates</span><em>12</em></a>
+                    <a href="#" class="cat-item"><span><i class="fa-solid fa-passport mr-2 text-yellow-500"></i>Visa & Immigration</span><em>9</em></a>
+                    <a href="#" class="cat-item"><span><i class="fa-solid fa-award mr-2 text-yellow-500"></i>Scholarships</span><em>8</em></a>
+                    <a href="#" class="cat-item"><span><i class="fa-solid fa-star mr-2 text-yellow-500"></i>Success Stories</span><em>11</em></a>
+                    <a href="#" class="cat-item"><span><i class="fa-solid fa-file-alt mr-2 text-yellow-500"></i>Admissions</span><em>7</em></a>
+                    <a href="#" class="cat-item"><span><i class="fa-solid fa-briefcase mr-2 text-yellow-500"></i>Career Advice</span><em>6</em></a>
+                </div> -->
+
+                    <!-- Trending Tags -->
+                    <!-- <div class="bg-white rounded-2xl border border-gray-100 p-6 shadow-sm" data-aos="fade-left" data-aos-delay="160">
+                    <h4 class="text-base font-bold text-[#0A1F44] mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-hashtag text-yellow-500"></i> Trending Topics
+                    </h4>
+                    <div class="flex flex-wrap gap-2">
+                        <a href="#" class="trend-tag"><i class="fa-solid fa-hashtag"></i>CanadaStudyVisa</a>
+                        <a href="#" class="trend-tag"><i class="fa-solid fa-hashtag"></i>TWU2026</a>
+                        <a href="#" class="trend-tag"><i class="fa-solid fa-hashtag"></i>PGWP</a>
+                        <a href="#" class="trend-tag"><i class="fa-solid fa-hashtag"></i>StudyAbroad</a>
+                        <a href="#" class="trend-tag"><i class="fa-solid fa-hashtag"></i>Scholarship2026</a>
+                        <a href="#" class="trend-tag"><i class="fa-solid fa-hashtag"></i>MYERTNews</a>
+                        <a href="#" class="trend-tag"><i class="fa-solid fa-hashtag"></i>NursingCanada</a>
+                        <a href="#" class="trend-tag"><i class="fa-solid fa-hashtag"></i>InternationalStudents</a>
+                        <a href="#" class="trend-tag"><i class="fa-solid fa-hashtag"></i>UKVisa</a>
+                        <a href="#" class="trend-tag"><i class="fa-solid fa-hashtag"></i>DrImbenziGeorge</a>
+                    </div>
+                </div> -->
+
+                    <!-- Quick CTA -->
+                    <!-- <div class="bg-[#0A1F44] rounded-2xl p-6 text-center" data-aos="fade-left" data-aos-delay="200">
+                    <i class="fa-solid fa-comments text-yellow-400 text-3xl mb-4 block"></i>
+                    <h4 class="text-white font-bold text-base mb-3">Need Personalized Advice?</h4>
+                    <p class="text-gray-400 text-sm mb-5 leading-relaxed">Our expert counselors are ready to answer your questions about admissions, visas, and scholarships — for free.</p>
+                    <a href="index.html#contact" class="block bg-yellow-500 hover:bg-yellow-400 text-black py-3 rounded-full font-bold text-sm transition duration-300">
+                        Book Free Consultation
+                    </a>
+                </div> -->
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========== NEWS HIGHLIGHTS (DARK) ========== -->
+    <section class="py-24 bg-[#0A1F44] paddinglr">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="sec-tag" style="color:#D4AF37;">KEY UPDATES</span>
+                <h2 class="text-4xl font-bold text-white mt-4 mb-2">
+                    What's Happening in
+                    <span class="text-yellow-400">International Education</span>
+                </h2>
+                <div class="gold-divider"></div>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+                <div class="highlight-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="hc-icon"><i class="fa-solid fa-plane-departure"></i></div>
+                    <h3>Canada Still Top Destination for 2026</h3>
+                    <p>Canada remains the #1 preferred study destination for international students globally, with
+                        record-breaking visa approvals and expanded PGWP eligibility for TWU graduates.</p>
+                    <a href="#" class="hc-link">Read More <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                </div>
+
+                <div class="highlight-card" data-aos="fade-up" data-aos-delay="80">
+                    <div class="hc-icon"><i class="fa-solid fa-building-columns"></i></div>
+                    <h3>TWU Ranked Among Top Private Universities in Canada</h3>
+                    <p>Trinity Western University has received national recognition in Canada's 2026 university rankings
+                        — particularly strong in nursing, business, and education programs.</p>
+                    <a href="#" class="hc-link">Read More <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                </div>
+
+                <div class="highlight-card" data-aos="fade-up" data-aos-delay="160">
+                    <div class="hc-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                    <h3>New Scholarships Worth CAD $10M+ Available for 2026</h3>
+                    <p>A record CAD $10 million in scholarship funding is available for international students in
+                        Canadian universities for the 2026 academic year — MYERT students have priority guidance access.
+                    </p>
+                    <a href="#" class="hc-link">Read More <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                </div>
+
+                <div class="highlight-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="hc-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                    <h3>Tech Sector Shortage Creates 150K+ New Jobs in Canada</h3>
+                    <p>Canada's technology sector is facing a critical talent shortage — Computing Science and Data
+                        Science graduates from TWU are among the most recruited in BC's growing tech economy.</p>
+                    <a href="#" class="hc-link">Read More <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                </div>
+
+                <div class="highlight-card" data-aos="fade-up" data-aos-delay="80">
+                    <div class="hc-icon"><i class="fa-solid fa-heartbeat"></i></div>
+                    <h3>Canada Needs 60,000 More Nurses — Opportunities Expanding</h3>
+                    <p>Health Canada projects a need for 60,000 additional nurses over the next five years. TWU BSN
+                        graduates are positioned at the forefront of this growing demand across all provinces.</p>
+                    <a href="#" class="hc-link">Read More <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                </div>
+
+                <div class="highlight-card" data-aos="fade-up" data-aos-delay="160">
+                    <div class="hc-icon"><i class="fa-solid fa-earth-americas"></i></div>
+                    <h3>MYERT Expands to 5 New Countries in 2026</h3>
+                    <p>MYERT Corps Inc. has officially extended its counseling services to five new countries — bringing
+                        expert international education guidance to even more students across Africa, South Asia, and the
+                        Middle East.</p>
+                    <a href="#" class="hc-link">Read More <i class="fa-solid fa-arrow-right text-xs"></i></a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========== CTA BAND ========== -->
+    <section class="py-24 bg-white paddinglr">
+        <div class=" mx-auto px-6" data-aos="fade-up">
+            <div class="cta-band">
+                <div class="relative z-10">
+                    <div
+                        style="display:inline-flex;align-items:center;gap:10px;background:rgba(212,175,55,0.2);border:1px solid rgba(212,175,55,0.5);color:#D4AF37;padding:10px 22px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:2px;margin-bottom:28px;">
+                        <span
+                            style="width:10px;height:10px;border-radius:50%;background:#D4AF37;display:inline-block;animation:pulse 1.5s infinite;"></span>
+                        ADMISSIONS NOW OPEN — 2025 / 2026
+                    </div>
+                    <h2 class="text-2xl lg:text-3xl font-black text-white marbttm leading-tight">
+                        Don't Just Read the News —<br>
+                        <span class="text-yellow-400">Be the Next Success Story</span>
+                    </h2>
+                    <p class="text-gray-300 text-lg leading-relaxed mx-auto marbttm">
+                        Thousands of students have already started their international education journey with MYERT
+                        Corps Inc. Your story could be next. Book your free consultation today.
+                    </p>
+                    <div class="flex flex-wrap gap-5 justify-center marbttm">
+                        <a href="courses.html"
+                            class="border-2 border-white/40 hover:border-white text-white padsmlr rounded-full font-semibold text-base transition duration-300 inline-block hover:bg-white/10">
+                            Explore Programs
+                        </a>
+                    </div>
+                    <p class="text-white text-sm mt-8">
+                        <i class="fa-solid fa-clock text-yellow-400 mr-2"></i>
+                        Limited seats available — Applications close soon for 2025 intake
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <!-- WhatsApp + Contact Floating Buttons -->
+<div class="floating-btns">
+
+    <a href="https://wa.me/16048074723" target="_blank" class="float-btn float-whatsapp" title="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <a href="contact.html" class="float-btn float-contact" title="Contact Us">
+        <i class="fa-solid fa-phone"></i>
+    </a>
+
+</div>
+
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-[#07152d] pt-20 paddfoot">
+
+        <div class="mx-auto px-6 lg:px-10">
+
+            <!-- Footer Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 padtp">
+
+                <!-- About -->
+                <div>
+
+                    <img src="images/footer.png" alt="MYERT Logo" class="footimghad marbttm">
+
+                    <p class="text-white leading-relaxed marbttm">
+
+                        MYERT Corps Inc. is a trusted overseas education consultancy
+                        helping students achieve global academic success.
+
+                    </p>
+
+                    <!-- Social -->
+                    <div class="flex gap-4">
+
+                        <a href="https://www.facebook.com/centrelsd/videos/leadership-that-transforms-communities-not-leaders-who-accumulate-wealthdr-georg/811775314991868/"
+                            class="social-icon">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+
+                        <a href="https://www.instagram.com/p/DVNhY88DNuK/" class="social-icon">
+                            <i class="fa-brands fa-instagram"></i>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/imbenzi-george-ma-ll-m-paa-ph-d-415402232/overlay/contact-info/"
+                            class="social-icon">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+
+                        <a href="https://www.youtube.com/watch?v=aGjiYcA9Gac" class="social-icon">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+
+                    <h3 class="footer-title">
+
+                        Quick Links
+
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="courses.html">Course</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="#">Contact us</a></li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Countries -->
+                <div>
+
+                    <h3 class="footer-title">
+
+                        Study Destinations
+
+                    </h3>
+
+                    <ul class="footer-links">
+
+                        <li><a href="#">Canada</a></li>
+                        <li><a href="#">United Kingdom</a></li>
+                        <li><a href="#">USA</a></li>
+                        <li><a href="#">Australia</a></li>
+                        <li><a href="#">Germany</a></li>
+
+                    </ul>
+
+                </div>
+
+                <!-- Newsletter -->
+                <div>
+
+                    <h3 class="footer-title">
+
+                        Contact Info
+
+                    </h3>
+                    <ul class="footer-links footer-contact">
+
+                        <!-- Phone -->
+                        <li>
+
+                            <a href="tel:+116048074723">
+
+                                <span class="footer-contact-icon">
+                                    <i class="fa-solid fa-phone"></i>
+                                </span>
+
+                                +1 16048074723
+
+                            </a>
+
+                        </li>
+
+                        <!-- Email -->
+                        <li>
+
+                            <a href="mailto:info@myert.com">
+
+                                <span class="footer-contact-icon">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </span>
+
+                                info@myert.com
+
+                            </a>
+
+                        </li>
+
+                        <!-- Support -->
+                        <li>
+
+                            <a href="mailto:support@myert.com">
+
+                                <span class="footer-contact-icon">
+                                    <i class="fa-solid fa-headset"></i>
+                                </span>
+
+                                support@myert.com
+
+                            </a>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <!-- Bottom -->
+            <div class="border-t border-white pt-8 text-center text-white padtp">
+
+                © 2026 MYERT Corps Inc. All Rights Reserved.
+
+            </div>
+
+        </div>
+
+    </footer>
+    <button id="scrollTopBtn"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- AOS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 900, once: true, offset: 60 });
+
+        // Mobile Menu
+        document.getElementById('menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Sticky Navbar + Scroll Top
+        window.addEventListener('scroll', () => {
+            document.querySelector('.navbar').classList.toggle('sticky-nav', window.scrollY > 50);
+            document.getElementById('scrollTopBtn').style.display = window.scrollY > 300 ? 'block' : 'none';
+        });
+        document.getElementById('scrollTopBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // About Dropdown
+        const aT = document.getElementById('aboutToggle');
+        const aD = document.getElementById('aboutDropdown');
+        const aA = document.getElementById('aboutArrow');
+        aT.addEventListener('click', e => {
+            e.stopPropagation();
+            aD.classList.remove('opacity-0', 'invisible', 'translate-y-4');
+            aA.classList.add('rotate-180');
+        });
+        aD.addEventListener('mouseleave', () => {
+            aD.classList.add('opacity-0', 'invisible', 'translate-y-4');
+            aA.classList.remove('rotate-180');
+        });
+        document.addEventListener('click', () => {
+            aD.classList.add('opacity-0', 'invisible', 'translate-y-4');
+            aA.classList.remove('rotate-180');
+        });
+
+        // News Filter
+        document.querySelectorAll('.f-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                let count = 0;
+                document.querySelectorAll('.news-card').forEach(card => {
+                    const cats = card.dataset.cat || '';
+                    const show = filter === 'all' || cats.includes(filter);
+                    card.classList.toggle('hidden-card', !show);
+                    if (show) count++;
+                });
+                document.getElementById('noResults').classList.toggle('hidden', count > 0);
+            });
+        });
+    </script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,2672 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Courses & Programs | MYERT Corps Inc. – Trinity Western University</title>
+    <meta name="description"
+        content="Explore Trinity Western University undergraduate, graduate & certificate programs through MYERT Corps Inc. – Canada's premier study abroad consultancy." />
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        :root {
+            --navy: #0A1F44;
+            --navy-mid: #1a3a6b;
+            --navy-dark: #07152d;
+            --gold: #D4AF37;
+            --gold-light: rgba(212, 175, 55, 0.14);
+        }
+
+        /* ===== HERO ===== */
+        .courses-hero {
+            min-height: 88vh;
+            background:
+                linear-gradient(135deg, rgba(7, 21, 45, 0.97) 0%, rgba(10, 31, 68, 0.92) 60%, rgba(26, 58, 107, 0.88) 100%),
+                url('images/hero.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 140px 20px 80px;
+        }
+
+        .courses-hero::before {
+            content: '';
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.18) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            pointer-events: none;
+        }
+
+        .courses-hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.10) 0%, transparent 70%);
+            bottom: -100px;
+            left: -100px;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(212, 175, 55, 0.15);
+            border: 1px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold);
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            margin-bottom: 28px;
+        }
+
+        /* ===== GOLD STRIP ===== */
+        .stat-strip {
+            background: var(--gold);
+            padding: 22px 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-item h4 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--navy);
+            line-height: 1;
+        }
+
+        .stat-item p {
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(10, 31, 68, 0.72);
+            margin-top: 4px;
+        }
+
+        /* ===== SECTION TAG ===== */
+        .sec-tag {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+            position: relative;
+            padding-left: 38px;
+            display: inline-block;
+        }
+
+        .sec-tag::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 26px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        .gold-divider {
+            width: 60px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 2px;
+            margin-top: 16px;
+            margin-right: auto;
+            margin-left: auto;
+            margin-bottom: 10px;
+        }
+
+        /* ===== WHY TWU ===== */
+        .why-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 22px;
+            padding: 34px 28px;
+            transition: 0.4s;
+        }
+
+        .why-card:hover {
+            border-color: var(--gold);
+            background: rgba(212, 175, 55, 0.06);
+            transform: translateY(-6px);
+        }
+
+        .why-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: rgba(212, 175, 55, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .why-icon i {
+            font-size: 26px;
+            color: var(--gold);
+        }
+
+        .why-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .why-card p {
+            font-size: 14px;
+            color: #9ca3af;
+            line-height: 1.75;
+        }
+
+        /* ===== CTA BAND ===== */
+        .cta-band {
+            background: var(--navy);
+            border-radius: 32px;
+            padding: 80px 60px;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .cta-band::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+        }
+
+        .cta-band::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.10) 0%, transparent 70%);
+            bottom: -100px;
+            left: -50px;
+        }
+
+        
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        @media(max-width:768px) {
+            .cta-band {
+                padding: 50px 24px;
+            }
+        }
+
+        /* ===== SIDEBAR + CARDS SECTION ===== */
+        .courses-main-section {
+            background: #f8fafc;
+            padding: 60px 0;
+        }
+
+        .courses-container {
+            max-width: 1380px;
+            margin: 0 auto;
+            padding: 0 28px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 32px;
+            align-items: start;
+        }
+
+        /* SIDEBAR */
+        .sc-sidebar {
+            background: #fff;
+            border-radius: 20px;
+            border: 1.5px solid #e5e7eb;
+            overflow: hidden;
+            position: sticky;
+            top: 100px;
+
+            /* ONLY ADD THESE */
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+
+        .sc-sidebar-header {
+            background: #0A1F44;
+            padding: 22px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .sc-sidebar-header h3 {
+            color: #fff;
+            font-size: 16px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .sc-sidebar-header .sc-count-badge {
+            background: #D4AF37;
+            color: #0A1F44;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        /* Search */
+        .sc-search-wrap {
+            position: relative;
+        }
+
+        .sc-search-input {
+            width: 100%;
+            padding: 12px 16px 12px 44px;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: #0A1F44;
+            outline: none;
+            transition: 0.25s;
+            background: #fff;
+        }
+
+        .sc-search-input:focus {
+            border-color: #D4AF37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.12);
+        }
+
+        .sc-search-input::placeholder {
+            color: #9ca3af;
+        }
+
+        .sc-search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 15px;
+        }
+
+        /* Filter accordion */
+        .sc-filter-group {
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .sc-filter-group:last-child {
+            border-bottom: none;
+        }
+
+        .sc-filter-header {
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s;
+        }
+
+        .sc-filter-header:hover {
+            background: #f8fafc;
+        }
+
+        .sc-filter-header h4 {
+            font-size: 13px;
+            font-weight: 700;
+            color: #0A1F44;
+            letter-spacing: 0.5px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sc-filter-header h4 i {
+            color: #D4AF37;
+            font-size: 14px;
+        }
+
+        .sc-toggle-icon {
+            color: #9ca3af;
+            font-size: 12px;
+            transition: 0.3s;
+        }
+
+        .sc-filter-header.open .sc-toggle-icon {
+            transform: rotate(180deg);
+        }
+
+        .sc-filter-body {
+            padding: 8px 16px 16px;
+            display: none;
+        }
+
+        .sc-filter-body.open {
+            display: block;
+        }
+
+        /* Checkbox items */
+        .sc-filter-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 7px 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-bottom: 2px;
+        }
+
+        .sc-filter-item:hover {
+            background: #f8fafc;
+        }
+
+        .sc-filter-item label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: #374151;
+            cursor: pointer;
+            flex: 1;
+        }
+
+        .sc-filter-item input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #0A1F44;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .sc-item-count {
+            font-size: 11px;
+            font-weight: 600;
+            background: #f3f4f6;
+            color: #6b7280;
+            padding: 2px 8px;
+            border-radius: 999px;
+            min-width: 26px;
+            text-align: center;
+        }
+
+        /* Reset btn */
+        .sc-sidebar-reset {
+            padding: 16px 24px;
+            border-top: 1px solid #e5e7eb;
+            background: #f8fafc;
+        }
+
+        .sc-btn-reset {
+            width: 100%;
+            padding: 10px;
+            border-radius: 999px;
+            border: 1.5px solid #e5e7eb;
+            background: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            color: #6b7280;
+            cursor: pointer;
+            transition: 0.25s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .sc-btn-reset:hover {
+            border-color: #D4AF37;
+            color: #0A1F44;
+        }
+
+        /* MAIN CONTENT */
+        .sc-content {
+            min-width: 0;
+        }
+
+        .sc-topbar {
+            background: #fff;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 16px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 24px;
+        }
+
+        .sc-topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .sc-result-count {
+            font-size: 14px;
+            font-weight: 600;
+            color: #0A1F44;
+        }
+
+        .sc-result-count span {
+            color: #D4AF37;
+        }
+
+        .sc-active-filters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .sc-active-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(212, 175, 55, 0.14);
+            color: #8a6d10;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 999px;
+        }
+
+        .sc-active-tag button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #8a6d10;
+            font-size: 11px;
+            padding: 0;
+            line-height: 1;
+        }
+
+        .sc-topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sc-sort-select {
+            padding: 8px 14px;
+            border-radius: 10px;
+            border: 1.5px solid #e5e7eb;
+            background: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            color: #0A1F44;
+            cursor: pointer;
+            outline: none;
+        }
+
+        /* CARDS GRID */
+        .sc-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        /* COURSE CARD */
+        .sc-card {
+            background: #fff;
+            border-radius: 20px;
+            border: 1.5px solid #e5e7eb;
+            overflow: hidden;
+            transition: all 0.38s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .sc-card:hover {
+            transform: translateY(-8px);
+            border-color: #D4AF37;
+            box-shadow: 0 24px 60px rgba(212, 175, 55, 0.18);
+        }
+
+        .sc-card.hidden-card {
+            display: none;
+        }
+
+        /* Color strip at top */
+        .sc-strip {
+            height: 5px;
+            width: 100%;
+        }
+
+        .sc-strip-business {
+            background: #3b82f6;
+        }
+
+        .sc-strip-sciences {
+            background: #10b981;
+        }
+
+        .sc-strip-arts {
+            background: #8b5cf6;
+        }
+
+        .sc-strip-humanities {
+            background: #f59e0b;
+        }
+
+        .sc-strip-nursing {
+            background: #ef4444;
+        }
+
+        .sc-strip-education {
+            background: #06b6d4;
+        }
+
+        .sc-strip-kinetics {
+            background: #f97316;
+        }
+
+        .sc-strip-global {
+            background: #0A1F44;
+        }
+
+        /* Card body */
+        .sc-card-body {
+            padding: 22px 20px 0;
+            flex: 1;
+        }
+
+        .sc-card-school-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            gap: 8px;
+        }
+
+        .sc-card-school {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #D4AF37;
+            text-transform: uppercase;
+            flex: 1;
+        }
+
+        .sc-level-badge {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: #f3f4f6;
+            color: #6b7280;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .sc-level-badge.ba {
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+        }
+
+        .sc-level-badge.bsc {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+
+        .sc-level-badge.bba {
+            background: rgba(139, 92, 246, 0.1);
+            color: #7c3aed;
+        }
+
+        .sc-level-badge.bsn {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+        }
+
+        .sc-level-badge.bsm {
+            background: rgba(249, 115, 22, 0.1);
+            color: #ea580c;
+        }
+
+        .sc-level-badge.bed {
+            background: rgba(6, 182, 212, 0.1);
+            color: #0891b2;
+        }
+
+        .sc-level-badge.bhk {
+            background: rgba(249, 115, 22, 0.1);
+            color: #ea580c;
+        }
+
+        .sc-level-badge.cert {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+        }
+
+        .sc-level-badge.transfer {
+            background: rgba(212, 175, 55, 0.15);
+            color: #8a6d10;
+        }
+
+        .sc-level-badge.minor {
+            background: rgba(100, 116, 139, 0.1);
+            color: #475569;
+        }
+
+        .sc-icon-wrap {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: rgba(212, 175, 55, 0.14);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 12px;
+            transition: 0.35s;
+        }
+
+        .sc-card:hover .sc-icon-wrap {
+            background: #0A1F44;
+        }
+
+        .sc-icon-wrap i {
+            font-size: 20px;
+            color: #D4AF37;
+        }
+
+        .sc-card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #0A1F44;
+            margin-bottom: 8px;
+            line-height: 1.35;
+        }
+
+        .sc-card-desc {
+            font-size: 12.5px;
+            color: #6b7280;
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        /* Tags */
+        .sc-card-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            padding: 0 20px 12px;
+        }
+
+        .sc-ctag {
+            font-size: 11px;
+            font-weight: 600;
+            background: #f3f4f6;
+            color: #374151;
+            padding: 3px 10px;
+            border-radius: 999px;
+            transition: 0.25s;
+        }
+
+        .sc-card:hover .sc-ctag {
+            background: rgba(212, 175, 55, 0.14);
+            color: #8a6d10;
+        }
+
+        /* Card footer */
+        .sc-card-footer {
+            border-top: 1px solid #f0f0f0;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+        }
+
+        .sc-card-location {
+            font-size: 12px;
+            color: #9ca3af;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .sc-card-location i {
+            color: #D4AF37;
+        }
+
+        .sc-card-link {
+            font-size: 12px;
+            font-weight: 700;
+            color: #0A1F44;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.25s;
+        }
+
+        .sc-card-link:hover {
+            color: #D4AF37;
+        }
+
+        /* No results */
+        .sc-no-results {
+            display: none;
+            text-align: center;
+            padding: 80px 20px;
+            grid-column: 1/-1;
+        }
+
+        .sc-no-results.show {
+            display: block;
+        }
+
+        .sc-no-results i {
+            font-size: 48px;
+            color: #d1d5db;
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .sc-no-results p {
+            font-size: 16px;
+            color: #9ca3af;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .sc-cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .courses-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sc-sidebar {
+                position: static;
+            }
+
+            .sc-cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .sc-cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-white text-gray-900 overflow-x-hidden">
+
+    <!-- ========== NAVBAR ========== -->
+    <header class="fixed w-full top-0 left-0 z-50 navbar bg-white">
+
+        <div class="mx-auto">
+
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+
+                    <img src="images/logo.png" alt="MYERT Logo" class="h-16 w-auto">
+
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden lg:flex items-center gap-8">
+
+                    <a href="index.html" class="nav-link">Home</a>
+                    <div class="relative">
+                        <button id="aboutToggle" class="nav-link flex items-center gap-2 font-semibold">
+
+                            About
+
+                            <i id="aboutArrow" class="fa-solid fa-chevron-down text-[11px] transition duration-300">
+                            </i>
+
+                        </button>
+
+                        <!-- Dropdown -->
+                        <div id="aboutDropdown"
+                            class="absolute top-[48px] left-[-20px] backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.15)] border border-gray-100 overflow-hidden opacity-0  translate-y-4 transition-all duration-300 z-50 rounded-md">
+
+                            <!-- About -->
+                            <a href="about.html"
+                                class="block hover:bg-[#D4AF37] rounded-md transition duration-300 group">
+
+                                <div>
+
+                                    <h4 class="font-semibold text-[#0A1F44] group-hover:text-white">
+
+                                        About MYERT
+
+                                    </h4>
+
+
+                                </div>
+
+                            </a>
+
+                            <!-- Director Message -->
+                            <a href="director.html"
+                                class="block px-6 py-5 hover:bg-[#D4AF37] hover:rounded-xln transition duration-300 group  rounded-md">
+
+                                <div>
+
+                                    <h4 class="font-semibold text-[#0A1F44] group-hover:text-white">
+
+                                        Director Message
+
+                                    </h4>
+
+
+                                </div>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+                    <a href="courses.html" class="nav-link">Course</a>
+
+                    <a href="career.html" class="nav-link">Career</a>
+
+                    <a href="news.html" class="nav-link">News</a>
+
+                    <a href="Faq.html" class="nav-link">FAQ</a>
+
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+
+                    <a href="apply.html" class="nav-link">Apply Now</a>
+
+                    <!-- Apply Now Button -->
+                    <a href="contact.html"
+                        class="bg-yellow-500 hover:bg-yellow-400 text-black contact-btn rounded-full font-semibold transition duration-300 shadow-xl inline-flex items-center justify-center whitespace-nowrap hover:scale-105">
+
+                        Contact us
+
+                    </a>
+
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="menu-btn" class="lg:hidden text-black text-2xl">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-[#0A1F44] space-y-4">
+
+            <a href="index.html" class="mobile-link active marleft">Home</a>
+            <a href="about.html" class="mobile-link marleft">About</a>
+            <a href="courses.html" class="mobile-link marleft">course</a>
+            <a href="career.html" class="mobile-link marleft">career</a>
+            <a href="news.html" class="mobile-link marleft">News</a>
+            <a href="Faq.html" class="mobile-link marleft">FAQ</a>
+            <a href="gallery.html" class="mobile-link marleft">Gallery</a>
+            <a href="apply.html" class="mobile-link marleft marbttm">Apply Now</a>
+
+
+            <a href="contact.html" class=" bg-yellow-400 text-black font-semibold marleft paddmob">
+                Contact us
+            </a>
+
+        </div>
+
+    </header>
+
+
+    <!-- ========== HERO ========== -->
+    <section class="courses-hero">
+        <div class="relative z-10 text-center max-w-4xl mx-auto px-4">
+            <div class="hero-badge" data-aos="fade-down">
+                <i class="fa-solid fa-graduation-cap"></i>
+                TRINITY WESTERN UNIVERSITY — CANADA
+            </div>
+            <h1 class="text-3xl lg:text-5xl font-black text-white leading-tight marbttm" data-aos="fade-up"
+                data-aos-delay="100">
+                Discover World-Class<br>
+                <span class="text-yellow-400">Programs & Courses</span>
+            </h1>
+            <p class="text-gray-300 text-lg leading-relaxed max-w-2xl mx-auto marbttm" data-aos="fade-up"
+                data-aos-delay="200">
+                Explore 45+ internationally recognized undergraduate, graduate & certificate programs at Trinity Western
+                University — guided by MYERT Corps Inc., your trusted Canadian education partner.
+            </p>
+            <div class="flex flex-wrap gap-4 justify-center marbttm2" data-aos="fade-up" data-aos-delay="300">
+                <a href="#programs"
+                    class="bg-yellow-500 hover:bg-yellow-400 text-black padsmlr rounded-full font-bold text-base transition duration-300 hover:scale-105 shadow-2xl">
+                    Browse Programs &nbsp;<i class="fa-solid fa-arrow-down"></i>
+                </a>
+                <a href="contact.html"
+                    class="border-2 border-white/50 hover:border-white text-white padsmlr rounded-full font-semibold text-base transition duration-300 hover:bg-white/10">
+                    Free Counseling
+                </a>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3" data-aos="fade-up" data-aos-delay="400">
+                <span
+                    class="bg-white/10 border border-white/20 text-white text-sm padsmlr rounded-full backdrop-blur-sm"><i
+                        class="fa-solid fa-check text-yellow-400 mr-2"></i>Globally Accredited</span>
+                <span
+                    class="bg-white/10 border border-white/20 text-white text-sm padsmlr rounded-full backdrop-blur-sm"><i
+                        class="fa-solid fa-check text-yellow-400 mr-2"></i>Post-Study Work Permit</span>
+                <span
+                    class="bg-white/10 border border-white/20 text-white text-sm padsmlr rounded-full backdrop-blur-sm"><i
+                        class="fa-solid fa-check text-yellow-400 mr-2"></i>Scholarships Available</span>
+                <span
+                    class="bg-white/10 border border-white/20 text-white text-sm padsmlr rounded-full backdrop-blur-sm"><i
+                        class="fa-solid fa-check text-yellow-400 mr-2"></i>3 Campus Locations</span>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========== GOLD STAT STRIP ========== -->
+    <div class="stat-strip">
+        <div class="mx-auto grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="stat-item">
+                <h4>45+</h4>
+                <p>Programs Offered</p>
+            </div>
+            <div class="stat-item">
+                <h4>10</h4>
+                <p>Schools & Faculties</p>
+            </div>
+            <div class="stat-item">
+                <h4>3</h4>
+                <p>Campus Locations</p>
+            </div>
+            <div class="stat-item">
+                <h4>98%</h4>
+                <p>Visa Success Rate</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ========== TWU OVERVIEW ========== -->
+    <section class="py-24 bg-white paddinglr">
+        <div class="mx-auto px-6 lg:px-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div data-aos="fade-right">
+                    <div class="relative">
+                        <img src="images/twu.jpeg" alt="Trinity Western University"
+                            class="rounded-3xl shadow-2xl w-full object-cover" style="height:520px;">
+                        <div class="absolute -bottom-6 -right-6 bg-[#0A1F44] text-white rounded-2xl padsmlr shadow-xl"
+                            style="z-index:5;">
+                            <p class="text-yellow-400 font-bold text-3xl">30,000+</p>
+                            <p class="text-sm text-gray-300 mt-1">Alumni Worldwide</p>
+                        </div>
+                    </div>
+                </div>
+                <div data-aos="fade-left">
+                    <span class="sec-tag">FEATURED PARTNER UNIVERSITY</span>
+                    <h2 class="text-4xl font-bold text-[#0A1F44] mb-6 leading-tight">
+                        Trinity Western University —<br>
+                        <span class="text-yellow-500">Canada's Premier Institution</span>
+                    </h2>
+                    <p class="text-gray-600 leading-relaxed text-justify mb-5">
+                        Trinity Western University (TWU) is one of Canada's leading private universities — recognized
+                        nationally for academic excellence, leadership development, innovative research, and student
+                        success. Located in Langley, British Columbia with campuses in Richmond and Ottawa.
+                    </p>
+                    <p class="text-gray-600 leading-relaxed text-justify marbttm">
+                        Through MYERT Corps Inc., international students receive complete guidance for admissions,
+                        scholarships, visa support, and career-focused academic pathways at TWU. Our collaboration
+                        ensures every student gets personalized mentorship from start to graduation.
+                    </p>
+                    <div class="grid sm:grid-cols-2 gap-4 mb-8">
+                        <div class="feature-box"><i class="fa-solid fa-check"></i><span>Globally Recognized
+                                Degrees</span></div>
+                        <div class="feature-box"><i class="fa-solid fa-check"></i><span>Liberal Arts Core
+                                Curriculum</span></div>
+                        <div class="feature-box"><i class="fa-solid fa-check"></i><span>Research Opportunities</span>
+                        </div>
+                        <div class="feature-box"><i class="fa-solid fa-check"></i><span>Post-Graduation Work
+                                Permit</span></div>
+                    </div>
+                    <a href="https://www.twu.ca/academics" target="_blank" class="discover-btn martop">
+                        Visit TWU Website <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========== PROGRAMS: SIDEBAR + CARDS ========== -->
+    <section id="programs" class="courses-main-section paddinglr">
+
+        <!-- Heading -->
+        <div style="text-align:center; margin-bottom:40px;" data-aos="fade-up">
+            <span class="sec-tag">TWU PROGRAMS</span>
+            <h2 class="text-3xl lg:text-4xl font-bold text-[#0A1F44] mt-3 mb-2">
+                Find Your <span class="text-yellow-500">Perfect Program</span>
+            </h2>
+            <div class="gold-divider"></div>
+        </div>
+
+        <div class="courses-container">
+
+            <!-- ===== SIDEBAR ===== -->
+            <aside class="sc-sidebar" data-aos="fade-right">
+
+                <div class="sc-sidebar-header">
+                    <h3><i class="fa-solid fa-sliders" style="color:#D4AF37;margin-right:8px;"></i>Filter Programs</h3>
+                    <span class="sc-count-badge" id="scSidebarCount">45</span>
+                </div>
+
+                <!-- Search -->
+                <div style="padding:16px 16px 8px;">
+                    <div class="sc-search-wrap">
+                        <i class="fa-solid fa-search sc-search-icon"></i>
+                        <input type="text" class="sc-search-input" id="scSearchInput" placeholder="Search programs...">
+                    </div>
+                </div>
+
+                <!-- Filter: Program Type / Degree -->
+                <div class="sc-filter-group">
+                    <div class="sc-filter-header open" onclick="scToggleGroup(this)">
+                        <h4><i class="fa-solid fa-award"></i> Program Type</h4>
+                        <i class="fa-solid fa-chevron-down sc-toggle-icon" style="transform:rotate(180deg);"></i>
+                    </div>
+                    <div class="sc-filter-body open">
+                        <div class="sc-filter-item"><label><input type="checkbox" class="sc-type-filter" data-type="ba">
+                                Bachelor of Arts (BA)</label><span class="sc-item-count" id="cnt-ba">-</span></div>
+                        <div class="sc-filter-item"><label><input type="checkbox" class="sc-type-filter"
+                                    data-type="ba-honours"> BA Honours</label><span class="sc-item-count"
+                                id="cnt-ba-honours">-</span></div>
+                        <div class="sc-filter-item"><label><input type="checkbox" class="sc-type-filter"
+                                    data-type="bba"> Bachelor of Business Admin (BBA)</label><span class="sc-item-count"
+                                id="cnt-bba">-</span></div>
+                        <div class="sc-filter-item"><label><input type="checkbox" class="sc-type-filter"
+                                    data-type="bed"> Bachelor of Education (BEd)</label><span class="sc-item-count"
+                                id="cnt-bed">-</span></div>
+                        <div class="sc-filter-item"><label><input type="checkbox" class="sc-type-filter"
+                                    data-type="bhk"> Bachelor of Human Kinetics (BHK)</label><span class="sc-item-count"
+                                id="cnt-bhk">-</span></div>
+                        <div class="sc-filter-item"><label><input type="checkbox" class="sc-type-filter"
+                                    data-type="bsc"> Bachelor of Science (BSc)</label><span class="sc-item-count"
+                                id="cnt-bsc">-</span></div>
+                        <div class="sc-filter-item"><label><input type="checkbox" class="sc-type-filter"
+                                    data-type="bsc-honours"> BSc Honours</label><span class="sc-item-count"
+                                id="cnt-bsc-honours">-</span></div>
+                        <div class="sc-filter-item"><label><input type="checkbox" class="sc-type-filter"
+                                    data-type="bsn"> Bachelor of Science in Nursing (BSN)</label><span
+                                class="sc-item-count" id="cnt-bsn">-</span></div>
+                        <div class="sc-filter-item"><label><input type="checkbox" class="sc-type-filter"
+                                    data-type="bsm"> Bachelor of Sport Management (BSM)</label><span
+                                class="sc-item-count" id="cnt-bsm">-</span></div>
+                        <div class="sc-filter-item"><label><input type="checkbox" class="sc-type-filter"
+                                    data-type="certificate"> Certificate</label><span class="sc-item-count"
+                                id="cnt-certificate">-</span></div>
+                        <div class="sc-filter-item"><label><input type="checkbox" class="sc-type-filter"
+                                    data-type="minor"> Minor / Concentration</label><span class="sc-item-count"
+                                id="cnt-minor">-</span></div>
+                        <div class="sc-filter-item"><label><input type="checkbox" class="sc-type-filter"
+                                    data-type="transfer"> Transfer Program</label><span class="sc-item-count"
+                                id="cnt-transfer">-</span></div>
+                    </div>
+                </div>
+
+                <!-- Filter: School / Faculty -->
+                <div class="sc-filter-group">
+                    <div class="sc-filter-header open" onclick="scToggleGroup(this)">
+                        <h4><i class="fa-solid fa-building-columns"></i> School / Faculty</h4>
+                        <i class="fa-solid fa-chevron-down sc-toggle-icon" style="transform:rotate(180deg);"></i>
+                    </div>
+                    <div class="sc-filter-body open">
+                        <div class="sc-filter-item"><label><input type="checkbox" class="sc-dept-filter"
+                                    data-dept="humanities"> Faculty of Humanities &amp; Social Sciences</label><span
+                                class="sc-item-count" id="cnt-humanities">-</span></div>
+                        <div class="sc-filter-item"><label><input type="checkbox" class="sc-dept-filter"
+                                    data-dept="sciences"> Faculty of Natural &amp; Applied Sciences</label><span
+                                class="sc-item-count" id="cnt-sciences">-</span></div>
+                        <div class="sc-filter-item"><label><input type="checkbox" class="sc-dept-filter"
+                                    data-dept="business"> School of Business</label><span class="sc-item-count"
+                                id="cnt-business">-</span></div>
+                        <div class="sc-filter-item"><label><input type="checkbox" class="sc-dept-filter"
+                                    data-dept="education"> School of Education</label><span class="sc-item-count"
+                                id="cnt-education">-</span></div>
+                        <div class="sc-filter-item"><label><input type="checkbox" class="sc-dept-filter"
+                                    data-dept="kinetics"> School of Human Kinetics</label><span class="sc-item-count"
+                                id="cnt-kinetics">-</span></div>
+                        <div class="sc-filter-item"><label><input type="checkbox" class="sc-dept-filter"
+                                    data-dept="nursing"> School of Nursing</label><span class="sc-item-count"
+                                id="cnt-nursing">-</span></div>
+                        <div class="sc-filter-item"><label><input type="checkbox" class="sc-dept-filter"
+                                    data-dept="arts"> School of the Arts, Media + Culture</label><span
+                                class="sc-item-count" id="cnt-arts">-</span></div>
+                        <div class="sc-filter-item"><label><input type="checkbox" class="sc-dept-filter"
+                                    data-dept="global"> TWU GLOBAL</label><span class="sc-item-count"
+                                id="cnt-global">-</span></div>
+                    </div>
+                </div>
+
+                <!-- Filter: Campus Location -->
+                <div class="sc-filter-group">
+                    <div class="sc-filter-header" onclick="scToggleGroup(this)">
+                        <h4><i class="fa-solid fa-location-dot"></i> Campus Location</h4>
+                        <i class="fa-solid fa-chevron-down sc-toggle-icon"></i>
+                    </div>
+                    <div class="sc-filter-body">
+                        <div class="sc-filter-item"><label><input type="checkbox" class="sc-loc-filter"
+                                    data-loc="langley"> Langley</label><span class="sc-item-count"
+                                id="cnt-langley">-</span></div>
+                        <div class="sc-filter-item"><label><input type="checkbox" class="sc-loc-filter"
+                                    data-loc="richmond"> Richmond</label><span class="sc-item-count"
+                                id="cnt-richmond">-</span></div>
+                        <div class="sc-filter-item"><label><input type="checkbox" class="sc-loc-filter"
+                                    data-loc="online"> Online</label><span class="sc-item-count"
+                                id="cnt-online">-</span></div>
+                    </div>
+                </div>
+
+                <div class="sc-sidebar-reset">
+                    <button class="sc-btn-reset" id="scResetBtn">
+                        <i class="fa-solid fa-rotate-left"></i> Reset All Filters
+                    </button>
+                </div>
+
+            </aside>
+            <!-- END SIDEBAR -->
+
+            <!-- ===== MAIN CONTENT ===== -->
+            <div class="sc-content">
+
+                <!-- Top bar -->
+                <div class="sc-topbar" data-aos="fade-up">
+                    <div class="sc-topbar-left">
+                        <p class="sc-result-count">Showing <span id="scResultCount">45</span> Programs</p>
+                        <div class="sc-active-filters" id="scActiveFiltersRow"></div>
+                    </div>
+                    <div class="sc-topbar-right">
+                        <select class="sc-sort-select" id="scSortSelect" onchange="scApplyFilters()">
+                            <option value="default">Sort: Default</option>
+                            <option value="az">A → Z</option>
+                            <option value="za">Z → A</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!--
+                DATA ATTRIBUTES:
+                data-dept  = humanities | sciences | business | education | kinetics | nursing | arts | global
+                data-types = space-separated: ba bba bsc bsn bsm bed bhk ba-honours bsc-honours certificate minor transfer
+                data-loc   = space-separated: langley richmond online
+                data-title = plain text (for search + sort)
+                -->
+                <div class="sc-cards-grid" id="scCardsGrid">
+
+                    <!-- 1: Applied Linguistics -->
+                    <div class="sc-card" data-dept="humanities" data-types="ba minor" data-loc="langley"
+                        data-title="Applied Linguistics" data-aos="fade-up">
+                        <div class="sc-strip sc-strip-humanities"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Humanities &amp; Social Sciences</span>
+                                <span class="sc-level-badge ba">BA</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-language"></i></div>
+                            <h3 class="sc-card-title">Applied Linguistics</h3>
+                            <p class="sc-card-desc">Study language acquisition, phonology, syntax, and cross-cultural
+                                communication. Ideal for ESL teaching, translation, speech therapy, and academic
+                                research careers.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BA</span><span class="sc-ctag">Minor</span><span
+                                class="sc-ctag">Concentration</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=applied-linguistics" class="sc-card-link">
+                                Explore <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- 2: Art + Design -->
+                    <div class="sc-card" data-dept="arts" data-types="ba ba-honours minor" data-loc="langley"
+                        data-title="Art + Design" data-aos="fade-up" data-aos-delay="60">
+                        <div class="sc-strip sc-strip-arts"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Arts, Media + Culture</span>
+                                <span class="sc-level-badge ba">BA</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-palette"></i></div>
+                            <h3 class="sc-card-title">Art + Design</h3>
+                            <p class="sc-card-desc">Develop creative practice across painting, drawing, digital design,
+                                and visual communication. Prepares graduates for design studios, galleries, and creative
+                                industries.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BA</span><span class="sc-ctag">BA
+                                Honours</span><span class="sc-ctag">Minor</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=art-design" target="_blank"
+                                class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 3: Arts Leadership + Entrepreneurship -->
+                    <div class="sc-card" data-dept="arts" data-types="certificate" data-loc="langley"
+                        data-title="Arts Leadership Entrepreneurship" data-aos="fade-up" data-aos-delay="120">
+                        <div class="sc-strip sc-strip-arts"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Arts, Media + Culture</span>
+                                <span class="sc-level-badge cert">Certificate</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-lightbulb"></i></div>
+                            <h3 class="sc-card-title">Arts Leadership + Entrepreneurship</h3>
+                            <p class="sc-card-desc">Certificate program equipping creative individuals with leadership,
+                                business planning, and arts management skills to build sustainable careers in the arts
+                                sector.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">Certificate</span><span
+                                class="sc-ctag">Langley</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=applied-linguistics"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 4: Arts, Media + Culture -->
+                    <div class="sc-card" data-dept="arts" data-types="ba" data-loc="langley"
+                        data-title="Arts Media Culture" data-aos="fade-up">
+                        <div class="sc-strip sc-strip-arts"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Arts, Media + Culture</span>
+                                <span class="sc-level-badge ba">BA</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-photo-film"></i></div>
+                            <h3 class="sc-card-title">Arts, Media + Culture</h3>
+                            <p class="sc-card-desc">Broad interdisciplinary program spanning visual arts, digital media,
+                                journalism, and cultural studies, preparing graduates for diverse creative and media
+                                careers.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BA</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=applied-linguistics"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 5: Biblical Studies -->
+                    <div class="sc-card" data-dept="humanities" data-types="ba minor" data-loc="langley"
+                        data-title="Biblical Studies" data-aos="fade-up" data-aos-delay="60">
+                        <div class="sc-strip sc-strip-humanities"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Humanities &amp; Social Sciences</span>
+                                <span class="sc-level-badge ba">BA</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-book-bible"></i></div>
+                            <h3 class="sc-card-title">Biblical Studies</h3>
+                            <p class="sc-card-desc">In-depth engagement with Old and New Testament scripture, biblical
+                                theology, and hermeneutics. Pathways to ministry, graduate theology, and faith-based
+                                leadership.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BA</span><span class="sc-ctag">Minor</span><span
+                                class="sc-ctag">Concentration</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=biblical-studies"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 6: Biology -->
+                    <div class="sc-card" data-dept="sciences" data-types="bsc minor" data-loc="langley"
+                        data-title="Biology" data-aos="fade-up" data-aos-delay="120">
+                        <div class="sc-strip sc-strip-sciences"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Natural &amp; Applied Sciences</span>
+                                <span class="sc-level-badge bsc">BSc</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-dna"></i></div>
+                            <h3 class="sc-card-title">Biology</h3>
+                            <p class="sc-card-desc">Broad coverage of cellular biology, ecology, genetics, and
+                                environmental science. Strong foundation for healthcare, research, lab science, and
+                                environmental careers.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BSc</span><span
+                                class="sc-ctag">Minor</span><span class="sc-ctag">Concentration</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=biology"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 7: Biotechnology -->
+                    <div class="sc-card" data-dept="sciences" data-types="bsc bsc-honours" data-loc="langley"
+                        data-title="Biotechnology" data-aos="fade-up">
+                        <div class="sc-strip sc-strip-sciences"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Natural &amp; Applied Sciences</span>
+                                <span class="sc-level-badge bsc">BSc</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-microscope"></i></div>
+                            <h3 class="sc-card-title">Biotechnology</h3>
+                            <p class="sc-card-desc">Cutting-edge program combining biology, chemistry, and technology
+                                for healthcare, agriculture, and environmental solutions in Canada's rapidly growing
+                                biotech industry.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BSc</span><span class="sc-ctag">BSc
+                                Honours</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=biotechnology"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 8: Business BBA -->
+                    <div class="sc-card" data-dept="business" data-types="bba ba minor" data-loc="langley"
+                        data-title="Business BBA" data-aos="fade-up" data-aos-delay="60">
+                        <div class="sc-strip sc-strip-business"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">School of Business</span>
+                                <span class="sc-level-badge bba">BBA</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-briefcase"></i></div>
+                            <h3 class="sc-card-title">Business (BBA)</h3>
+                            <p class="sc-card-desc">Comprehensive degree covering management, finance, marketing, and
+                                leadership. Prepares graduates for global business environments with strategic and
+                                entrepreneurial thinking.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BBA</span><span class="sc-ctag">BA</span><span
+                                class="sc-ctag">Minor</span><span class="sc-ctag">Concentration</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=business-bba" target="_blank"
+                                class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 9: Chemistry -->
+                    <div class="sc-card" data-dept="sciences" data-types="bsc bsc-honours minor" data-loc="langley"
+                        data-title="Chemistry" data-aos="fade-up" data-aos-delay="120">
+                        <div class="sc-strip sc-strip-sciences"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Natural &amp; Applied Sciences</span>
+                                <span class="sc-level-badge bsc">BSc</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-flask"></i></div>
+                            <h3 class="sc-card-title">Chemistry</h3>
+                            <p class="sc-card-desc">From organic synthesis to analytical chemistry, rigorous scientific
+                                foundation for careers in pharmaceuticals, research, environmental science, and
+                                medicine.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BSc</span><span class="sc-ctag">BSc
+                                Honours</span><span class="sc-ctag">Minor</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=chemistry"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 10: Computing Science -->
+                    <div class="sc-card" data-dept="sciences" data-types="bsc minor" data-loc="langley"
+                        data-title="Computing Science" data-aos="fade-up">
+                        <div class="sc-strip sc-strip-sciences"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Natural &amp; Applied Sciences</span>
+                                <span class="sc-level-badge bsc">BSc</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-laptop-code"></i></div>
+                            <h3 class="sc-card-title">Computing Science</h3>
+                            <p class="sc-card-desc">Expertise in programming, software engineering, AI, data science,
+                                and cloud computing. One of the highest-demand skills in the global technology industry
+                                today.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BSc</span><span
+                                class="sc-ctag">Minor</span><span class="sc-ctag">Concentration</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=computing-science"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 11: Corporate Communication -->
+                    <div class="sc-card" data-dept="arts" data-types="ba" data-loc="langley"
+                        data-title="Corporate Communication" data-aos="fade-up" data-aos-delay="60">
+                        <div class="sc-strip sc-strip-arts"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Arts, Media + Culture / Business</span>
+                                <span class="sc-level-badge ba">BA</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-bullhorn"></i></div>
+                            <h3 class="sc-card-title">Corporate Communication</h3>
+                            <p class="sc-card-desc">Master strategic communication for corporate environments — internal
+                                communications, PR, crisis management, and brand storytelling for global organizations.
+                            </p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BA</span><span
+                                class="sc-ctag">Concentration</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=corporate-communication"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 12: Education BEd -->
+                    <div class="sc-card" data-dept="education" data-types="bed minor" data-loc="langley"
+                        data-title="Education BEd" data-aos="fade-up" data-aos-delay="120">
+                        <div class="sc-strip sc-strip-education"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">School of Education</span>
+                                <span class="sc-level-badge bed">BEd</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-chalkboard-teacher"></i></div>
+                            <h3 class="sc-card-title">Education (BEd)</h3>
+                            <p class="sc-card-desc">Professional teacher education combining academic theory with real
+                                classroom practice. Prepares graduates for elementary and secondary school teaching with
+                                BC certification pathways.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BEd</span><span
+                                class="sc-ctag">Minor</span><span class="sc-ctag">Concentration</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=education-bed" target="_blank"
+                                class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 13: Education Assistant -->
+                    <div class="sc-card" data-dept="education" data-types="certificate" data-loc="langley"
+                        data-title="Education Assistant" data-aos="fade-up">
+                        <div class="sc-strip sc-strip-education"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">School of Education</span>
+                                <span class="sc-level-badge cert">Certificate</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-users-between-lines"></i></div>
+                            <h3 class="sc-card-title">Education Assistant</h3>
+                            <p class="sc-card-desc">Gain skills and credentials to support teachers and students with
+                                diverse learning needs in K-12 settings across British Columbia and beyond.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">Certificate</span><span
+                                class="sc-ctag">Langley</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=education-assistant" target="_blank"
+                                class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 14: Engineering Transfer -->
+                    <div class="sc-card" data-dept="sciences" data-types="transfer" data-loc="langley"
+                        data-title="Engineering Transfer" data-aos="fade-up" data-aos-delay="60">
+                        <div class="sc-strip sc-strip-sciences"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Natural &amp; Applied Sciences</span>
+                                <span class="sc-level-badge transfer">Transfer</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-gear"></i></div>
+                            <h3 class="sc-card-title">Engineering Transfer</h3>
+                            <p class="sc-card-desc">Complete your first two years at TWU and transfer seamlessly to an
+                                engineering degree at leading Canadian universities including UBC, SFU, and University
+                                of Victoria.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">Transfer Program</span><span class="sc-ctag">2
+                                Years</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=engineering-transfer"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 15: English & Creative Writing -->
+                    <div class="sc-card" data-dept="humanities" data-types="ba ba-honours minor" data-loc="langley"
+                        data-title="English Creative Writing" data-aos="fade-up" data-aos-delay="120">
+                        <div class="sc-strip sc-strip-humanities"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Humanities &amp; Social Sciences</span>
+                                <span class="sc-level-badge ba">BA</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-pen-fancy"></i></div>
+                            <h3 class="sc-card-title">English &amp; Creative Writing</h3>
+                            <p class="sc-card-desc">Develop literary analysis, writing craft, and critical thinking.
+                                Opens opportunities in publishing, content creation, education, and graduate literary
+                                studies.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BA</span><span class="sc-ctag">BA
+                                Honours</span><span class="sc-ctag">Minor</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=english-creative-writing"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 16: French -->
+                    <div class="sc-card" data-dept="humanities" data-types="minor" data-loc="langley"
+                        data-title="French" data-aos="fade-up">
+                        <div class="sc-strip sc-strip-humanities"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Humanities &amp; Social Sciences</span>
+                                <span class="sc-level-badge minor">Minor</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-comment-dots"></i></div>
+                            <h3 class="sc-card-title">French</h3>
+                            <p class="sc-card-desc">Develop French language proficiency and francophone cultural
+                                literacy. Valuable for government, international business, diplomacy, and bilingual
+                                career opportunities across Canada.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">Concentration</span><span
+                                class="sc-ctag">Minor</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=french"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 17: Game Development -->
+                    <div class="sc-card" data-dept="arts" data-types="ba minor" data-loc="langley"
+                        data-title="Game Development" data-aos="fade-up" data-aos-delay="60">
+                        <div class="sc-strip sc-strip-arts"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Arts, Media + Culture</span>
+                                <span class="sc-level-badge ba">BA</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-gamepad"></i></div>
+                            <h3 class="sc-card-title">Game Development</h3>
+                            <p class="sc-card-desc">Combine creativity and technical skill in game design, development,
+                                and interactive storytelling. A booming global field with massive career opportunities
+                                in the gaming industry.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BA</span><span class="sc-ctag">Minor</span><span
+                                class="sc-ctag">Concentration</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=game-development"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 18: Gender Studies -->
+                    <div class="sc-card" data-dept="humanities" data-types="minor" data-loc="langley"
+                        data-title="Gender Studies" data-aos="fade-up" data-aos-delay="120">
+                        <div class="sc-strip sc-strip-humanities"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Humanities &amp; Social Sciences</span>
+                                <span class="sc-level-badge minor">Minor</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-venus-mars"></i></div>
+                            <h3 class="sc-card-title">Gender Studies</h3>
+                            <p class="sc-card-desc">Examine gender, identity, and social structures through
+                                interdisciplinary lenses. Valuable for social work, policy, law, healthcare, and
+                                advocacy-focused careers.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">Minor</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=gender-studies"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 19: General Studies -->
+                    <div class="sc-card" data-dept="humanities" data-types="ba bsc" data-loc="langley"
+                        data-title="General Studies" data-aos="fade-up">
+                        <div class="sc-strip sc-strip-humanities"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Humanities &amp; Social Sciences</span>
+                                <span class="sc-level-badge ba">BA / BSc</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-book-open"></i></div>
+                            <h3 class="sc-card-title">General Studies</h3>
+                            <p class="sc-card-desc">A flexible interdisciplinary degree allowing students to tailor
+                                their academic journey across multiple disciplines. Ideal for those with diverse
+                                interests or exploratory career goals.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BA</span><span class="sc-ctag">BSc</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=general-studies"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 20: Geographic Information Systems -->
+                    <div class="sc-card" data-dept="sciences" data-types="certificate" data-loc="langley"
+                        data-title="Geographic Information Systems GIS" data-aos="fade-up" data-aos-delay="60">
+                        <div class="sc-strip sc-strip-sciences"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Natural &amp; Applied Sciences</span>
+                                <span class="sc-level-badge cert">Certificate</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-map-location-dot"></i></div>
+                            <h3 class="sc-card-title">Geographic Information Systems (GIS)</h3>
+                            <p class="sc-card-desc">Spatial data analysis, cartography, and remote sensing. High-demand
+                                skills for urban planning, environmental management, and government GIS roles.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">Certificate</span><span
+                                class="sc-ctag">Langley</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=geographic-information-systems-gis"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 21: Geography & Environment -->
+                    <div class="sc-card" data-dept="sciences" data-types="bsc ba minor" data-loc="langley"
+                        data-title="Geography Environment" data-aos="fade-up" data-aos-delay="120">
+                        <div class="sc-strip sc-strip-sciences"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Natural &amp; Applied Sciences</span>
+                                <span class="sc-level-badge bsc">BSc / BA</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-earth-americas"></i></div>
+                            <h3 class="sc-card-title">Geography &amp; Environment</h3>
+                            <p class="sc-card-desc">Study physical landscapes, human-environment interactions, GIS
+                                mapping, and climate change. Pathways to environmental consulting, urban planning, and
+                                government roles.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BSc</span><span class="sc-ctag">BA</span><span
+                                class="sc-ctag">Minor</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=geography-environment"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 22: History -->
+                    <div class="sc-card" data-dept="humanities" data-types="ba minor" data-loc="langley"
+                        data-title="History" data-aos="fade-up">
+                        <div class="sc-strip sc-strip-humanities"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Humanities &amp; Social Sciences</span>
+                                <span class="sc-level-badge ba">BA</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-landmark"></i></div>
+                            <h3 class="sc-card-title">History</h3>
+                            <p class="sc-card-desc">Study human civilization through primary sources, critical analysis,
+                                and historical methodology. Pathways to law, public administration, archival work, and
+                                graduate studies.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BA</span><span class="sc-ctag">Minor</span><span
+                                class="sc-ctag">Concentration</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=history"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 23: Human Kinetics -->
+                    <div class="sc-card" data-dept="kinetics" data-types="bhk ba minor" data-loc="langley"
+                        data-title="Human Kinetics" data-aos="fade-up" data-aos-delay="60">
+                        <div class="sc-strip sc-strip-kinetics"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">School of Human Kinetics</span>
+                                <span class="sc-level-badge bhk">BHK</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-person-running"></i></div>
+                            <h3 class="sc-card-title">Human Kinetics</h3>
+                            <p class="sc-card-desc">Science of human movement, physical fitness, sport, and wellness.
+                                Pathway to physiotherapy, athletic training, coaching, kinesiologist, and exercise
+                                science careers.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BHK</span><span class="sc-ctag">BA</span><span
+                                class="sc-ctag">Minor</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=human-kinetics" target="_blank"
+                                class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 24: Human Services -->
+                    <div class="sc-card" data-dept="humanities" data-types="certificate" data-loc="langley"
+                        data-title="Human Services" data-aos="fade-up" data-aos-delay="120">
+                        <div class="sc-strip sc-strip-humanities"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Humanities &amp; Social Sciences</span>
+                                <span class="sc-level-badge cert">Certificate</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-hands-holding-circle"></i></div>
+                            <h3 class="sc-card-title">Human Services</h3>
+                            <p class="sc-card-desc">Prepares students for roles in social service agencies, non-profits,
+                                and community organizations. Build skills in counseling support, case management, and
+                                community advocacy.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">Certificate</span><span
+                                class="sc-ctag">Langley</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=human-services"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 25: Intercultural Religious Studies -->
+                    <div class="sc-card" data-dept="humanities" data-types="ba minor" data-loc="langley"
+                        data-title="Intercultural Religious Studies" data-aos="fade-up">
+                        <div class="sc-strip sc-strip-humanities"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Humanities &amp; Social Sciences</span>
+                                <span class="sc-level-badge ba">BA</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-globe"></i></div>
+                            <h3 class="sc-card-title">Intercultural Religious Studies</h3>
+                            <p class="sc-card-desc">Explore world religions, interfaith dialogue, and cross-cultural
+                                ministry. Ideal for missions, international development, chaplaincy, and global
+                                humanitarian careers.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BA</span><span class="sc-ctag">Minor</span>
+                        </div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=intercultural-religious-studies"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 26: International Studies -->
+                    <div class="sc-card" data-dept="humanities" data-types="ba ba-honours" data-loc="langley"
+                        data-title="International Studies" data-aos="fade-up" data-aos-delay="60">
+                        <div class="sc-strip sc-strip-humanities"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Humanities &amp; Social Sciences</span>
+                                <span class="sc-level-badge ba">BA</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-earth-europe"></i></div>
+                            <h3 class="sc-card-title">International Studies</h3>
+                            <p class="sc-card-desc">Explore global politics, international relations, and cross-cultural
+                                communication. Ideal for careers in diplomacy, international NGOs, global business, and
+                                government affairs.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BA</span><span class="sc-ctag">BA Honours</span>
+                        </div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=international-studies"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 27: Leadership Degree Completion -->
+                    <div class="sc-card" data-dept="global" data-types="ba" data-loc="langley online"
+                        data-title="Leadership Degree Completion" data-aos="fade-up" data-aos-delay="120">
+                        <div class="sc-strip sc-strip-global"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">TWU GLOBAL</span>
+                                <span class="sc-level-badge ba">BA</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-award"></i></div>
+                            <h3 class="sc-card-title">Leadership (Degree Completion)</h3>
+                            <p class="sc-card-desc">Complete your BA in Leadership online or at Langley. Flexible
+                                scheduling purpose-built for working professionals seeking career advancement and
+                                leadership credentials.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BA</span><span
+                                class="sc-ctag">Online</span><span class="sc-ctag">Langley</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley /
+                                Online</span>
+                            <a href="course-detail.html?id=leadership-degree-completion"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 28: Leadership International Degree Completion -->
+                    <div class="sc-card" data-dept="global" data-types="ba" data-loc="langley richmond"
+                        data-title="Leadership International Degree Completion" data-aos="fade-up">
+                        <div class="sc-strip sc-strip-global"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">TWU GLOBAL</span>
+                                <span class="sc-level-badge ba">BA</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-user-tie"></i></div>
+                            <h3 class="sc-card-title">Leadership (International Degree Completion)</h3>
+                            <p class="sc-card-desc">Tailored for international students — complete your BA in Leadership
+                                at Langley or Richmond with flexible scheduling designed for global working
+                                professionals.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BA</span><span
+                                class="sc-ctag">Langley</span><span class="sc-ctag">Richmond</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley /
+                                Richmond</span>
+                            <a href="course-detail.html?id=leadership-international-degree-completion"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 29: Mathematics -->
+                    <div class="sc-card" data-dept="sciences" data-types="bsc minor" data-loc="langley"
+                        data-title="Mathematics" data-aos="fade-up" data-aos-delay="60">
+                        <div class="sc-strip sc-strip-sciences"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Natural &amp; Applied Sciences</span>
+                                <span class="sc-level-badge bsc">BSc</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-square-root-variable"></i></div>
+                            <h3 class="sc-card-title">Mathematics</h3>
+                            <p class="sc-card-desc">Pure and applied mathematics program preparing graduates for data
+                                analysis, actuarial science, finance, computing, education, and postgraduate research
+                                careers.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BSc</span><span
+                                class="sc-ctag">Minor</span><span class="sc-ctag">Concentration</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=mathematics"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 30: Media + Communication -->
+                    <div class="sc-card" data-dept="arts" data-types="ba minor" data-loc="langley"
+                        data-title="Media Communication" data-aos="fade-up" data-aos-delay="120">
+                        <div class="sc-strip sc-strip-arts"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Arts, Media + Culture</span>
+                                <span class="sc-level-badge ba">BA</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-photo-film"></i></div>
+                            <h3 class="sc-card-title">Media + Communication</h3>
+                            <p class="sc-card-desc">Study journalism, digital media, film, broadcasting, and strategic
+                                communication. Build skills for media production, public relations, and digital content
+                                creation careers.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BA</span><span class="sc-ctag">Minor</span><span
+                                class="sc-ctag">Concentration</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=applied-linguistics"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 31: Multidisciplinary Studies -->
+                    <div class="sc-card" data-dept="humanities" data-types="ba" data-loc="langley"
+                        data-title="Multidisciplinary Studies" data-aos="fade-up">
+                        <div class="sc-strip sc-strip-humanities"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Humanities &amp; Social Sciences</span>
+                                <span class="sc-level-badge ba">BA</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-diagram-project"></i></div>
+                            <h3 class="sc-card-title">Multidisciplinary Studies</h3>
+                            <p class="sc-card-desc">Design your own academic path by combining courses across multiple
+                                fields of study. Ideal for students who want a personalized, broad-based education
+                                aligned to unique career goals.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BA</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=multidisciplinary-studies"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 32: Music -->
+                    <div class="sc-card" data-dept="arts" data-types="ba minor" data-loc="langley" data-title="Music"
+                        data-aos="fade-up" data-aos-delay="60">
+                        <div class="sc-strip sc-strip-arts"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Arts, Media + Culture</span>
+                                <span class="sc-level-badge ba">BA</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-music"></i></div>
+                            <h3 class="sc-card-title">Music</h3>
+                            <p class="sc-card-desc">Develop musicianship, theory, composition, and performance skills.
+                                Pathways into music education, performance, worship ministry, music production, and the
+                                creative arts industry.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BA</span><span class="sc-ctag">Minor</span><span
+                                class="sc-ctag">Concentration</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=music" target="_blank"
+                                class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 33: Nursing BSN -->
+                    <div class="sc-card" data-dept="nursing" data-types="bsn" data-loc="langley"
+                        data-title="Nursing BSN" data-aos="fade-up" data-aos-delay="120">
+                        <div class="sc-strip sc-strip-nursing"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">School of Nursing</span>
+                                <span class="sc-level-badge bsn">BSN</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-heartbeat"></i></div>
+                            <h3 class="sc-card-title">Nursing (BSN)</h3>
+                            <p class="sc-card-desc">Clinically intensive nursing program developing compassionate,
+                                competent healthcare professionals for hospitals, clinics, and community settings
+                                globally. Extremely high global demand.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BSN</span><span class="sc-ctag">4 Years</span>
+                        </div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=nursing-bsn" target="_blank"
+                                class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 34: Philosophy -->
+                    <div class="sc-card" data-dept="humanities" data-types="ba ba-honours minor" data-loc="langley"
+                        data-title="Philosophy" data-aos="fade-up">
+                        <div class="sc-strip sc-strip-humanities"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Humanities &amp; Social Sciences</span>
+                                <span class="sc-level-badge ba">BA</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-infinity"></i></div>
+                            <h3 class="sc-card-title">Philosophy</h3>
+                            <p class="sc-card-desc">Explore ethics, metaphysics, logic, and epistemology. Build
+                                analytical and critical thinking skills valued in law, medicine, leadership, and
+                                graduate research worldwide.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BA</span><span class="sc-ctag">BA
+                                Honours</span><span class="sc-ctag">Minor</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=philosophy"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 35: Political Studies -->
+                    <div class="sc-card" data-dept="humanities" data-types="ba ba-honours minor" data-loc="langley"
+                        data-title="Political Studies" data-aos="fade-up" data-aos-delay="60">
+                        <div class="sc-strip sc-strip-humanities"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Humanities &amp; Social Sciences</span>
+                                <span class="sc-level-badge ba">BA</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-scale-balanced"></i></div>
+                            <h3 class="sc-card-title">Political Studies</h3>
+                            <p class="sc-card-desc">Analyze governments, political systems, public policy, and
+                                international relations. Strong preparation for law, civil service, diplomacy, and
+                                public administration careers.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BA</span><span class="sc-ctag">BA
+                                Honours</span><span class="sc-ctag">Minor</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=political-studies"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 36: Pre-Law -->
+                    <div class="sc-card" data-dept="humanities" data-types="certificate" data-loc="langley"
+                        data-title="Pre-Law" data-aos="fade-up" data-aos-delay="120">
+                        <div class="sc-strip sc-strip-humanities"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Humanities &amp; Social Sciences</span>
+                                <span class="sc-level-badge cert">Certificate</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-gavel"></i></div>
+                            <h3 class="sc-card-title">Pre-Law</h3>
+                            <p class="sc-card-desc">Structured preparatory certificate for students aiming for law
+                                school admission. Covers legal reasoning, ethics, and foundational knowledge for
+                                Canadian and international law programs.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">Certificate</span><span
+                                class="sc-ctag">Langley</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=pre-law"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 37: Pre-Professional Studies -->
+                    <div class="sc-card" data-dept="sciences" data-types="transfer" data-loc="langley"
+                        data-title="Pre-Professional Studies" data-aos="fade-up">
+                        <div class="sc-strip sc-strip-sciences"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Natural &amp; Applied Sciences</span>
+                                <span class="sc-level-badge transfer">Transfer</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-stethoscope"></i></div>
+                            <h3 class="sc-card-title">Pre-Professional Studies</h3>
+                            <p class="sc-card-desc">Foundational sciences program for students planning to enter
+                                medicine, dentistry, pharmacy, or other health professions. Prepares for competitive
+                                professional program applications.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">Transfer Program</span><span
+                                class="sc-ctag">Pre-Med</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=pre-professional-studies"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 38: Project Management Professional -->
+                    <div class="sc-card" data-dept="global" data-types="certificate" data-loc="online"
+                        data-title="Project Management Professional" data-aos="fade-up" data-aos-delay="60">
+                        <div class="sc-strip sc-strip-global"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">TWU GLOBAL</span>
+                                <span class="sc-level-badge cert">Certificate</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-list-check"></i></div>
+                            <h3 class="sc-card-title">Project Management Professional Program</h3>
+                            <p class="sc-card-desc">Online certificate equipping professionals with PM tools,
+                                methodologies, and leadership skills for global workplace success. Ideal for working
+                                professionals seeking career advancement.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">Certificate</span><span class="sc-ctag">100%
+                                Online</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Online</span>
+                            <a href="course-detail.html?id=applied-linguistics"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 39: Psychology -->
+                    <div class="sc-card" data-dept="humanities" data-types="ba minor" data-loc="langley"
+                        data-title="Psychology" data-aos="fade-up" data-aos-delay="120">
+                        <div class="sc-strip sc-strip-humanities"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Humanities &amp; Social Sciences</span>
+                                <span class="sc-level-badge ba">BA</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-brain"></i></div>
+                            <h3 class="sc-card-title">Psychology</h3>
+                            <p class="sc-card-desc">Study human behavior, mental processes, and psychological research
+                                methods. Opens doors to counseling, healthcare, education, social work, and research
+                                careers worldwide.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BA</span><span class="sc-ctag">Minor</span><span
+                                class="sc-ctag">Concentration</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=psychology"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 40: Psychology Degree Completion -->
+                    <div class="sc-card" data-dept="global" data-types="ba" data-loc="langley online"
+                        data-title="Psychology Degree Completion" data-aos="fade-up">
+                        <div class="sc-strip sc-strip-global"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">TWU GLOBAL</span>
+                                <span class="sc-level-badge ba">BA</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-brain"></i></div>
+                            <h3 class="sc-card-title">Psychology (Degree Completion)</h3>
+                            <p class="sc-card-desc">Complete your BA in Psychology online or at Langley. Designed for
+                                working adults and transfer students, offering flexible scheduling with full TWU
+                                academic support.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BA</span><span
+                                class="sc-ctag">Online</span><span class="sc-ctag">Langley</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley /
+                                Online</span>
+                            <a href="course-detail.html?id=psychology-degree-completion"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 41: Social Studies -->
+                    <div class="sc-card" data-dept="humanities" data-types="minor" data-loc="langley"
+                        data-title="Social Studies" data-aos="fade-up" data-aos-delay="60">
+                        <div class="sc-strip sc-strip-humanities"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Humanities &amp; Social Sciences</span>
+                                <span class="sc-level-badge minor">Concentration</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-people-group"></i></div>
+                            <h3 class="sc-card-title">Social Studies</h3>
+                            <p class="sc-card-desc">Integrated study of history, geography, economics, and political
+                                science. Excellent preparation for education careers and social science graduate
+                                programs.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">Concentration</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=social-studies"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 42: Sociology -->
+                    <div class="sc-card" data-dept="humanities" data-types="ba minor" data-loc="langley"
+                        data-title="Sociology" data-aos="fade-up" data-aos-delay="120">
+                        <div class="sc-strip sc-strip-humanities"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Humanities &amp; Social Sciences</span>
+                                <span class="sc-level-badge ba">BA</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-sitemap"></i></div>
+                            <h3 class="sc-card-title">Sociology</h3>
+                            <p class="sc-card-desc">Examine social structures, culture, inequality, and institutions.
+                                Equips graduates for careers in social work, community development, research, and public
+                                policy.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BA</span><span class="sc-ctag">Minor</span><span
+                                class="sc-ctag">Concentration</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=sociology"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 43: Spanish -->
+                    <div class="sc-card" data-dept="humanities" data-types="minor" data-loc="langley"
+                        data-title="Spanish" data-aos="fade-up">
+                        <div class="sc-strip sc-strip-humanities"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Humanities &amp; Social Sciences</span>
+                                <span class="sc-level-badge minor">Minor</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-language"></i></div>
+                            <h3 class="sc-card-title">Spanish</h3>
+                            <p class="sc-card-desc">Develop Spanish language fluency and Hispanic cultural
+                                understanding. Valuable for international business, education, healthcare, and careers
+                                across Latin America and Spain.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">Concentration</span><span
+                                class="sc-ctag">Minor</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=spanish"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 44: Sport Management -->
+                    <div class="sc-card" data-dept="kinetics" data-types="bsm" data-loc="langley"
+                        data-title="Sport Management" data-aos="fade-up" data-aos-delay="60">
+                        <div class="sc-strip sc-strip-kinetics"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">School of Human Kinetics</span>
+                                <span class="sc-level-badge bsm">BSM</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-trophy"></i></div>
+                            <h3 class="sc-card-title">Sport Management</h3>
+                            <p class="sc-card-desc">Combine business and sports industry expertise covering event
+                                management, sports marketing, athletic administration, facility management, and sports
+                                broadcasting pathways.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BSM</span><span class="sc-ctag">4 Years</span>
+                        </div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=sport-management"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- 45: Theology -->
+                    <div class="sc-card" data-dept="humanities" data-types="ba minor" data-loc="langley"
+                        data-title="Theology" data-aos="fade-up" data-aos-delay="120">
+                        <div class="sc-strip sc-strip-humanities"></div>
+                        <div class="sc-card-body">
+                            <div class="sc-card-school-row">
+                                <span class="sc-card-school">Humanities &amp; Social Sciences</span>
+                                <span class="sc-level-badge ba">BA</span>
+                            </div>
+                            <div class="sc-icon-wrap"><i class="fa-solid fa-cross"></i></div>
+                            <h3 class="sc-card-title">Theology</h3>
+                            <p class="sc-card-desc">Deep engagement with Christian doctrine, church history, and
+                                systematic theology. Pathways to ministry, chaplaincy, non-profit leadership, and
+                                graduate theological studies.</p>
+                        </div>
+                        <div class="sc-card-tags"><span class="sc-ctag">BA</span><span class="sc-ctag">Minor</span><span
+                                class="sc-ctag">Concentration</span></div>
+                        <div class="sc-card-footer">
+                            <span class="sc-card-location"><i class="fa-solid fa-location-dot"></i>Langley</span>
+                            <a href="course-detail.html?id=theology"
+                                target="_blank" class="sc-card-link">Explore <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- NO RESULTS MESSAGE -->
+                    <div class="sc-no-results" id="scNoResults">
+                        <i class="fa-solid fa-search"></i>
+                        <p>No programs match your filters. Try adjusting your selection.</p>
+                    </div>
+
+                </div>
+                <!-- END sc-cards-grid -->
+
+            </div>
+            <!-- END sc-content -->
+
+        </div>
+        <!-- END courses-container -->
+    </section>
+    <!-- END PROGRAMS SECTION -->
+
+
+    <!-- ========== WHY TWU ========== -->
+    <section class="py-24 bg-[#0A1F44] paddinglr">
+        <div class="max-w-7xl mx-auto px-6 lg:px-10">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <span class="sec-tag" style="color:#D4AF37;">WHY CHOOSE TWU</span>
+                <h2 class="text-4xl font-bold text-white mt-4 mb-2">
+                    More Than a Degree —
+                    <span class="text-yellow-400">A Life-Changing Experience</span>
+                </h2>
+                <div class="gold-divider"></div>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <div class="why-card" data-aos="fade-up">
+                    <div class="why-icon"><i class="fa-solid fa-ranking-star"></i></div>
+                    <h3>Globally Ranked & Accredited</h3>
+                    <p>TWU programs are fully accredited and internationally recognized, giving your Canadian degree
+                        global credibility for graduate school and top employer applications worldwide.</p>
+                </div>
+                <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+                    <div class="why-icon"><i class="fa-solid fa-users"></i></div>
+                    <h3>Small Class Sizes</h3>
+                    <p>Personalized mentorship and small class environments ensure every student receives individual
+                        professor attention, research collaboration, and dedicated academic support.</p>
+                </div>
+                <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+                    <div class="why-icon"><i class="fa-solid fa-laptop"></i></div>
+                    <h3>Flexible Learning Options</h3>
+                    <p>Study in-person at Langley, Richmond, or Ottawa, or complete programs fully online — designed for
+                        international and working students with varied schedules and commitments.</p>
+                </div>
+                <div class="why-card" data-aos="fade-up">
+                    <div class="why-icon"><i class="fa-solid fa-passport"></i></div>
+                    <h3>Post-Study Work Rights</h3>
+                    <p>TWU graduates qualify for Canada's Post-Graduation Work Permit (PGWP), opening valuable pathways
+                        to Canadian Permanent Residency and long-term settlement after graduation.</p>
+                </div>
+                <div class="why-card" data-aos="fade-up" data-aos-delay="80">
+                    <div class="why-icon"><i class="fa-solid fa-award"></i></div>
+                    <h3>Scholarships Available</h3>
+                    <p>International students have access to merit-based scholarships and financial aid, significantly
+                        reducing the cost of your world-class Canadian education at Trinity Western University.</p>
+                </div>
+                <div class="why-card" data-aos="fade-up" data-aos-delay="160">
+                    <div class="why-icon"><i class="fa-solid fa-handshake"></i></div>
+                    <h3>Full MYERT Support</h3>
+                    <p>MYERT Corps Inc. guides you every step — admission, visa, accommodation, and career planning —
+                        ensuring a completely smooth and stress-free transition to studying in Canada.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ========== CTA ========== -->
+    <section class="py-24 bg-white paddinglr">
+        <div class="mx-auto px-6" data-aos="fade-up">
+            <div class="cta-band">
+                <div class="relative z-10">
+                    <div class="hero-badge" style="display:inline-flex;margin-bottom:24px;">
+                        <i class="fa-solid fa-rocket"></i> START YOUR JOURNEY TODAY
+                    </div>
+                    <h2 class="text-4xl lg:text-5xl font-black text-white marbttm leading-tight">
+                        Ready to Study at<br>
+                        <span class="text-yellow-400">Trinity Western University?</span>
+                    </h2>
+                    <p class="text-gray-300 text-lg leading-relaxed mx-auto marbttm">
+                        Get a free consultation from MYERT Corps Inc. Our experts will help you choose the right
+                        program, complete your TWU application, and secure your Canadian student visa.
+                    </p>
+                    <div class="flex flex-wrap gap-5 justify-center">
+                        <a href="https://www.twu.ca/admissions-aid/international" target="_blank"
+                            class="border-2 border-white/40 hover:border-white text-white padsmlr rounded-full font-semibold text-base transition duration-300 inline-block hover:bg-white/10">
+                            TWU International Info
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- WhatsApp + Contact Floating Buttons -->
+<div class="floating-btns">
+
+    <a href="https://wa.me/16048074723" target="_blank" class="float-btn float-whatsapp" title="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <a href="contact.html" class="float-btn float-contact" title="Contact Us">
+        <i class="fa-solid fa-phone"></i>
+    </a>
+
+</div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-[#07152d] paddfoot">
+        <div class="mx-auto px-6 lg:px-10">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 padtp">
+                <div>
+                    <img src="images/footer.png" alt="MYERT Logo" class="footimghad marbttm">
+                    <p class="text-white leading-relaxed marbttm">MYERT Corps Inc. is a trusted overseas education
+                        consultancy helping students achieve global academic success.</p>
+                    <div class="flex gap-4">
+                        <a href="https://www.facebook.com/centrelsd/videos/leadership-that-transforms-communities-not-leaders-who-accumulate-wealthdr-georg/811775314991868/"
+                            class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/p/DVNhY88DNuK/" class="social-icon"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/in/imbenzi-george-ma-ll-m-paa-ph-d-415402232/overlay/contact-info/"
+                            class="social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://www.youtube.com/watch?v=aGjiYcA9Gac" class="social-icon"><i
+                                class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="courses.html">Course</a></li>
+                        <li><a href="career.html">Career</a></li>
+                        <li><a href="#">Contact us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="footer-title">Study Destinations</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Canada</a></li>
+                        <li><a href="#">United Kingdom</a></li>
+                        <li><a href="#">USA</a></li>
+                        <li><a href="#">Australia</a></li>
+                        <li><a href="#">Germany</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="footer-title">Contact Info</h3>
+                    <ul class="footer-links footer-contact">
+                        <li><a href="tel:+116048074723"><span class="footer-contact-icon"><i
+                                        class="fa-solid fa-phone"></i></span>+1 16048074723</a></li>
+                        <li><a href="mailto:info@myert.com"><span class="footer-contact-icon"><i
+                                        class="fa-solid fa-envelope"></i></span>info@myert.com</a></li>
+                        <li><a href="mailto:support@myert.com"><span class="footer-contact-icon"><i
+                                        class="fa-solid fa-headset"></i></span>support@myert.com</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white pt-8 text-center text-white padtp">
+                © 2026 MYERT Corps Inc. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollTopBtn"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- AOS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 900, once: true, offset: 60 });
+
+        // Mobile Menu
+        document.getElementById('menu-btn').addEventListener('click', () => {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        });
+
+        // Sticky Navbar
+        window.addEventListener('scroll', () => {
+            document.querySelector('.navbar').classList.toggle('sticky-nav', window.scrollY > 50);
+            document.getElementById('scrollTopBtn').style.display = window.scrollY > 300 ? 'block' : 'none';
+        });
+
+        // Scroll Top
+        document.getElementById('scrollTopBtn').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // About Dropdown
+        const aT = document.getElementById('aboutToggle');
+        const aD = document.getElementById('aboutDropdown');
+        const aA = document.getElementById('aboutArrow');
+        aT.addEventListener('click', e => {
+            e.stopPropagation();
+            aD.classList.remove('opacity-0', 'invisible', 'translate-y-4');
+            aA.classList.add('rotate-180');
+        });
+        aD.addEventListener('mouseleave', () => {
+            aD.classList.add('opacity-0', 'invisible', 'translate-y-4');
+            aA.classList.remove('rotate-180');
+        });
+        document.addEventListener('click', () => {
+            aD.classList.add('opacity-0', 'invisible', 'translate-y-4');
+            aA.classList.remove('rotate-180');
+        });
+
+        /* ========== SIDEBAR FILTER ENGINE ========== */
+
+        function scToggleGroup(header) {
+            const body = header.nextElementSibling;
+            const icon = header.querySelector('.sc-toggle-icon');
+            const isOpen = body.classList.contains('open');
+            body.classList.toggle('open', !isOpen);
+            header.classList.toggle('open', !isOpen);
+            icon.style.transform = isOpen ? '' : 'rotate(180deg)';
+        }
+
+        function scApplyFilters() {
+            const searchVal = document.getElementById('scSearchInput').value.toLowerCase().trim();
+            const checkedTypes = [...document.querySelectorAll('.sc-type-filter:checked')].map(c => c.dataset.type);
+            const checkedDepts = [...document.querySelectorAll('.sc-dept-filter:checked')].map(c => c.dataset.dept);
+            const checkedLocs = [...document.querySelectorAll('.sc-loc-filter:checked')].map(c => c.dataset.loc);
+
+            let visibleCount = 0;
+            document.querySelectorAll('.sc-card').forEach(card => {
+                const dept = card.dataset.dept || '';
+                const types = card.dataset.types || '';
+                const loc = card.dataset.loc || '';
+                const title = (card.dataset.title || '').toLowerCase();
+
+                const typeOk = checkedTypes.length === 0 || checkedTypes.some(t => types.split(' ').includes(t));
+                const deptOk = checkedDepts.length === 0 || checkedDepts.includes(dept);
+                const locOk = checkedLocs.length === 0 || checkedLocs.some(l => loc.includes(l));
+                const searchOk = !searchVal || title.includes(searchVal);
+
+                const show = typeOk && deptOk && locOk && searchOk;
+                card.classList.toggle('hidden-card', !show);
+                if (show) visibleCount++;
+            });
+
+            document.getElementById('scResultCount').textContent = visibleCount;
+            document.getElementById('scSidebarCount').textContent = visibleCount;
+            document.getElementById('scNoResults').classList.toggle('show', visibleCount === 0);
+
+            scUpdateTags(checkedTypes, checkedDepts, checkedLocs, searchVal);
+            scSortCards();
+            scUpdateCounts();
+        }
+
+        function scUpdateCounts() {
+            const depts = ['humanities', 'sciences', 'business', 'education', 'kinetics', 'nursing', 'arts', 'global'];
+            depts.forEach(d => {
+                const el = document.getElementById('cnt-' + d);
+                if (el) el.textContent = document.querySelectorAll(`.sc-card:not(.hidden-card)[data-dept="${d}"]`).length;
+            });
+
+            const types = ['ba', 'ba-honours', 'bba', 'bed', 'bhk', 'bsc', 'bsc-honours', 'bsn', 'bsm', 'certificate', 'minor', 'transfer'];
+            types.forEach(t => {
+                const el = document.getElementById('cnt-' + t);
+                if (el) {
+                    const count = [...document.querySelectorAll('.sc-card')].filter(c => c.dataset.types && c.dataset.types.split(' ').includes(t)).length;
+                    el.textContent = count;
+                }
+            });
+
+            ['langley', 'richmond', 'online'].forEach(l => {
+                const el = document.getElementById('cnt-' + l);
+                if (el) el.textContent = [...document.querySelectorAll('.sc-card')].filter(c => c.dataset.loc && c.dataset.loc.includes(l)).length;
+            });
+        }
+
+        function scUpdateTags(types, depts, locs, search) {
+            const row = document.getElementById('scActiveFiltersRow');
+            row.innerHTML = '';
+            const lmap = {
+                'ba': 'BA', 'ba-honours': 'BA Honours', 'bba': 'BBA', 'bed': 'BEd',
+                'bhk': 'BHK', 'bsc': 'BSc', 'bsc-honours': 'BSc Honours',
+                'bsn': 'BSN', 'bsm': 'BSM', 'certificate': 'Certificate',
+                'minor': 'Minor / Conc.', 'transfer': 'Transfer',
+                'humanities': 'Humanities', 'sciences': 'Sciences',
+                'business': 'Business', 'education': 'Education',
+                'kinetics': 'Human Kinetics', 'nursing': 'Nursing',
+                'arts': 'Arts, Media + Culture', 'global': 'TWU Global',
+                'langley': 'Langley', 'richmond': 'Richmond', 'online': 'Online'
+            };
+            const addTag = (val, lbl, cls, attr) => {
+                const t = document.createElement('span');
+                t.className = 'sc-active-tag';
+                t.innerHTML = lbl + ' <button onclick="scRemoveFilter(\'' + cls + '\',\'' + attr + '\',\'' + val + '\')">×</button>';
+                row.appendChild(t);
+            };
+            types.forEach(v => addTag(v, lmap[v] || v, 'sc-type-filter', 'type'));
+            depts.forEach(v => addTag(v, lmap[v] || v, 'sc-dept-filter', 'dept'));
+            locs.forEach(v => addTag(v, lmap[v] || v, 'sc-loc-filter', 'loc'));
+            if (search) {
+                const t = document.createElement('span');
+                t.className = 'sc-active-tag';
+                t.innerHTML = '"' + search + '" <button onclick="scClearSearch()">×</button>';
+                row.appendChild(t);
+            }
+        }
+
+        function scRemoveFilter(cls, attr, val) {
+            const cb = document.querySelector('.' + cls + '[data-' + attr + '="' + val + '"]');
+            if (cb) { cb.checked = false; scApplyFilters(); }
+        }
+
+        function scClearSearch() {
+            document.getElementById('scSearchInput').value = '';
+            scApplyFilters();
+        }
+
+        function scSortCards() {
+            const sortVal = document.getElementById('scSortSelect').value;
+            const grid = document.getElementById('scCardsGrid');
+            const cards = [...grid.querySelectorAll('.sc-card')];
+            cards.sort((a, b) => {
+                if (sortVal === 'az') return (a.dataset.title || '').localeCompare(b.dataset.title || '');
+                if (sortVal === 'za') return (b.dataset.title || '').localeCompare(a.dataset.title || '');
+                return 0;
+            });
+            cards.forEach(c => grid.appendChild(c));
+            grid.appendChild(document.getElementById('scNoResults'));
+        }
+
+        /* Bind events */
+        document.querySelectorAll('.sc-type-filter, .sc-dept-filter, .sc-loc-filter').forEach(cb => {
+            cb.addEventListener('change', scApplyFilters);
+        });
+        document.getElementById('scSearchInput').addEventListener('input', scApplyFilters);
+        document.getElementById('scResetBtn').addEventListener('click', () => {
+            document.querySelectorAll('.sc-type-filter, .sc-dept-filter, .sc-loc-filter').forEach(cb => cb.checked = false);
+            document.getElementById('scSearchInput').value = '';
+            document.getElementById('scSortSelect').value = 'default';
+            scApplyFilters();
+        });
+
+        /* Run on page load */
+        scApplyFilters();
+    </script>
+    <script src="js/courses-data.js"></script>
+</body>
+
+</html>
+
